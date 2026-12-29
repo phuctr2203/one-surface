@@ -1,0 +1,31 @@
+{
+  "when": [
+    "A total in a cart that changes when people add something.",
+    "A live count or a score that changes while people look at it."
+  ],
+  "not": [
+    { "text": "It is the number the page is about, with a name and a change.", "use": "headline-number" },
+    { "text": "It is a word that changes, not a number.", "use": "text-morph" },
+    { "text": "It counts down to a moment.", "use": "countdown" }
+  ],
+  "keys": [],
+  "readers": [
+    "It is read as one number, the way it is written, and not digit by digit.",
+    "A change isn't read by itself. If people wait for it, put the words into your own status."
+  ],
+  "motion": [
+    "Each digit rolls to its new value within a second, from the right to the left one shortly after the other.",
+    "A new digit opens on the left in half a second and pushes the rest along. With `quick` everything takes 200 milliseconds.",
+    "With reduced motion the new number is there at once."
+  ],
+  "small": [
+    "It never wraps and is as wide as its digits. For large sizes use text that shrinks with its place."
+  ],
+  "agents": [
+    "The child is one text, already formatted: `$1,080` or `4 of 12`. A plain number doesn't work.",
+    "Give the size with a text class on it or around it.",
+    "Pass `quick` while people drag or point, so the number keeps up.",
+    "Keep the same way of writing from one value to the next, or digits can't find their old place."
+  ],
+  "related": ["headline-number", "countdown", "text-morph", "numbers-band"]
+}

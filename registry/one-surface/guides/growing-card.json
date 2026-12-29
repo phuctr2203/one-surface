@@ -1,0 +1,35 @@
+{
+  "when": [
+    "A page of short stories or news, where people read one and look at the next.",
+    "Places or rooms with a picture, a price, and a few paragraphs each."
+  ],
+  "not": [
+    { "text": "The row has facts and an amount but no picture.", "use": "detail-panel" },
+    { "text": "The story is long, or people should be able to share its address. Give it a page of its own." },
+    { "text": "People look through a few large pictures one by one.", "use": "carousel" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the card, or presses the button in focus." },
+    { "keys": ["Tab"], "does": "Goes from Close through links and buttons in the story. Leaving it closes it." },
+    { "keys": ["Escape"], "does": "Closes the story and goes back to the card." }
+  ],
+  "readers": [
+    "At rest it is one button that says the title and the detail, and what is on the picture if it has an `alt`.",
+    "Open, it carries the title as its name and starts with focus on Close."
+  ],
+  "motion": [
+    "The card grows into the story in about half a second. Picture and title travel and get larger.",
+    "The cards around it stay where they are. With reduced motion the story is there at once."
+  ],
+  "small": [
+    "The story is at most 640 pixels wide and never wider than the screen.",
+    "When it reaches past the bottom, the page scrolls so it can be seen."
+  ],
+  "agents": [
+    "`picture` is an `img` or `svg` that fills its box. It is cut to 4 by 3, and to 16 by 9 in the story, so keep what matters in the middle.",
+    "Give the `img` an empty `alt` when the title already says what it shows. Otherwise the button is read twice.",
+    "Set `align` to `end` in the last column of a grid.",
+    "`actions` gets `close`. Don't put another surface into the story, such as an `ActionMenu`."
+  ],
+  "related": ["detail-panel", "carousel", "picture", "expandable-text"]
+}

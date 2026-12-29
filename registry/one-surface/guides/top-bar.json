@@ -1,0 +1,39 @@
+{
+  "when": [
+    "The top of a public site with a name, a few links, and one button.",
+    "The top of an app beside a sidebar, with the path, the search, and the account.",
+    "A small app with two or three pages that don't need a sidebar."
+  ],
+  "not": [
+    { "text": "The app has four or more main pages that people switch between all day.", "use": "sidebar" },
+    { "text": "It is the title of a page with its own actions. That belongs to the page.", "use": "page-header" },
+    { "text": "It is news for everyone, such as a new feature.", "use": "announcement-bar" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the menu button or the links to what you put beside them, and to the actions." },
+    { "keys": ["Enter", "Space"], "does": "Opens or closes the menu when its button has the focus. On a link, Enter goes to the page." },
+    { "keys": ["Escape"], "does": "Closes the menu and goes back to its button." }
+  ],
+  "readers": [
+    "The links are a menu called Main, and the page people are on is marked as the current one.",
+    "The button says Open menu. Focus then goes to the current page, or to Close menu when that page is not in the list.",
+    "When there is room for the links, the menu button is not there for anyone."
+  ],
+  "motion": [
+    "The menu button grows into the list of pages in about half a second, and shrinks back into itself.",
+    "With reduced motion the menu is there at once.",
+    "The bar itself stays at the top while the page scrolls."
+  ],
+  "small": [
+    "Below 768 pixels the links fold into the menu button. On a phone every page is in there.",
+    "A menu longer than the screen scrolls inside itself."
+  ],
+  "agents": [
+    "Pass `links` only when there is no `Sidebar`. With a sidebar, leave it out and give both the same `nav`.",
+    "In the bar the links stand in one row without groups and icons, so keep them few and short.",
+    "`actions` stands on the right. One `bright` button at most.",
+    "`children` is the place beside the name, for example for `Breadcrumbs`.",
+    "Without `nav` there is no menu button."
+  ],
+  "related": ["app-frame", "sidebar", "command-search", "user-menu"]
+}

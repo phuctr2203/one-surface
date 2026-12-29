@@ -1,0 +1,38 @@
+{
+  "when": [
+    "Weight or height in a health app, where people know their number and only have to find it.",
+    "The length of a timer in minutes."
+  ],
+  "not": [
+    { "text": "It is a rough choice between little and much.", "use": "slider" },
+    { "text": "People have the number in front of them and would type it.", "use": "number-field" },
+    { "text": "It is a feeling more than a number, such as volume.", "use": "stretch-slider" }
+  ],
+  "keys": [
+    { "keys": ["Arrow right", "Arrow up"], "does": "One step more." },
+    { "keys": ["Arrow left", "Arrow down"], "does": "One step less." },
+    { "keys": ["Shift Arrow keys", "Page up", "Page down"], "does": "A whole number on the ruler more or less, ten steps unless you change `every`." },
+    { "keys": ["Home", "End"], "does": "Goes to the lowest or highest value." }
+  ],
+  "readers": [
+    "It is a slider with your `label` as its name, and it reads the value with its unit, such as 72 kg.",
+    "The large number and the ruler are hidden from readers, so nothing is read twice.",
+    "An error is read when it appears."
+  ],
+  "motion": [
+    "The ruler slides under a window that stands still. Thrown, it slows down and always stops on a step.",
+    "At the ends it gives way a little and comes back.",
+    "With reduced motion it follows the finger and stops at once when let go."
+  ],
+  "small": [
+    "It fills the width of its place. The large number gets smaller with it, from 88 to 64 pixels.",
+    "Moving up or down with a finger scrolls the page. A press beside the window brings that spot into it."
+  ],
+  "agents": [
+    "`min` and `max` are needed. Every step is drawn as a line, so keep the range to some hundreds of steps.",
+    "`onChange` comes for every step the ruler passes, also while it slows down. Wait a little before you save.",
+    "`every` says how many steps lie between two written numbers.",
+    "`step` decides the decimals: 0.5 shows one."
+  ],
+  "related": ["slider", "number-field", "stretch-slider", "drag-number"]
+}

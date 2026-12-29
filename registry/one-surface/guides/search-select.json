@@ -1,0 +1,39 @@
+{
+  "when": [
+    "Who owns a task, out of everybody in the company.",
+    "A country, a time zone, or a customer whose name people know."
+  ],
+  "not": [
+    { "text": "There are ten options or fewer.", "use": "select-field" },
+    { "text": "People may choose several.", "use": "multi-select" },
+    { "text": "It should jump to pages or run actions.", "use": "command-search" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the closed field." },
+    { "keys": ["Letters", "Numbers"], "does": "In the open field, narrow the list." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "Moves the mark through the list, and around at the ends." },
+    { "keys": ["Enter"], "does": "Picks the marked option and closes the field. While a Japanese or Chinese word is being put together, it only confirms the word." },
+    { "keys": ["Escape"], "does": "Closes the field and keeps the old choice." }
+  ],
+  "readers": [
+    "The closed field is a button that says the label and the choice.",
+    "Open, focus stays in the search box, and the marked option is read while the arrow keys move.",
+    "When nothing matches, that is read aloud together with what to try."
+  ],
+  "motion": [
+    "The field grows into the search box and list in about half a second, and the choice travels to its row and back.",
+    "The list itself changes at once while people type.",
+    "With reduced motion the field opens at once."
+  ],
+  "small": [
+    "Opening it puts focus in the search box, so a phone may show its keyboard.",
+    "The list is 316 pixels high at most and scrolls inside. A long name is cut at its end."
+  ],
+  "agents": [
+    "Give each option a `value`, a `label` and maybe a short `detail`. Search finds the label anywhere, and the detail only at the start of a word.",
+    "All `options` are passed in and drawn at once. It doesn't ask your server while people type.",
+    "Set `searchLabel` to what people search: Search people. The name of the field is added for readers.",
+    "It isn't a field of the browser, so a form that sends itself leaves it out. Keep `value` in your state."
+  ],
+  "related": ["select-field", "multi-select", "command-search", "search-field"]
+}

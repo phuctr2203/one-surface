@@ -1,0 +1,32 @@
+{
+  "when": [
+    "A button that says Follow and then Following, or Save and then Saved.",
+    "A short heading that counts, such as 3 new and then Nothing new."
+  ],
+  "not": [
+    { "text": "Only a number changes.", "use": "rolling-number" },
+    { "text": "It says that work is going on, and then what came of it.", "use": "shimmer-text" },
+    { "text": "The two texts have nothing in common. A plain change is calmer then." }
+  ],
+  "keys": [],
+  "readers": [
+    "The real text is on the page the whole time. The flying letters are a copy that is hidden from screen readers.",
+    "A change is not read aloud by itself. When people must know, say it with a message.",
+    "In a button, the new words are its new name."
+  ],
+  "motion": [
+    "Letters that both texts have travel to their new place in about half a second. The others fade out and in.",
+    "The width follows in the same time, so a button around it grows or shrinks softly.",
+    "With reduced motion the new text is there at once."
+  ],
+  "small": [
+    "It stays on one line and never wraps. Keep both texts short enough for a phone."
+  ],
+  "agents": [
+    "`children` is one plain text. Put the change into it: `{on ? \"Following\" : \"Follow\"}`.",
+    "Keep the same element and change only its words. With a new `key` nothing can travel.",
+    "Don't use it for text that wraps or changes every second.",
+    "For a button that works for a moment, use `busy` on `Button`, and change the words when it is done."
+  ],
+  "related": ["icon-morph", "rolling-number", "button", "shimmer-text"]
+}

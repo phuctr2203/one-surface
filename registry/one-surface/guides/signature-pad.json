@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Signing for a parcel on the phone of the person who brings it.",
+    "The end of a contract, after the text people have read."
+  ],
+  "not": [
+    { "text": "A tick is enough to agree.", "use": "checkbox" },
+    { "text": "You only need the name as text.", "use": "text-field" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "On Type it instead, opens a field for the name. Nobody has to draw." },
+    { "keys": ["Enter"], "does": "In that field, takes the name as the signature." },
+    { "keys": ["Ctrl Z"], "does": "Takes back the last stroke. On a Mac it is Command and Z." },
+    { "keys": ["Escape"], "does": "Stops and brings back the signature from before." }
+  ],
+  "readers": [
+    "It is a group with your `label` as its name, and it says Not signed yet, Signed, or Signed as and the name.",
+    "After Done, Enter or Escape, focus goes to the button in the field: Change once it is signed, or Type it instead.",
+    "An error is read when it appears. The empty line and the words Sign here are only drawn."
+  ],
+  "motion": [
+    "The field lights up in a circle from where the pen lands, in about half a second, and goes dark again when it is done.",
+    "Undo pulls the ink back into the pen, in less than half a second.",
+    "With reduced motion the light and undo change at once. The ink still follows the pen."
+  ],
+  "small": [
+    "The first move of a finger up or down scrolls the page. Once the field is lit, every move draws.",
+    "A signature keeps its shape and gets smaller when the field gets narrower."
+  ],
+  "agents": [
+    "`onChange` comes when people are done, not on every stroke. It gets nothing when the signature was taken away.",
+    "It gives `svg` as text, `png(width)` as a promise of a picture, and `typed` when the name was typed.",
+    "`name` stands under the line. Pass who signs.",
+    "It is only a drawing. Save who signed, when, and which text together with it."
+  ],
+  "related": ["checkbox", "text-field", "file-upload"]
+}

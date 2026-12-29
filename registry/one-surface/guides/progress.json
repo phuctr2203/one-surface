@@ -1,0 +1,31 @@
+{
+  "when": [
+    "An import that knows it has sent 12 of 40 files.",
+    "How many seats of a plan are taken, in one plain bar."
+  ],
+  "not": [
+    { "text": "It is a limit that can be passed, and the amount is what counts.", "use": "gauge" },
+    { "text": "One limit is shared by several things.", "use": "usage-meter" },
+    { "text": "A page is loading for the first time.", "use": "loading" }
+  ],
+  "keys": [],
+  "readers": [
+    "It is a progress bar with your `label` as its name. With `detail` that is read as the value, otherwise the percent.",
+    "Nothing is read by itself while it moves. Say aloud that the work is done where the result appears."
+  ],
+  "motion": [
+    "The bar moves to a new value in half a second.",
+    "Without a `value` a short piece travels along the bar every 1.5 seconds.",
+    "With reduced motion the bar jumps to its value. Without one the whole bar fades in and out."
+  ],
+  "small": [
+    "It fills the width of its place, and the percent stays at the right of the label."
+  ],
+  "agents": [
+    "`value` goes from 0 to 1, not to 100. Leave it out when you can't tell how long it takes.",
+    "Never pretend with a timer. An honest bar without a value is better.",
+    "`detail` says what is left or used in words: 12 of 40 files.",
+    "`tone` is `done` when it has finished and `alert` when it stopped or is nearly full. Say in `detail` what to do then."
+  ],
+  "related": ["gauge", "usage-meter", "loading", "file-upload"]
+}

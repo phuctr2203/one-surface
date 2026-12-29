@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Switching a chart between day, week, and month.",
+    "Switching a set of files between a list and a grid.",
+    "Choosing between monthly and yearly prices on one page."
+  ],
+  "not": [
+    { "text": "It is an answer in a form that is saved with a button.", "use": "radio-group" },
+    { "text": "Any number of the choices can be on at once.", "use": "toggle-group" },
+    { "text": "The choices are different parts of a page and not the same data.", "use": "tabs" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the chosen part, and out again with the next press." },
+    { "keys": ["Arrow left", "Arrow up"], "does": "Chooses the one before, at once." },
+    { "keys": ["Arrow right", "Arrow down"], "does": "Chooses the one after, at once." }
+  ],
+  "readers": [
+    "These are the browser's own radio buttons, in a group with the name from `label`.",
+    "A screen reader says which one is chosen and how many there are.",
+    "What changes elsewhere on the page is not read aloud. When that matters, say it there."
+  ],
+  "motion": [
+    "The surface slides to the new choice in about half a second. Its front edge leaves first, so it stretches on the way.",
+    "With reduced motion it is simply there."
+  ],
+  "small": [
+    "Each part is at least 44 pixels high and wide, so a finger hits it.",
+    "It doesn't wrap or scroll. On a narrow phone keep to two or three short words, or pass `block` for equal parts over the full width."
+  ],
+  "agents": [
+    "`label` says what is chosen, such as Period. It is not shown, only heard.",
+    "Labels are one word each. Two to four of them.",
+    "`onChange` is called at once, also for every step with the arrow keys. Keep slow loading light, or keep the old data while the new comes.",
+    "Pass `value` with `onChange`, or only `defaultValue`. The first option is chosen when you give neither."
+  ],
+  "related": ["tabs", "toggle-group", "radio-group", "filter-bar"]
+}

@@ -1,0 +1,39 @@
+{
+  "when": [
+    "A comment under an invoice that two colleagues should see.",
+    "A note about a customer that names who takes care of it."
+  ],
+  "not": [
+    { "text": "Nobody has to be told about it.", "use": "text-area" },
+    { "text": "The text needs bold words, lists, or links.", "use": "rich-text-editor" },
+    { "text": "People are only picked, without any text around them.", "use": "multi-select" }
+  ],
+  "keys": [
+    { "keys": ["Letters"], "does": "After an @, narrow the people. The list shows the best four." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Moves through the open list. It goes around at the ends." },
+    { "keys": ["Enter", "Tab"], "does": "Takes the lit person while the list is open. Otherwise they do what they always do." },
+    { "keys": ["Escape"], "does": "Closes the list and leaves the text as it is." },
+    { "keys": ["Backspace"], "does": "Right after a name, takes out the whole name." }
+  ],
+  "readers": [
+    "When the list opens, a reader says how many people fit and how to pick one.",
+    "The keyboard stays in the text the whole time, and the lit person is read.",
+    "The bright marks behind names are only for the eyes. The text itself holds the @ and the name."
+  ],
+  "motion": [
+    "The lower edge grows into the list in 360 milliseconds, and the text doesn't move.",
+    "The picked name travels from the list into the text in 420 milliseconds. With reduced motion it is there at once."
+  ],
+  "small": [
+    "The list is as wide as the field, with rows of 48 pixels. A long name is cut off.",
+    "The field grows with the text up to 288 pixels and then scrolls."
+  ],
+  "agents": [
+    "`value` is an object with `text` and `ids`. Start with an empty text and an empty list.",
+    "Store both. `ids` is who should be told, and a person leaves it when the name leaves the text.",
+    "Two people with the same name can't be told apart in the text. Add something to one `name`.",
+    "Check on your server that everyone in `ids` may see the page before you write to them.",
+    "It has no send button. Put a `Button` below it."
+  ],
+  "related": ["text-area", "rich-text-editor", "multi-select", "chat-box"]
+}

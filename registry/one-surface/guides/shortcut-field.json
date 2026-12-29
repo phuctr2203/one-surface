@@ -1,0 +1,38 @@
+{
+  "when": [
+    "A settings page where people give their own keys to actions such as New invoice.",
+    "Tools people use all day, where a shortcut may clash with another program."
+  ],
+  "not": [
+    { "text": "You only want to show which keys there are.", "use": "key-caps" },
+    { "text": "People look for an action and run it. They don't need a shortcut for each.", "use": "command-search" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Starts listening. The next keys pressed become the shortcut." },
+    { "keys": ["Escape"], "does": "Stops listening and keeps the old shortcut." },
+    { "keys": ["Backspace", "Delete"], "does": "Clears the shortcut, also without listening first." },
+    { "keys": ["Tab"], "does": "Leaves the field, also while it listens." }
+  ],
+  "readers": [
+    "It is a button that says the label and the keys in words: New invoice: Ctrl N.",
+    "While it listens, its name says to press the keys now, or Escape to stop.",
+    "The new shortcut is read aloud, and so is clearing it. Why keys are refused is read at once."
+  ],
+  "motion": [
+    "Each key drops in as a cap in a quarter of a second, and stays for as long as it is held.",
+    "Keys that are refused shake shortly.",
+    "With reduced motion the caps appear at once and nothing shakes."
+  ],
+  "small": [
+    "It needs a real keyboard. Pressing it doesn't open the keyboard of a phone, so hide the setting there or show it as text.",
+    "The button that clears the shortcut is 44 by 44 pixels."
+  ],
+  "agents": [
+    "Save the value as it is, such as `Mod+Shift+K`. `Mod` is Ctrl, or Command on a Mac.",
+    "It only chooses the keys. Listening for them in your app is your work.",
+    "`taken` lists what is in use with the same writing: `{ \"Mod+K\": \"Search\" }`. The name is said when people try it.",
+    "Letters need Ctrl, Command, or Alt with them. Only F1 and the like work alone.",
+    "`onChange` gets nothing when the shortcut was cleared."
+  ],
+  "related": ["key-caps", "command-search", "text-field"]
+}

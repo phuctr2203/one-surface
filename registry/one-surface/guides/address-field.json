@@ -1,0 +1,39 @@
+{
+  "when": [
+    "The delivery address in a checkout, where typing all of it on a phone is slow.",
+    "The address of a new customer that has to be right for the post."
+  ],
+  "not": [
+    { "text": "You only need the city or the country.", "use": "search-select" },
+    { "text": "You have no service that finds addresses. Use a text field for each line.", "use": "text-field" }
+  ],
+  "keys": [
+    { "keys": ["Letters", "Numbers"], "does": "Search for an address, a quarter of a second after the last one." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Moves through what was found and Type it in myself. It goes around at the ends." },
+    { "keys": ["Enter"], "does": "Takes the lit address." },
+    { "keys": ["Escape"], "does": "Closes the list and keeps what was typed." },
+    { "keys": ["Tab"], "does": "Once an address is there, goes from line to line. Search again comes first." }
+  ],
+  "readers": [
+    "The keyboard stays in the field while people move through the list, and the lit address is read.",
+    "It is read aloud when nothing was found or the search doesn't answer.",
+    "After a pick, focus goes to the first line that is still empty, or to the street. The lines are a group with the name of the field."
+  ],
+  "motion": [
+    "The lower edge grows into the list in 360 milliseconds.",
+    "The picked address unfolds into four lines in 460 milliseconds, and each part travels to its line.",
+    "With reduced motion the lines are there at once."
+  ],
+  "small": [
+    "Found addresses take two short lines each, and what doesn't fit is cut off.",
+    "When the list would reach past the screen, the page scrolls up to show it."
+  ],
+  "agents": [
+    "`onSearch` returns a promise with addresses, the best first. Five of them are shown. Ask your own server there, so the key of the service stays secret.",
+    "`value` is `undefined` until something is picked. After that its parts are texts, and some may be empty.",
+    "Check that nothing is empty before saving, and pass `error`. It marks the empty lines by itself.",
+    "Pass `regionLabel`, such as State, for countries that need one. It adds a line, and `region` to the address.",
+    "Don't take the search away when it fails. People can always type the address themselves."
+  ],
+  "related": ["text-field", "search-select", "phone-field", "step-form"]
+}

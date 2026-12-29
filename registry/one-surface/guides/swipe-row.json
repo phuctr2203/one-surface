@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A list of messages on a phone, where a pull to the left deletes and a pull to the right marks as done.",
+    "Tasks that people tick off one after another with a thumb."
+  ],
+  "not": [
+    { "text": "People mostly use a mouse. They won't find out that a row can be pulled.", "use": "action-menu" },
+    { "text": "There are more than two things to do with a row.", "use": "action-menu" },
+    { "text": "Every item wants a decision before the next one comes.", "use": "card-stack" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the row to its actions. An action opens when it gets focus, and closes when focus leaves." },
+    { "keys": ["Enter", "Space"], "does": "Runs the action that has focus." },
+    { "keys": ["Escape"], "does": "Closes the row again." }
+  ],
+  "readers": [
+    "The actions are real buttons, always there, so nobody has to pull. They are called by the action and the row: Delete Northwind Traders.",
+    "Nothing is read after an action. Say it where the row was, for example with an `UndoLine`."
+  ],
+  "motion": [
+    "The row follows the finger. Pulled past half its width, the action takes its color, and letting go runs it.",
+    "The row then slides away in about a third of a second, before the action runs.",
+    "With reduced motion it still follows the finger, and everything else happens at once."
+  ],
+  "small": [
+    "Moving up or down first scrolls the page, and the row stays where it is.",
+    "A short pull leaves the action open, 112 pixels wide. A press anywhere else closes it.",
+    "Pulling to a side without an action gives way only a little."
+  ],
+  "agents": [
+    "`start` comes in when people pull to the right, `end` when they pull to the left. Leave one out if you don't need it.",
+    "`onSelect` runs when the row is gone from view. Take it out of the list there, or it slides back.",
+    "Use a `label` of one short word, since the open action is narrow. `label` on the row says what the row is.",
+    "Show the same actions somewhere else too, such as in an `ActionMenu` or on the opened item."
+  ],
+  "related": ["undo-line", "action-menu", "right-click-menu", "card-stack"]
+}

@@ -1,0 +1,30 @@
+{
+  "when": [
+    "The first time a list or a report is opened, while its rows are on their way.",
+    "One part of a page that comes later than the rest."
+  ],
+  "not": [
+    { "text": "The rows are there already and only get new values. Keep them and fade them.", "use": "table" },
+    { "text": "You know how far the work is.", "use": "progress" },
+    { "text": "A press started it. The button itself shows that it is busy.", "use": "button" }
+  ],
+  "keys": [],
+  "readers": [
+    "Your `label` is read when it appears, such as Loading invoices. The grey shapes are hidden from readers."
+  ],
+  "motion": [
+    "It stays hidden for 300 milliseconds and then fades in over half a second, so a fast page never shows it.",
+    "The shapes get lighter and darker slowly.",
+    "With reduced motion it is there from the start and stands still."
+  ],
+  "small": [
+    "It fills the width of its place. The shapes get narrower with it and keep their height."
+  ],
+  "agents": [
+    "Choose the `shape` of what is coming: `rows`, `text`, `number` or `chart`.",
+    "`count` is how many rows or lines to hold. Pass about as many as will come, so the page doesn't jump.",
+    "`label` says what is loading. Give each one on a page its own.",
+    "Only use it for the first load. Take it away when loading fails, and say what to do."
+  ],
+  "related": ["progress", "empty-state", "shimmer-text", "table"]
+}

@@ -1,0 +1,36 @@
+{
+  "when": [
+    "The one main action of a page or a form, such as Save changes, in `bright` with a quiet one beside it.",
+    "Work of unknown length that starts with a press, where the button itself should show that it is busy.",
+    "A step to another page that should look like an action. Use `ButtonLink` for that."
+  ],
+  "not": [
+    { "text": "The action is hard to undo. The button should then ask its own question.", "use": "confirm-action" },
+    { "text": "There are several ways to do the same thing, and people mostly pick one.", "use": "split-button" },
+    { "text": "Several small icon actions belong together.", "use": "button-group" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Presses the button. While it is busy, nothing happens." },
+    { "keys": ["Enter"], "does": "Follows the link, if it is a `ButtonLink`." }
+  ],
+  "readers": [
+    "It is the browser's own button, or a real link with `ButtonLink`.",
+    "While `busy` it is marked as busy and not available. It keeps its focus, so nobody loses their place.",
+    "`busy` says nothing aloud by itself. `Working` and `Done`, for use inside a surface, are read when they appear."
+  ],
+  "motion": [
+    "It gets 3% smaller while it is pressed, in 150 milliseconds.",
+    "While busy a small ring turns. With reduced motion the ring fades in and out, and the press changes at once."
+  ],
+  "small": [
+    "It is 48 pixels high on the page and 44 inside a surface, on every screen.",
+    "The label never wraps. Keep it short, or it can get wider than a phone."
+  ],
+  "agents": [
+    "On the page use `look=\"bright\"` once and `look=\"quiet\"` for the rest. Inside a surface use `solid`, `soft`, `plain` or `danger`. The default is `solid`.",
+    "Pass `busy` while work runs, and not `disabled`. A disabled button loses its focus.",
+    "The type is `button` unless you say otherwise. In a form pass `type=\"submit\"`.",
+    "An icon alone needs `icon` and an `aria-label`."
+  ],
+  "related": ["button-group", "split-button", "confirm-action", "copy-button"]
+}

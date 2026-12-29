@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A checkout with a page each for the cart, the delivery, and the payment.",
+    "A setup or an application of a few pages, where people want to know how much is left."
+  ],
+  "not": [
+    { "text": "All the questions fit on one page, one after another.", "use": "step-form" },
+    { "text": "The tasks can be done in any order over some days.", "use": "setup-checklist" },
+    { "text": "It is work that runs by itself and people only wait.", "use": "progress" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the finished steps, when going back is allowed." },
+    { "keys": ["Enter", "Space"], "does": "Goes back to the finished step in focus." }
+  ],
+  "readers": [
+    "It is a list with the name from `label`. Finished steps say so, and the current one is marked.",
+    "A finished step is a button that says Back to and its name.",
+    "Moving on is not read aloud here. Put the focus on the heading of the new page, so people know where they are.",
+    "When the button they pressed goes away, the keyboard stays inside the piece."
+  ],
+  "motion": [
+    "The bright part grows into the next step in about half a second, and the name of that step is written out.",
+    "With reduced motion the new step is bright at once."
+  ],
+  "small": [
+    "Under 384 pixels it becomes one line that fills up, such as Step 2 of 4, Delivery. There it only goes back one step.",
+    "From 768 pixels on, every step shows its short name. In between, only the current one has its name."
+  ],
+  "agents": [
+    "`at` counts from 0. When it equals the number of steps, everything is finished and `doneLabel` shows.",
+    "Raise `at` only when your server has taken the step.",
+    "Pass `onBack` only when going back is safe. It gets the number of the step, and keeps what people typed only if you do.",
+    "Give `short` one word when `label` is longer, such as Cart for Your cart.",
+    "After the last step nobody can go back. The buttons are gone then."
+  ],
+  "related": ["step-form", "setup-checklist", "progress", "breadcrumbs"]
+}

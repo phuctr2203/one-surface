@@ -1,0 +1,33 @@
+{
+  "when": [
+    "The settings of an account or a workspace, in three to six groups with a heading each.",
+    "A page with many single settings, where each one shows what it is set to now."
+  ],
+  "not": [
+    { "text": "It is a form people fill in once from top to bottom.", "use": "step-form" },
+    { "text": "There are only one or two switches. Put them where they matter.", "use": "switch" },
+    { "text": "It is a list of facts that nobody changes.", "use": "data-row" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the controls you put in. The groups and rows add no keys of their own." }
+  ],
+  "readers": [
+    "Every group is a part of the page with the name of its heading, so people can jump from group to group.",
+    "The words of a row are not tied to its control. The control needs a name that makes sense without them."
+  ],
+  "motion": [
+    "Nothing moves by itself. The controls inside bring their own motion."
+  ],
+  "small": [
+    "Under 768 pixels the heading of a group stands above its settings. On wider places it stands to the left.",
+    "A control that doesn't fit beside its words goes to the next line."
+  ],
+  "agents": [
+    "`SettingsSection` is a group with a `title` and one sentence in `detail`. Put `SettingRow` and `Switch` inside.",
+    "In a `SettingRow`, `detail` says what it is set to now, such as Northwind Traders.",
+    "For on and off use `Switch` by itself. It already has a label and a detail, so it needs no row around it.",
+    "Pass `quiet` and `align` set to `end` to the control in a row, so it sits back and grows to the left.",
+    "Put what destroys something into the last group, with `ConfirmAction`."
+  ],
+  "related": ["switch", "quick-form", "unsaved-changes-bar", "confirm-action"]
+}

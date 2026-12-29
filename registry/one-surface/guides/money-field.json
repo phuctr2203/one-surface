@@ -1,0 +1,41 @@
+{
+  "when": [
+    "A credit limit or a budget, where one zero too many would be bad.",
+    "The amount of an offer that can be in dollars or in euros.",
+    "A form where the amount is the most important answer and should be large."
+  ],
+  "not": [
+    { "text": "It is a number of things, such as seats or days.", "use": "number-field" },
+    { "text": "People choose roughly where in a range, such as a price they want to pay.", "use": "slider" },
+    { "text": "The amount is only shown and not changed.", "use": "headline-number" }
+  ],
+  "keys": [
+    { "keys": ["Numbers"], "does": "Writes the amount. The commas come by themselves." },
+    { "keys": ["Tab"], "does": "Goes from the amount to the currency, when there is a choice." },
+    { "keys": ["Enter", "Space"], "does": "On the currency, opens the list and takes the lit one." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "In the open list, goes from currency to currency." },
+    { "keys": ["Escape"], "does": "Closes the list and keeps the currency." }
+  ],
+  "readers": [
+    "It is a normal text field with its label. The moving digits are a drawing on top and are hidden.",
+    "An amount over the most is read at once. One under the least is read when people leave the field.",
+    "The words for large amounts are for the eyes. After a currency is picked, focus goes to the amount."
+  ],
+  "motion": [
+    "The digits glide apart for a new comma in 220 milliseconds.",
+    "The field grows into the list of currencies in about half a second, with the amount on top.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "The digits get smaller as the amount gets longer, from 44 pixels down to 24.",
+    "A phone shows the number keyboard, with a point only when the currency has cents."
+  ],
+  "agents": [
+    "`value` is a number such as 1250.5, and `undefined` when empty. It is not in cents, so turn it into whole cents before you add amounts up.",
+    "`min` and `max` only show a message. The amount is still passed on, so check it before saving.",
+    "Changing the currency doesn't change the amount. Work out the new one yourself in `onCurrencyChange` if you want that.",
+    "The choice of a currency only shows with two or more `currencies`. Use three letters, such as USD.",
+    "From 100,000 on, the amount is also said in words. Don't add a hint for that."
+  ],
+  "related": ["number-field", "text-field", "slider", "headline-number"]
+}

@@ -1,0 +1,41 @@
+{
+  "when": [
+    "The day a bill is due or a task should be done.",
+    "A day for a delivery, where weekends can't be picked."
+  ],
+  "not": [
+    { "text": "You need a first and a last day.", "use": "date-range" },
+    { "text": "People should see what is on each day.", "use": "event-calendar" },
+    { "text": "It is a birthday. Typing it is faster than turning back many years.", "use": "text-field" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the calendar. On a day, picks it and closes the calendar." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "One day back or on." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "One week back or on." },
+    { "keys": ["Home", "End"], "does": "First or last day of the week." },
+    { "keys": ["Page up", "Page down"], "does": "One month back or on." },
+    { "keys": ["Shift Page up", "Shift Page down"], "does": "One year back or on." },
+    { "keys": ["Escape"], "does": "Closes the calendar and keeps the old day." }
+  ],
+  "readers": [
+    "The closed field is a button that says the label and the day in words.",
+    "Focus opens on the picked day, or on today. Every day has its full name with weekday, month, and year.",
+    "Turning the page reads the new month. Days that can't be picked can be reached and say that they are not available."
+  ],
+  "motion": [
+    "The field grows into the calendar in about half a second, and day, month, and year travel to their places.",
+    "A new month slides in from its side in 240 milliseconds.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "The calendar is 332 pixels wide and never wider than the screen. Days are 44 pixels high.",
+    "It is the same calendar on a phone. The phone's own picker doesn't open."
+  ],
+  "agents": [
+    "`value`, `min` and `max` are text such as `2026-12-29`. Don't pass a `Date`.",
+    "`isOff` gets a day as text and returns true when it can't be picked.",
+    "`locale` changes names and order, `weekStart` the first column: 1 is Monday, 0 is Sunday. Without them it is English with Monday first.",
+    "Pass `today` when the page is made on a server. The server's day can differ from the person's."
+  ],
+  "related": ["date-range", "time-picker", "event-calendar"]
+}

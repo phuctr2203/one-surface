@@ -1,0 +1,36 @@
+{
+  "when": [
+    "The end of an article, when people liked it and may want the next one.",
+    "A public page before the footer, with the title of the last mail as proof of what comes."
+  ],
+  "not": [
+    { "text": "People create an account or come back to one.", "use": "sign-in" },
+    { "text": "They want an answer from you.", "use": "contact-section" },
+    { "text": "It is one address inside an app, such as inviting somebody.", "use": "quick-form" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the field to Join." },
+    { "keys": ["Enter"], "does": "In the field, joins." }
+  ],
+  "readers": [
+    "The field is called Your email, and how often mail comes is read with it.",
+    "A mistake or a failure is read at once, and focus goes back to the field when people pressed Enter in it.",
+    "After joining, it is read aloud that the next mail goes to this address, and focus stays at that place."
+  ],
+  "motion": [
+    "The address people typed travels into the sentence that the next mail goes there, in about half a second.",
+    "The day of the next mail fades in after that. With reduced motion both are there at once."
+  ],
+  "small": [
+    "It fills a phone and is at most 800 pixels wide.",
+    "On a narrow place a long address goes to its own line and is cut off at the end."
+  ],
+  "agents": [
+    "`onJoin` returns a promise. Throw when it failed. The address stays in the field.",
+    "`often` is said without a full stop, such as One mail on the first Tuesday of the month. Keep to it.",
+    "`last` and `next` must be true: a mail you really sent, and the day the next one goes out.",
+    "It says that every mail has a way out, so every mail needs a link to leave.",
+    "Where the law asks for it, send a mail first that people have to confirm, and say so in `often`."
+  ],
+  "related": ["contact-section", "sign-in", "landing", "quick-form"]
+}

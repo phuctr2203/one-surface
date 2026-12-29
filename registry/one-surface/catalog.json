@@ -1,0 +1,3878 @@
+[
+  {
+    "name": "surface",
+    "kind": "core",
+    "files": [
+      "surface.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "The shape everything is made from. Morphs between views and carries Shared elements across.",
+    "use": "Building something the other components don't cover.",
+    "tags": [
+      "morph",
+      "dialog",
+      "modal",
+      "popover",
+      "sheet",
+      "dropdown",
+      "animation"
+    ],
+    "example": "<Surface view={open ? \"details\" : \"rest\"} label=\"Order\" onDismiss={() => setOpen(false)}>\n  {open ? <Details /> : <Trigger onClick={() => setOpen(true)}><Shared id=\"total\">$42</Shared></Trigger>}\n</Surface>"
+  },
+  {
+    "name": "button",
+    "kind": "core",
+    "files": [
+      "button.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "link",
+      "told"
+    ],
+    "summary": "The main action, and quieter ones beside it. ButtonLink goes to a page, and Trigger, Row, Spinner, Working, and Done go inside a surface.",
+    "use": "Any pressable thing. On the page use look=\"bright\" for the main action and look=\"quiet\" for the rest. Pass busy while work runs.",
+    "tags": [
+      "button",
+      "row",
+      "list item",
+      "spinner",
+      "loading",
+      "success"
+    ],
+    "example": "<Button look=\"bright\" busy={saving} onClick={save}>Save changes</Button>",
+    "group": "Actions"
+  },
+  {
+    "name": "action-menu",
+    "kind": "component",
+    "files": [
+      "action-menu.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button"
+    ],
+    "summary": "A button that grows into a short list of actions.",
+    "use": "Two to seven actions on one thing. Replaces dropdown menus. In a list, pass quiet and an icon.",
+    "tags": [
+      "menu",
+      "dropdown",
+      "actions",
+      "overflow",
+      "more",
+      "kebab"
+    ],
+    "example": "<ActionMenu label=\"Invoice 4821\" actions={[{ label: \"Send reminder\", onSelect: remind }]} />",
+    "group": "Actions"
+  },
+  {
+    "name": "confirm-action",
+    "kind": "component",
+    "files": [
+      "confirm-action.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "use-task"
+    ],
+    "summary": "A button that asks its own question, does the work, and reports back.",
+    "use": "Anything destructive or hard to undo. Replaces confirm dialogs and their toasts. Pass quiet when it repeats in a list. Pass once for what must not happen twice, such as a refund.",
+    "tags": [
+      "delete",
+      "confirm",
+      "dialog",
+      "modal",
+      "destructive",
+      "alert"
+    ],
+    "example": "<ConfirmAction label=\"Delete workspace\" consequence=\"This removes 14 reports for everyone. You can't undo it.\" doneLabel=\"Workspace deleted\" onConfirm={remove} />",
+    "group": "Actions"
+  },
+  {
+    "name": "quick-form",
+    "kind": "component",
+    "files": [
+      "quick-form.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "use-task"
+    ],
+    "summary": "A button that grows into a one-field form, with fixing hints and saved input on failure.",
+    "use": "Inviting, renaming, subscribing, adding one item. Replaces small form dialogs.",
+    "tags": [
+      "form",
+      "input",
+      "invite",
+      "email",
+      "rename",
+      "subscribe",
+      "dialog",
+      "validation"
+    ],
+    "example": "<QuickForm label=\"Invite teammate\" field=\"Work email\" type=\"email\" submitLabel=\"Send invite\" doneLabel=\"Invite sent\" onSubmit={invite} />",
+    "group": "Actions"
+  },
+  {
+    "name": "collect-payments",
+    "kind": "recipe",
+    "files": [
+      "collect-payments.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "use-task",
+      "told"
+    ],
+    "summary": "A button that grows into a list, then one payment, then its receipt. The reference for multi-step flows.",
+    "use": "Adapting to any queue: approvals, reviews, failed jobs, unread requests.",
+    "tags": [
+      "payment",
+      "invoice",
+      "queue",
+      "inbox",
+      "approval",
+      "review",
+      "notification",
+      "flow",
+      "steps",
+      "wizard"
+    ],
+    "example": "<CollectPayments payments={payments} onCollect={collect} />",
+    "group": "Actions"
+  },
+  {
+    "name": "copy-button",
+    "kind": "component",
+    "files": [
+      "copy-button.tsx"
+    ],
+    "needs": [
+      "button",
+      "told"
+    ],
+    "summary": "Copies, then says so in its own place (CopyButton), and a link or key that is its own copy button (CopyValue).",
+    "use": "Links, keys, codes, and code samples. Use CopyValue when people only ever copy the value and never edit it.",
+    "tags": [
+      "copy",
+      "clipboard",
+      "share link",
+      "api key",
+      "invite link",
+      "snippet"
+    ],
+    "example": "<CopyButton text={link} label=\"Copy link\" />\n\n<CopyValue label=\"Invite link\" value={link} hint=\"Works for 7 days.\" />",
+    "group": "Actions"
+  },
+  {
+    "name": "button-group",
+    "kind": "component",
+    "files": [
+      "button-group.tsx"
+    ],
+    "needs": [
+      "strip"
+    ],
+    "summary": "Two to five related actions in one shape. Icons say their name when you point at them.",
+    "use": "Actions that belong together, such as undo and redo, or previous and next. To choose a view, use segmented-control.",
+    "tags": [
+      "group",
+      "undo",
+      "redo",
+      "icons",
+      "button bar"
+    ],
+    "example": "<ButtonGroup label=\"History\" actions={[{ label: \"Undo\", icon: <Undo />, onSelect: undo }, { label: \"Redo\", icon: <Redo />, onSelect: redo }]} />",
+    "group": "Actions"
+  },
+  {
+    "name": "toggle-group",
+    "kind": "component",
+    "files": [
+      "toggle-group.tsx"
+    ],
+    "needs": [
+      "strip"
+    ],
+    "summary": "Things that can each be on or off. Neighbours that are on join into one surface.",
+    "use": "Formatting such as bold and italic, or filters where any number can be on. For one choice out of a few, use segmented-control.",
+    "tags": [
+      "pressed",
+      "bold",
+      "italic",
+      "formatting",
+      "multiple",
+      "on off"
+    ],
+    "example": "<ToggleGroup label=\"Text style\" value={style} onChange={setStyle} options={[{ value: \"bold\", label: \"Bold\", icon: <Bold /> }]} />",
+    "group": "Actions"
+  },
+  {
+    "name": "split-button",
+    "kind": "component",
+    "files": [
+      "split-button.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "use-task"
+    ],
+    "summary": "One action with a few ways to do it. The way you pick becomes the button.",
+    "use": "When people usually do it one way but sometimes another, such as send now or send tomorrow. For unrelated actions, use action-menu.",
+    "tags": [
+      "split",
+      "send later",
+      "merge",
+      "publish",
+      "schedule",
+      "options"
+    ],
+    "example": "<SplitButton ways={[{ value: \"now\", label: \"Send now\", doneLabel: \"Sent\" }, { value: \"later\", label: \"Send tomorrow\", detail: \"At 9:00 their time\", doneLabel: \"Planned for 9:00\" }]} onRun={send} />",
+    "group": "Actions"
+  },
+  {
+    "name": "hold-to-confirm",
+    "kind": "component",
+    "files": [
+      "hold-to-confirm.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "use-task"
+    ],
+    "summary": "Hold to do it at once. A short press asks first, so nobody has to be able to hold.",
+    "use": "Destroying things in a tool people use all day. If it happens rarely, use confirm-action.",
+    "tags": [
+      "hold",
+      "long press",
+      "press and hold",
+      "destructive",
+      "danger"
+    ],
+    "example": "<HoldToConfirm label=\"Stop server\" consequence=\"12 people are using it right now.\" doneLabel=\"Server stopped\" onConfirm={stop} />",
+    "group": "Actions"
+  },
+  {
+    "name": "theme-switch",
+    "kind": "component",
+    "files": [
+      "theme-switch.tsx"
+    ],
+    "needs": [
+      "hint",
+      "motion"
+    ],
+    "summary": "One button for dark and light. It grows until it is the page.",
+    "use": "The top bar or the settings page. Also gives you useTheme and switchTheme, for a menu or a shortcut.",
+    "tags": [
+      "theme",
+      "dark mode",
+      "light mode",
+      "appearance",
+      "night",
+      "sun",
+      "moon"
+    ],
+    "example": "<ThemeSwitch align=\"end\" />",
+    "group": "Actions"
+  },
+  {
+    "name": "right-click-menu",
+    "kind": "component",
+    "files": [
+      "right-click-menu.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "action-menu"
+    ],
+    "summary": "An item that grows into its own actions on right-click, a long press, or the menu key.",
+    "use": "Files, cards, and other things people arrange. Never the only way to reach an action: show it somewhere else too.",
+    "tags": [
+      "context menu",
+      "right click",
+      "long press",
+      "secondary",
+      "file"
+    ],
+    "example": "<RightClickMenu label=\"Q4 report\" onOpen={open} actions={[{ label: \"Rename\", onSelect: rename }]}>\n  <FileFace name=\"Q4 report\" />\n</RightClickMenu>",
+    "group": "Actions",
+    "title": "Right-click menu"
+  },
+  {
+    "name": "floating-toolbar",
+    "kind": "component",
+    "files": [
+      "floating-toolbar.tsx"
+    ],
+    "needs": [
+      "headline-number"
+    ],
+    "summary": "Says how long a list is. Select something, and it grows into what you can do with it.",
+    "use": "Acting on several rows at once. Put it right after the list, inside the same parent, so it stays in reach while the list scrolls.",
+    "tags": [
+      "bulk actions",
+      "selection",
+      "selected",
+      "toolbar",
+      "batch",
+      "multi select rows"
+    ],
+    "example": "<FloatingToolbar count={picked.length} rest=\"12 invoices\" onClear={clear} actions={[{ label: \"Archive\", icon: <Archive />, onSelect: archive }]} />",
+    "group": "Actions"
+  },
+  {
+    "name": "swipe-row",
+    "kind": "component",
+    "files": [
+      "swipe-row.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "A row you pull aside. A short pull shows the action, and a long one does it.",
+    "use": "Lists on phones, such as messages or tasks. Mouse users need the same actions in a menu. Leave an undo-line where the row was.",
+    "tags": [
+      "swipe",
+      "gesture",
+      "mobile",
+      "touch",
+      "archive",
+      "mail",
+      "list"
+    ],
+    "example": "<SwipeRow label={mail.from} start={{ label: \"Done\", tone: \"done\", onSelect: finish }} end={{ label: \"Delete\", tone: \"danger\", onSelect: remove }}>\n  <MailRow {...mail} />\n</SwipeRow>",
+    "group": "Actions"
+  },
+  {
+    "name": "text-field",
+    "kind": "component",
+    "files": [
+      "text-field.tsx"
+    ],
+    "needs": [
+      "field"
+    ],
+    "summary": "One line of text. The field lights up as the surface while you are in it. Takes prefix and suffix.",
+    "use": "Names, emails, amounts, and other short values.",
+    "tags": [
+      "input",
+      "text",
+      "email",
+      "price",
+      "form",
+      "field"
+    ],
+    "example": "<TextField label=\"Work email\" type=\"email\" hint=\"We only use this to sign you in.\" />",
+    "group": "Forms"
+  },
+  {
+    "name": "text-area",
+    "kind": "component",
+    "files": [
+      "text-area.tsx"
+    ],
+    "needs": [
+      "field"
+    ],
+    "summary": "Several lines of text. Grows as you type and counts down near the limit.",
+    "use": "Messages, notes, descriptions, and comments.",
+    "tags": [
+      "textarea",
+      "multiline",
+      "message",
+      "comment",
+      "note",
+      "description",
+      "form",
+      "field"
+    ],
+    "example": "<TextArea label=\"Short bio\" maxLength={120} />",
+    "group": "Forms"
+  },
+  {
+    "name": "number-field",
+    "kind": "component",
+    "files": [
+      "number-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "motion"
+    ],
+    "summary": "A number to type or nudge, with plus and minus buttons, limits, and a unit.",
+    "use": "Quantities people adjust by small amounts: seats, days, copies. For prices and ids use text-field.",
+    "tags": [
+      "number",
+      "quantity",
+      "stepper",
+      "counter",
+      "amount",
+      "increment",
+      "form",
+      "field"
+    ],
+    "example": "<NumberField label=\"Seats\" value={seats} onChange={setSeats} min={1} max={50} />",
+    "group": "Forms"
+  },
+  {
+    "name": "password-field",
+    "kind": "component",
+    "files": [
+      "password-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "text-field"
+    ],
+    "summary": "A password you can show, with a Caps Lock notice and rules that tick off.",
+    "use": "Signing in, or choosing a new password.",
+    "tags": [
+      "password",
+      "secret",
+      "sign up",
+      "form"
+    ],
+    "example": "<PasswordField label=\"New password\" autoComplete=\"new-password\" value={pw} onChange={setPw} rules={[{ label: \"At least 12 characters\", test: (v) => v.length >= 12 }]} />",
+    "group": "Forms"
+  },
+  {
+    "name": "code-field",
+    "kind": "component",
+    "files": [
+      "code-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "motion"
+    ],
+    "summary": "Boxes for a one-time code. Pasting and phone autofill work.",
+    "use": "Confirming an email, a phone, or a second sign-in step.",
+    "tags": [
+      "otp",
+      "code",
+      "pin",
+      "verification",
+      "two-factor",
+      "2fa",
+      "confirm",
+      "form"
+    ],
+    "example": "<CodeField label=\"Code from your email\" value={code} onChange={setCode} onComplete={verify} />",
+    "group": "Forms"
+  },
+  {
+    "name": "select-field",
+    "kind": "component",
+    "files": [
+      "select-field.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "field",
+      "picker-field"
+    ],
+    "summary": "A form field that becomes its own list of options.",
+    "use": "Choosing one of four to ten options in a form. With fewer use radio-group, with more use search-select.",
+    "tags": [
+      "select",
+      "picker",
+      "dropdown",
+      "combobox",
+      "form",
+      "input",
+      "option"
+    ],
+    "example": "<SelectField label=\"Access\" value={role} onChange={setRole} options={[\"Can view\", \"Can edit\"]} />",
+    "group": "Forms"
+  },
+  {
+    "name": "search-select",
+    "kind": "component",
+    "files": [
+      "search-select.tsx"
+    ],
+    "needs": [
+      "surface",
+      "field",
+      "picker-field",
+      "search",
+      "told"
+    ],
+    "summary": "A field that becomes a search box over its own list. Ignores accents and case.",
+    "use": "Choosing one of more than ten options, such as people or countries.",
+    "tags": [
+      "search",
+      "autocomplete",
+      "combobox",
+      "typeahead",
+      "people",
+      "country",
+      "select",
+      "form"
+    ],
+    "example": "<SearchSelect label=\"Owner\" searchLabel=\"Search people\" options={people} value={owner} onChange={setOwner} />",
+    "group": "Forms"
+  },
+  {
+    "name": "tag-field",
+    "kind": "component",
+    "files": [
+      "tag-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "motion"
+    ],
+    "summary": "Short words or addresses that collect in the field. Catches repeats.",
+    "use": "Labels, keywords, or several email addresses.",
+    "tags": [
+      "tags",
+      "chips",
+      "labels",
+      "keywords",
+      "recipients",
+      "multiple",
+      "form"
+    ],
+    "example": "<TagField label=\"Topics\" value={topics} onChange={setTopics} hint=\"Press Enter after each one.\" />",
+    "group": "Forms"
+  },
+  {
+    "name": "checkbox",
+    "kind": "component",
+    "files": [
+      "checkbox.tsx"
+    ],
+    "needs": [
+      "field"
+    ],
+    "summary": "A box to tick, with an optional detail line, error, and mixed state for groups.",
+    "use": "Picking any number of things, or agreeing to something, before pressing save.",
+    "tags": [
+      "checkbox",
+      "tick",
+      "agree",
+      "terms",
+      "multiple",
+      "select all",
+      "form"
+    ],
+    "example": "<Checkbox label=\"Email me when a payment fails\" defaultChecked />",
+    "group": "Forms"
+  },
+  {
+    "name": "radio-group",
+    "kind": "component",
+    "files": [
+      "radio-group.tsx"
+    ],
+    "needs": [
+      "field",
+      "motion"
+    ],
+    "summary": "Two to six choices, all visible. The surface slides to the chosen one.",
+    "use": "Picking one of a few options worth comparing, such as a plan.",
+    "tags": [
+      "radio",
+      "choice",
+      "option",
+      "plan",
+      "choose one",
+      "form"
+    ],
+    "example": "<RadioGroup label=\"Plan\" defaultValue=\"team\" options={[{ value: \"solo\", label: \"Solo\" }, { value: \"team\", label: \"Team\" }]} />",
+    "group": "Forms"
+  },
+  {
+    "name": "switch",
+    "kind": "component",
+    "files": [
+      "switch.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "An on or off setting with an optional detail line. The knob stretches on its way across and lands round.",
+    "use": "Settings that take effect at once, with no save button.",
+    "tags": [
+      "switch",
+      "toggle",
+      "on",
+      "off",
+      "setting",
+      "preference"
+    ],
+    "example": "<Switch label=\"Weekly summary\" checked={on} onChange={(e) => setOn(e.target.checked)} />",
+    "group": "Forms"
+  },
+  {
+    "name": "slider",
+    "kind": "component",
+    "files": [
+      "slider.tsx"
+    ],
+    "needs": [
+      "field"
+    ],
+    "summary": "A thick bar to pull, with the value shown above it. Shows stops when there are ten steps or fewer.",
+    "use": "Choosing roughly where in a range: budget, volume, threshold. When the exact number matters use number-field.",
+    "tags": [
+      "slider",
+      "range",
+      "volume",
+      "threshold",
+      "budget",
+      "drag",
+      "form"
+    ],
+    "example": "<Slider label=\"Warn me at\" value={limit} onChange={setLimit} step={5} format={(n) => `${n}%`} />",
+    "group": "Forms"
+  },
+  {
+    "name": "date-picker",
+    "kind": "component",
+    "files": [
+      "date-picker.tsx"
+    ],
+    "needs": [
+      "field",
+      "picker-field",
+      "calendar"
+    ],
+    "summary": "A field that becomes a calendar. Takes limits, blocked days, language, and first day of the week.",
+    "use": "Picking one day within about a year of today. For birthdays use text-field, since paging back decades is slow.",
+    "tags": [
+      "date",
+      "day",
+      "calendar",
+      "schedule",
+      "due",
+      "deadline",
+      "form",
+      "field"
+    ],
+    "example": "<DatePicker label=\"Due date\" value={due} onChange={setDue} min=\"2026-12-28\" />",
+    "group": "Forms"
+  },
+  {
+    "name": "date-range",
+    "kind": "component",
+    "files": [
+      "date-range.tsx"
+    ],
+    "needs": [
+      "field",
+      "picker-field",
+      "calendar"
+    ],
+    "summary": "First and last day in one field. The days between fill in as you point.",
+    "use": "Holidays, bookings, and report periods.",
+    "tags": [
+      "date",
+      "range",
+      "period",
+      "from",
+      "to",
+      "booking",
+      "between",
+      "form"
+    ],
+    "example": "<DateRange label=\"Report covers\" value={range} onChange={setRange} />",
+    "group": "Forms"
+  },
+  {
+    "name": "file-upload",
+    "kind": "component",
+    "files": [
+      "file-upload.tsx"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "keep-focus"
+    ],
+    "summary": "Drop files or choose them. Each row fills as it uploads, and can be stopped, retried, or removed.",
+    "use": "Attaching documents or images.",
+    "tags": [
+      "file",
+      "upload",
+      "drop",
+      "attach",
+      "image",
+      "document",
+      "progress",
+      "form"
+    ],
+    "example": "<FileUpload label=\"Receipts\" multiple accept=\"image/*,.pdf\" kinds=\"an image or PDF\" maxSize={10} onUpload={send} />",
+    "group": "Forms"
+  },
+  {
+    "name": "step-form",
+    "kind": "component",
+    "files": [
+      "step-form.tsx"
+    ],
+    "needs": [
+      "button",
+      "fold",
+      "keep-focus"
+    ],
+    "summary": "A long form, one question at a time. Finished steps fold into their answers and can be reopened.",
+    "use": "Setup, onboarding, and checkout with two to six steps.",
+    "tags": [
+      "steps",
+      "wizard",
+      "multi-step",
+      "onboarding",
+      "setup",
+      "checkout",
+      "stepper",
+      "form"
+    ],
+    "example": "<StepForm submitLabel=\"Create workspace\" doneLabel=\"Workspace created\" onSubmit={create} steps={[{ title: \"Name\", summary: name, content: <TextField label=\"Name\" /> }]} />",
+    "group": "Forms"
+  },
+  {
+    "name": "signature-pad",
+    "kind": "component",
+    "files": [
+      "signature-pad.tsx"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "motion"
+    ],
+    "summary": "A quiet field that lights up from the spot where your pen lands. When you are done the light leaves, and the ink stays on its line as an SVG or a PNG.",
+    "use": "Contracts, deliveries, and consent, on a phone or a computer. People who can't draw type their name instead. If a checked box is enough, use checkbox.",
+    "tags": [
+      "signature",
+      "sign",
+      "draw",
+      "ink",
+      "pen",
+      "contract",
+      "svg",
+      "png",
+      "form"
+    ],
+    "example": "<SignaturePad label=\"Your signature\" name=\"Felix Tran\" onChange={(signature) => save(signature?.svg)} />",
+    "group": "Forms"
+  },
+  {
+    "name": "shortcut-field",
+    "kind": "component",
+    "files": [
+      "shortcut-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "mac",
+      "motion"
+    ],
+    "summary": "Press it, then press the keys. Each key appears as a cap that stays down while you hold it, and a clash says who already uses it.",
+    "use": "Settings where people choose their own keyboard shortcuts. Save the value as it is: Mod means Ctrl, or Command on a Mac.",
+    "tags": [
+      "shortcut",
+      "keyboard",
+      "hotkey",
+      "keys",
+      "record",
+      "settings",
+      "form"
+    ],
+    "example": "<ShortcutField label=\"New invoice\" value={keys} onChange={setKeys} taken={{ \"Mod+K\": \"Search\" }} />",
+    "group": "Forms"
+  },
+  {
+    "name": "drag-number",
+    "kind": "component",
+    "files": [
+      "drag-number.tsx"
+    ],
+    "needs": [
+      "rolling-number",
+      "motion",
+      "pull"
+    ],
+    "summary": "A number inside a sentence that grows while you drag it sideways. Press it to type, or use the arrow keys.",
+    "use": "Small numbers in a line of text or a settings row, where people try a few values. For a number in a form use number-field.",
+    "tags": [
+      "number",
+      "scrub",
+      "drag",
+      "inline",
+      "sentence",
+      "settings",
+      "amount"
+    ],
+    "example": "<DragNumber label=\"Days before\" value={days} onChange={setDays} min={0} max={14} />",
+    "group": "Forms"
+  },
+  {
+    "name": "range-with-counts",
+    "kind": "component",
+    "files": [
+      "range-with-counts.tsx"
+    ],
+    "needs": [
+      "field",
+      "rolling-number"
+    ],
+    "summary": "A bright window over bars that show how many things sit at each value. The bars change color exactly at its edges, and the headline counts what is inside.",
+    "use": "Filtering by price, size, or age when people need to see where most things are. For a single value use slider.",
+    "tags": [
+      "range",
+      "price",
+      "filter",
+      "histogram",
+      "slider",
+      "between",
+      "minimum",
+      "maximum"
+    ],
+    "example": "<RangeWithCounts label=\"Monthly rent\" items={homes.map((h) => h.rent)} value={rent} onChange={setRent} step={50} noun={[\"home\", \"homes\"]} />",
+    "group": "Forms"
+  },
+  {
+    "name": "ruler-slider",
+    "kind": "component",
+    "files": [
+      "ruler-slider.tsx"
+    ],
+    "needs": [
+      "field",
+      "rolling-number",
+      "motion",
+      "pull"
+    ],
+    "summary": "A ruler that slides under a bright window. Throw it and it slows down, then stops on a whole step.",
+    "use": "One number out of a long range that people know well: weight, height, minutes. For a rough choice use slider, and for typing use number-field.",
+    "tags": [
+      "ruler",
+      "slider",
+      "weight",
+      "height",
+      "minutes",
+      "wheel",
+      "dial",
+      "form"
+    ],
+    "example": "<RulerSlider label=\"Your weight\" value={weight} onChange={setWeight} min={30} max={200} unit=\"kg\" />",
+    "group": "Forms"
+  },
+  {
+    "name": "stretch-slider",
+    "kind": "component",
+    "files": [
+      "stretch-slider.tsx"
+    ],
+    "needs": [
+      "field",
+      "motion",
+      "pull"
+    ],
+    "summary": "A thick bar that holds its own name and value, which change color at the moving edge. Pull past an end and the whole bar stretches, then springs back.",
+    "use": "Things people feel rather than count: volume, brightness, opacity. For stops, or the value above the bar, use slider.",
+    "tags": [
+      "slider",
+      "volume",
+      "brightness",
+      "opacity",
+      "stretch",
+      "drag",
+      "form"
+    ],
+    "example": "<StretchSlider label=\"Volume\" value={volume} onChange={setVolume} />",
+    "group": "Forms"
+  },
+  {
+    "name": "filter-bar",
+    "kind": "component",
+    "files": [
+      "filter-bar.tsx"
+    ],
+    "needs": [
+      "button",
+      "rolling-number",
+      "picker-field",
+      "surface",
+      "keep-focus"
+    ],
+    "summary": "A filter people read as a sentence: \"3 invoices that are late from any customer in December\". Each part grows into its choices, and the number rolls to what matches.",
+    "use": "The top of a list or report with two to five filters people combine. For separate filters above a table use filter-chips.",
+    "tags": [
+      "filter",
+      "sentence",
+      "query",
+      "search",
+      "count",
+      "list",
+      "report",
+      "sort"
+    ],
+    "example": "<FilterBar label=\"Filter invoices\" count={found.length}>invoices that are <FilterWord label=\"Status\" options={statuses} value={status} onChange={setStatus} /></FilterBar>",
+    "group": "Forms"
+  },
+  {
+    "name": "filter-chips",
+    "kind": "component",
+    "files": [
+      "filter-chips.tsx"
+    ],
+    "needs": [
+      "button",
+      "motion",
+      "picker-field",
+      "surface",
+      "keep-focus"
+    ],
+    "summary": "Filters that grow into their own choices. Once set, a chip lights up and says its answer, such as \"Late\", with a way to clear it in place.",
+    "use": "Above a table or list, for two to eight separate filters. For a few filters that read well as one sentence use filter-bar.",
+    "tags": [
+      "filter",
+      "chips",
+      "facet",
+      "status",
+      "clear",
+      "table",
+      "list",
+      "multiple"
+    ],
+    "example": "<FilterChips label=\"Filter invoices\" filters={filters} value={value} onChange={setValue} />",
+    "group": "Forms"
+  },
+  {
+    "name": "rich-text-editor",
+    "kind": "component",
+    "files": [
+      "rich-text-editor.tsx"
+    ],
+    "needs": [
+      "field",
+      "motion",
+      "toggle-group"
+    ],
+    "summary": "Writing with bold, links, lists, headings, and quotes. The tools stay calm until you write, and the link tool grows into its own address field. Gives back clean, safe HTML.",
+    "use": "Messages, notes, and descriptions that need a little formatting. For plain words use text-area. Clean the HTML on your server too before you store it.",
+    "tags": [
+      "editor",
+      "rich text",
+      "formatting",
+      "bold",
+      "link",
+      "list",
+      "html",
+      "write",
+      "form"
+    ],
+    "example": "<RichTextEditor label=\"Message\" defaultValue={saved} onChange={setHtml} />",
+    "group": "Forms"
+  },
+  {
+    "name": "headline-number",
+    "kind": "component",
+    "files": [
+      "headline-number.tsx"
+    ],
+    "needs": [
+      "rolling-number"
+    ],
+    "summary": "One big number whose digits roll when it changes, with how it changed in words.",
+    "use": "The one number a page is about, or two to four smaller ones.",
+    "tags": [
+      "number",
+      "stat",
+      "metric",
+      "kpi",
+      "total",
+      "revenue",
+      "dashboard",
+      "counter"
+    ],
+    "example": "<HeadlineNumber label=\"Revenue this month\" value=\"$245,306\" change=\"12% more than November\" good />",
+    "group": "Showing information"
+  },
+  {
+    "name": "status-label",
+    "kind": "component",
+    "files": [
+      "status-label.tsx"
+    ],
+    "needs": [
+      "button"
+    ],
+    "summary": "The state of one thing, as an icon and a word. Only trouble gets a colored word.",
+    "use": "Paid, failed, paused, sending. Not for categories.",
+    "tags": [
+      "status",
+      "state",
+      "badge",
+      "pill",
+      "chip",
+      "failed",
+      "paid"
+    ],
+    "example": "<StatusLabel state=\"alert\">Failed</StatusLabel>",
+    "group": "Showing information"
+  },
+  {
+    "name": "person",
+    "kind": "component",
+    "files": [
+      "person.tsx"
+    ],
+    "needs": [
+      "picture"
+    ],
+    "summary": "A person with photo or initials, name, and detail. The photo fades in over the initials. Avatar and People come with it.",
+    "use": "Showing who did something, who owns it, or who is on it.",
+    "tags": [
+      "person",
+      "avatar",
+      "user",
+      "people",
+      "team",
+      "member",
+      "photo",
+      "initials"
+    ],
+    "example": "<Person name=\"Felix Tran\" photo={url} detail=\"Design lead\" />",
+    "group": "Showing information"
+  },
+  {
+    "name": "progress",
+    "kind": "component",
+    "files": [
+      "progress.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "How far along something is, or how much of a limit is used.",
+    "use": "Imports, exports, storage, and seats.",
+    "tags": [
+      "progress",
+      "percent",
+      "usage",
+      "quota",
+      "limit",
+      "storage",
+      "meter",
+      "bar"
+    ],
+    "example": "<Progress label=\"Sending reports\" value={0.3} detail=\"12 of 40\" />",
+    "group": "Showing information"
+  },
+  {
+    "name": "data-row",
+    "kind": "component",
+    "files": [
+      "data-row.tsx"
+    ],
+    "needs": [
+      "fold",
+      "undo-line"
+    ],
+    "summary": "A list of items: who or what, a detail, a value, and actions. Comes as DataList and DataRow.",
+    "use": "Lists with up to three facts per item. For more, use table.",
+    "tags": [
+      "list",
+      "row",
+      "item",
+      "members",
+      "payments",
+      "settings"
+    ],
+    "example": "<DataList label=\"Team\"><DataRow title=\"Felix Tran\" detail=\"Owner\" leading={<Avatar name=\"Felix Tran\" />} /></DataList>",
+    "group": "Showing information"
+  },
+  {
+    "name": "table",
+    "kind": "component",
+    "files": [
+      "table.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "Rows to scan, compare, and sort. Rows travel to their new place, and stack when narrow.",
+    "use": "Many items with four or more facts each.",
+    "tags": [
+      "table",
+      "grid",
+      "sort",
+      "columns",
+      "spreadsheet",
+      "invoices",
+      "data"
+    ],
+    "example": "<Table label=\"Invoices\" rows={invoices} id={(r) => r.id} columns={[{ key: \"customer\", label: \"Customer\", show: (r) => r.customer, sort: (r) => r.customer }]} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "timeline",
+    "kind": "component",
+    "files": [
+      "timeline.tsx"
+    ],
+    "needs": [
+      "button"
+    ],
+    "summary": "What happened, in order, with what is happening now and what comes next.",
+    "use": "Activity, delivery steps, and change history.",
+    "tags": [
+      "timeline",
+      "activity",
+      "feed",
+      "log",
+      "events",
+      "steps",
+      "delivery",
+      "audit"
+    ],
+    "example": "<Timeline label=\"Delivery\" events={[{ id: \"a\", title: \"Packed in Zurich\", time: \"Dec 22\" }]} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "event-calendar",
+    "kind": "component",
+    "files": [
+      "event-calendar.tsx"
+    ],
+    "needs": [
+      "button",
+      "calendar",
+      "motion",
+      "surface",
+      "keep-focus"
+    ],
+    "summary": "A month with events on it. A day grows into its own list.",
+    "use": "Schedules, bookings, and deadlines. To pick a date, use date-picker.",
+    "tags": [
+      "calendar",
+      "schedule",
+      "agenda",
+      "events",
+      "month",
+      "planner",
+      "meetings"
+    ],
+    "example": "<EventCalendar events={[{ id: \"a\", day: \"2026-12-29\", title: \"Release\", time: \"14:00\" }]} onOpen={open} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "line-chart",
+    "kind": "component",
+    "files": [
+      "line-chart.tsx"
+    ],
+    "needs": [
+      "chart-frame",
+      "scrub"
+    ],
+    "summary": "One number over time, with the period before it. The headline becomes the reading as you point.",
+    "use": "Trends over days, weeks, or hours. One line, or one against the period before.",
+    "tags": [
+      "chart",
+      "graph",
+      "line",
+      "trend",
+      "time",
+      "analytics",
+      "revenue",
+      "compare"
+    ],
+    "example": "<LineChart label=\"Revenue by day\" headline=\"$236,418\" points={[{ label: \"Dec 1\", value: 7600, before: 5800 }]} names={[\"December\", \"November\"]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "bar-chart",
+    "kind": "component",
+    "files": [
+      "bar-chart.tsx"
+    ],
+    "needs": [
+      "chart-frame",
+      "scrub"
+    ],
+    "summary": "Separate amounts side by side. The headline becomes the reading as you point.",
+    "use": "Totals per month, week, or step, up to about 30.",
+    "tags": [
+      "chart",
+      "graph",
+      "bar",
+      "column",
+      "monthly",
+      "analytics",
+      "compare"
+    ],
+    "example": "<BarChart label=\"Orders by month\" bars={[{ label: \"Jan\", value: 820 }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "ranked-bars",
+    "kind": "component",
+    "files": [
+      "ranked-bars.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Named things compared, biggest first, with the small ones added together.",
+    "use": "Sales by country, visits by page. Use instead of a pie chart.",
+    "tags": [
+      "chart",
+      "ranking",
+      "top",
+      "compare",
+      "breakdown",
+      "pie",
+      "donut",
+      "share",
+      "category"
+    ],
+    "example": "<RankedBars label=\"Sales by country\" rows={[{ name: \"Vietnam\", value: 61250 }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "run-history",
+    "kind": "component",
+    "files": [
+      "run-history.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "scrub"
+    ],
+    "summary": "The last runs of one thing as small bars. Failures stand out, and pointing at a bar names it.",
+    "use": "Jobs, builds, checks, and uptime.",
+    "tags": [
+      "history",
+      "uptime",
+      "runs",
+      "jobs",
+      "builds",
+      "sparkline",
+      "bars"
+    ],
+    "example": "<RunHistory label=\"Nightly backup runs\" runs={[{ id: 1, ok: true, size: 41, label: \"Took 41 s, Dec 23\" }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "empty-state",
+    "kind": "component",
+    "files": [
+      "empty-state.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Says plainly that nothing is here, and what to do next. No picture needed.",
+    "use": "New accounts, empty lists, and searches with no match.",
+    "tags": [
+      "empty",
+      "blank",
+      "zero",
+      "none",
+      "no results",
+      "onboarding"
+    ],
+    "example": "<EmptyState title=\"No invoices yet\" action={<Button look=\"bright\">Write an invoice</Button>}>The ones you send show up here.</EmptyState>",
+    "group": "Showing information"
+  },
+  {
+    "name": "loading",
+    "kind": "component",
+    "files": [
+      "loading.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "told"
+    ],
+    "summary": "Holds the place of what is loading, in its shape. Hidden at first, so fast loads don't flash.",
+    "use": "The first load of a page or section. When refreshing, keep the old content.",
+    "tags": [
+      "loading",
+      "skeleton",
+      "placeholder",
+      "shimmer",
+      "spinner",
+      "wait"
+    ],
+    "example": "<Loading label=\"Loading invoices\" shape=\"rows\" count={5} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "rolling-number",
+    "kind": "component",
+    "files": [
+      "rolling-number.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "A number whose digits roll to their new value. Every digit keeps its place, so a new one opens on the left and pushes the rest along.",
+    "use": "Any number that changes while people look at it: a price, a score, a live count. For the one number a page is about, use HeadlineNumber, which adds a label and the change in words.",
+    "tags": [
+      "ticker",
+      "odometer",
+      "animated number",
+      "live count",
+      "price",
+      "score",
+      "digits"
+    ],
+    "example": "<p className=\"flex text-[56px]\">\n  <RollingNumber>{`$${price.toLocaleString(\"en-US\")}`}</RollingNumber>\n</p>",
+    "group": "Showing information"
+  },
+  {
+    "name": "tree-view",
+    "kind": "component",
+    "files": [
+      "tree-view.tsx"
+    ],
+    "needs": [
+      "button",
+      "fold",
+      "motion"
+    ],
+    "summary": "Folders and files. One marker slides to the file you are on. Close its folder, and the marker climbs into it while the folder names the file.",
+    "use": "Things inside things that people open one at a time: files, pages, categories. For the main pages of an app use Sidebar, and for amounts that add up use TreeTable.",
+    "tags": [
+      "tree",
+      "folders",
+      "file explorer",
+      "nested list",
+      "hierarchy",
+      "directory",
+      "file manager"
+    ],
+    "example": "<TreeView label=\"Files\" value={file} onChange={setFile} items={[{ id: \"reports\", label: \"Reports\", items: [{ id: \"q4\", label: \"Fourth quarter.pdf\", detail: \"2.4 MB\" }] }]} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "tree-table",
+    "kind": "component",
+    "files": [
+      "tree-table.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "fold"
+    ],
+    "summary": "Amounts that come apart into what they are made of. A row grows into the heading of its parts, and the line under each one is as long as its share.",
+    "use": "Budgets, bills, and costs that add up in levels. The totals are added up for you. For rows that hold nothing else, use Table.",
+    "tags": [
+      "tree table",
+      "budget",
+      "cost",
+      "subtotals",
+      "expandable rows",
+      "treegrid"
+    ],
+    "example": "<TreeTable label=\"Spending in 2026\" total=\"All spending\" columns={[{ label: \"This year\", format: dollars }]} rows={[{ id: \"office\", name: \"Offices\", parts: [{ id: \"rent\", name: \"Rent\", amounts: [168000] }] }]} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "activity-heatmap",
+    "kind": "component",
+    "files": [
+      "activity-heatmap.tsx"
+    ],
+    "needs": [
+      "calendar",
+      "chart-parts"
+    ],
+    "summary": "A year of days as dots that grow with the amount. Point at one to read it, and the run of busy days it belongs to lights up.",
+    "use": "Habits and activity by day over months. On phones it shows the last months. For exact trends use line-chart, for dates with names use event-calendar.",
+    "tags": [
+      "heatmap",
+      "calendar",
+      "activity",
+      "contributions",
+      "year",
+      "streak",
+      "days",
+      "chart"
+    ],
+    "example": "<ActivityHeatmap label=\"Invoices sent\" days={[{ day: \"2026-12-24\", value: 14 }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "sparkline",
+    "kind": "component",
+    "files": [
+      "sparkline.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "A line or a few bars as tall as a word, with its number beside it. Touch it and it stands up, and the number becomes the one you point at.",
+    "use": "Inside a sentence, a table, or a row. In a sentence it is made of spans, so it fits in any text. For a chart people study, use line-chart.",
+    "tags": [
+      "sparkline",
+      "inline",
+      "tiny",
+      "trend",
+      "table",
+      "row",
+      "mini chart"
+    ],
+    "example": "<Sparkline label=\"Paid per day\" points={[{ label: \"Dec 23\", value: 8650 }, { label: \"Dec 24\", value: 9118 }]} note=\"today\" />",
+    "group": "Charts"
+  },
+  {
+    "name": "gauge",
+    "kind": "component",
+    "files": [
+      "gauge.tsx"
+    ],
+    "needs": [
+      "chart-parts",
+      "rolling-number"
+    ],
+    "summary": "One number against its limit, inside a half ring. Press it and the light goes from what is used to what is left.",
+    "use": "One amount with a limit, also when it goes over. For several parts of one limit use usage-meter, for work that finishes use progress.",
+    "tags": [
+      "gauge",
+      "limit",
+      "quota",
+      "ring",
+      "radial",
+      "meter",
+      "target",
+      "left"
+    ],
+    "example": "<Gauge label=\"Storage\" value={412} limit={600} format={(n) => `${n} GB`} note=\"Lasts until about March 9\" />",
+    "group": "Charts"
+  },
+  {
+    "name": "usage-meter",
+    "kind": "component",
+    "files": [
+      "usage-meter.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "How much of a plan is used, as one bar made of parts. Press a part and it grows to fill the bar, then splits into what it is made of.",
+    "use": "Storage, seats, and monthly limits with two to six parts. For one amount use gauge or progress.",
+    "tags": [
+      "usage",
+      "storage",
+      "quota",
+      "plan",
+      "limit",
+      "billing",
+      "breakdown",
+      "meter"
+    ],
+    "example": "<UsageMeter label=\"Team storage\" limit={200} note=\"Full around February 12\" parts={[{ name: \"Photos\", value: 84, parts: [{ name: \"Trade fairs\", value: 27 }] }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "share-bar",
+    "kind": "component",
+    "files": [
+      "share-bar.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "Parts of a whole as one thick bar with their names on it. Names that don't fit hang below on threads, and pointing at a part makes the rest step back.",
+    "use": "Two to about eight parts that add up to everything. Use it instead of a pie. To compare sizes that don't add up, use ranked-bars.",
+    "tags": [
+      "pie",
+      "donut",
+      "share",
+      "percent",
+      "parts",
+      "whole",
+      "breakdown",
+      "stacked bar"
+    ],
+    "example": "<ShareBar label=\"How people found us\" parts={[{ name: \"Search\", value: 5880 }, { name: \"Friends\", value: 3120 }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "zoom-chart",
+    "kind": "component",
+    "files": [
+      "zoom-chart.tsx"
+    ],
+    "needs": [
+      "button",
+      "chart-frame",
+      "chart-parts",
+      "scrub"
+    ],
+    "summary": "A line over a long time with a strip below it. Drag across the strip and that part lights up and fills the chart.",
+    "use": "More points than a line can show at once, such as a year of days. Under about 60 points use line-chart.",
+    "tags": [
+      "zoom",
+      "brush",
+      "range",
+      "time",
+      "line",
+      "history",
+      "window",
+      "chart"
+    ],
+    "example": "<ZoomChart label=\"Paid by day\" points={[{ label: \"Jan 1\", value: 4210 }]} start={[300, 357]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "stacked-area",
+    "kind": "component",
+    "files": [
+      "stacked-area.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "Parts that add up over time. Press one and it drops to the ground, where its own shape can be read, while the total stays the same.",
+    "use": "Two to five parts when the total matters too. For how the mix shifts use stream-chart, for lines that don't add up use line-chart.",
+    "tags": [
+      "area",
+      "stacked",
+      "time",
+      "total",
+      "parts",
+      "trend",
+      "chart"
+    ],
+    "example": "<StackedArea label=\"Orders\" labels={[\"Nov\", \"Dec\"]} parts={[{ name: \"Shop\", values: [512, 540] }, { name: \"Fairs\", values: [120, 62] }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "slope-chart",
+    "kind": "component",
+    "files": [
+      "slope-chart.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "Before and after, one line per thing, with names at both ends. Point at one and its line is drawn again and the change is said in words.",
+    "use": "Two moments and up to about ten things. For more moments use line-chart.",
+    "tags": [
+      "slope",
+      "before",
+      "after",
+      "change",
+      "compare",
+      "rank",
+      "chart"
+    ],
+    "example": "<SlopeChart label=\"Sales by country\" names={[\"2025\", \"2026\"]} rows={[{ name: \"Vietnam\", before: 31900, after: 61250 }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "ridge-chart",
+    "kind": "component",
+    "files": [
+      "ridge-chart.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "The same measure for several groups, as hills that stand in front of each other. Point at a hill and it fills with ink and steps forward.",
+    "use": "Comparing shapes, such as the busy hours of each weekday, for four to twelve groups. For exact amounts use bar-chart.",
+    "tags": [
+      "ridgeline",
+      "joyplot",
+      "distribution",
+      "hours",
+      "groups",
+      "density",
+      "chart"
+    ],
+    "example": "<RidgeChart label=\"Guests\" labels={[\"12:00\", \"13:00\"]} groups={[{ name: \"Friday\", values: [38, 41] }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "json-viewer",
+    "title": "JSON viewer",
+    "kind": "component",
+    "files": [
+      "json-viewer.tsx"
+    ],
+    "needs": [
+      "button",
+      "copy-button",
+      "field",
+      "fold",
+      "told"
+    ],
+    "summary": "Data that reads like a page and copies like code. Press a name to copy its path, or a value to copy it, and search until only the answer is left.",
+    "use": "API replies, logs, and settings that people need to read. Names, dates, and yes or no are put in words, and copying gives the real thing. To show code itself, use CodeBlock.",
+    "tags": [
+      "json",
+      "api response",
+      "object inspector",
+      "payload",
+      "debug",
+      "data viewer"
+    ],
+    "example": "<JsonViewer label=\"Order NW-4821\" data={order} root=\"order\" defaultOpen={[\"order.customer\"]} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "code-block",
+    "kind": "component",
+    "files": [
+      "code-block.tsx"
+    ],
+    "needs": [
+      "copy-button",
+      "highlight",
+      "motion"
+    ],
+    "summary": "Code in color, ready to copy. Go from one file to another, and the lines they share travel to their new place while new ones fade in.",
+    "use": "Docs, guides, and setup steps. Name two files Before and After to show a change. Long code opens in place. For a single command people only copy, use CopyValue.",
+    "tags": [
+      "code",
+      "syntax highlighting",
+      "snippet",
+      "diff",
+      "line numbers",
+      "docs",
+      "terminal"
+    ],
+    "example": "<CodeBlock files={[{ name: \"Before\", lang: \"tsx\", code: before }, { name: \"After\", lang: \"tsx\", code: after, marks: \"3-5\" }]} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "key-caps",
+    "kind": "component",
+    "files": [
+      "key-caps.tsx"
+    ],
+    "needs": [
+      "mac"
+    ],
+    "summary": "Keyboard keys that go down when you press them for real. Press the whole combination, and they melt into one. Knows Ctrl from Command.",
+    "use": "Hints beside an action and pages that teach shortcuts. It only shows the keys, so listen for them yourself. To let people choose a shortcut, use ShortcutField.",
+    "tags": [
+      "keyboard",
+      "shortcut",
+      "kbd",
+      "hotkey",
+      "ctrl",
+      "command key"
+    ],
+    "example": "<KeyCaps keys=\"mod+K\" />",
+    "group": "Showing information"
+  },
+  {
+    "name": "stream-chart",
+    "kind": "component",
+    "files": [
+      "stream-chart.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "How a mix changes over time, flowing around the middle, with each name inside its band. Press a band and the others make room, so it runs straight.",
+    "use": "The shift between three to seven parts, when the shape matters more than exact amounts. When the total matters too, use stacked-area.",
+    "tags": [
+      "stream",
+      "streamgraph",
+      "flow",
+      "mix",
+      "trend",
+      "time",
+      "area",
+      "chart"
+    ],
+    "example": "<StreamChart label=\"What people ask about\" labels={[\"Nov\", \"Dec\"]} parts={[{ name: \"Delivery\", values: [560, 690] }, { name: \"Returns\", values: [260, 340] }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "square-chart",
+    "kind": "component",
+    "files": [
+      "square-chart.tsx"
+    ],
+    "needs": [
+      "chart-parts"
+    ],
+    "summary": "A share people can count: 100 squares or people. The squares of the part you read melt into one shape.",
+    "use": "One share people should feel, such as 18 of 100 customers pay late, with up to four parts. To compare many parts use share-bar.",
+    "tags": [
+      "waffle",
+      "squares",
+      "hundred",
+      "percent",
+      "people",
+      "pictogram",
+      "share",
+      "chart"
+    ],
+    "example": "<SquareChart label=\"When invoices are paid\" of=\"customers\" highlight=\"pay late\" parts={[{ name: \"pay on time\", value: 82 }, { name: \"pay late\", value: 18 }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "treemap",
+    "kind": "component",
+    "files": [
+      "treemap.tsx"
+    ],
+    "needs": [
+      "button",
+      "chart-parts"
+    ],
+    "summary": "Sizes as pieces of one surface. Press a piece and it grows to fill the whole, and what it is made of comes apart inside it.",
+    "use": "Many sizes with parts inside parts, such as folders, budgets, or stock. Pieces too small to read are put together. For one level with few parts use share-bar.",
+    "tags": [
+      "treemap",
+      "sizes",
+      "storage",
+      "budget",
+      "nested",
+      "drill down",
+      "rectangles",
+      "chart"
+    ],
+    "example": "<Treemap label=\"Team drive\" parts={[{ name: \"Photos\", value: 84, parts: [{ name: \"Trade fairs\", value: 21 }] }, { name: \"Mail\", value: 25 }]} />",
+    "group": "Charts"
+  },
+  {
+    "name": "image-compare",
+    "kind": "component",
+    "files": [
+      "image-compare.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Two pictures with a line you drag. Their names ride on the line, and it cuts through the letters too, so you always see which is which.",
+    "use": "Two pictures of the same thing at the same size: before and after, planned and real. For pictures of different things, use Carousel.",
+    "tags": [
+      "before after",
+      "image comparison",
+      "compare pictures",
+      "reveal",
+      "photo slider"
+    ],
+    "example": "<ImageCompare label=\"The Lisbon office\" names={[\"2024\", \"2026\"]} before={<img src={old} alt=\"Seven small rooms\" />} after={<img src={now} alt=\"One open room\" />} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "picture",
+    "kind": "component",
+    "files": [
+      "picture.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "A photo that holds its place, then sharpens. A tiny version is shown blurred until the real one is loaded, and one that fails says what was on it. usePicture does the same for an img of your own.",
+    "use": "Every photo on a page. Give ratio, or width and height, so nothing jumps. Make small on your server, about 20 pixels wide. For the face of a person use person, and for two pictures to compare use image-compare.",
+    "tags": [
+      "progressive image",
+      "lqip",
+      "blur up",
+      "image",
+      "photo",
+      "lazy image",
+      "responsive image",
+      "aspect ratio"
+    ],
+    "example": "<Picture src={photo.url} small={photo.tiny} ratio={3 / 2} alt=\"A sailing boat on a lake at sunrise\" loading=\"lazy\" />",
+    "group": "Showing information"
+  },
+  {
+    "name": "carousel",
+    "kind": "component",
+    "files": [
+      "carousel.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "Things side by side, the current one at full size. The names under them are the control, and its surface moves in step with your finger.",
+    "use": "Three to eight things worth seeing one at a time, such as places, pictures, or plans. It never plays by itself. Never put something people must see in the last place.",
+    "tags": [
+      "carousel",
+      "gallery",
+      "slideshow",
+      "swipe pictures",
+      "snap",
+      "slides"
+    ],
+    "example": "<Carousel label=\"Offices\" items={[{ name: \"Lisbon\", content: <Office id=\"lisbon\" /> }, { name: \"Geneva\", content: <Office id=\"geneva\" /> }]} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "card-stack",
+    "kind": "component",
+    "files": [
+      "card-stack.tsx"
+    ],
+    "needs": [
+      "button",
+      "rolling-number",
+      "keep-focus"
+    ],
+    "summary": "A pile to go through one by one. Pull a card towards a button and the button fills up. The next card grows into its place, and the last can be put back.",
+    "use": "Quick yes or no decisions on many small things: reviews, requests, photos. Up to about 30 at a time. When people need to compare them, use Table.",
+    "tags": [
+      "swipe cards",
+      "review queue",
+      "triage",
+      "moderation",
+      "card deck",
+      "pile"
+    ],
+    "example": "<CardStack label=\"Reviews to check\" items={reviews} id={(r) => r.id} show={(r) => <Review {...r} />} left={{ label: \"Hide\", tone: \"danger\", onSend: hide }} right={{ label: \"Show\", tone: \"done\", onSend: publish }} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "countdown",
+    "kind": "component",
+    "files": [
+      "countdown.tsx"
+    ],
+    "needs": [
+      "rolling-number",
+      "told"
+    ],
+    "summary": "Time until something, in words that fit how far away it is. The closer it gets, the bigger it grows, and at zero it becomes the thing itself.",
+    "use": "A call, a launch, or a deadline that people wait for. Give it what to do at zero as children. Don't use it to rush people into buying.",
+    "tags": [
+      "timer",
+      "time left",
+      "launch",
+      "deadline",
+      "starts in",
+      "clock"
+    ],
+    "example": "<Countdown label=\"Board call\" to={call.startsAt}>\n  <Button onClick={join}>Join</Button>\n</Countdown>",
+    "group": "Showing information"
+  },
+  {
+    "name": "reactions",
+    "kind": "component",
+    "files": [
+      "reactions.tsx"
+    ],
+    "needs": [
+      "button",
+      "motion",
+      "rolling-number",
+      "surface",
+      "keep-focus"
+    ],
+    "summary": "Small answers to a message, drawn in ink. The picker grows out of the button, and the answer you pick flies into the row and counts up.",
+    "use": "Comments, updates, and messages where a full reply is too much. Six answers come with it, or pass your own. For one rating, use a rating control.",
+    "tags": [
+      "emoji reactions",
+      "likes",
+      "thumbs up",
+      "comment",
+      "respond"
+    ],
+    "example": "<Reactions given={{ agree: [\"Maya Lindström\", \"Omar Haddad\"] }} mine={mine} onChange={setMine} />",
+    "group": "Showing information"
+  },
+  {
+    "name": "expandable-text",
+    "kind": "component",
+    "files": [
+      "expandable-text.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "A long text cut after a few lines. The last lines step back one by one, \"more\" sits right after the last word, and the rest lights up line by line.",
+    "use": "Reviews, descriptions, and notes that would push everything else away. Never cut something people must read. For a part with its own title, use Expandable.",
+    "tags": [
+      "read more",
+      "show more",
+      "truncate",
+      "line clamp",
+      "long text",
+      "excerpt"
+    ],
+    "example": "<ExpandableText lines={4}>{review.text}</ExpandableText>",
+    "group": "Showing information"
+  },
+  {
+    "name": "tabs",
+    "kind": "component",
+    "files": [
+      "tabs.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "Large words that divide one page. Light moves across them to the one you pick.",
+    "use": "Two to six parts of the same thing. Between pages, use links.",
+    "tags": [
+      "tabs",
+      "sections",
+      "panels",
+      "switch"
+    ],
+    "example": "<Tabs label=\"Customer\" tabs={[{ value: \"notes\", label: \"Notes\", count: 2, content: <Notes /> }]} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "segmented-control",
+    "kind": "component",
+    "files": [
+      "segmented-control.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "Two to four short choices in one pill. The surface slides to the one you pick.",
+    "use": "Ways to look at the same data, such as day, week, or month. In a form, use radio-group.",
+    "tags": [
+      "segmented",
+      "toggle",
+      "period",
+      "view",
+      "switcher",
+      "filter",
+      "range"
+    ],
+    "example": "<SegmentedControl label=\"Period\" value={period} onChange={setPeriod} options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }]} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "breadcrumbs",
+    "kind": "component",
+    "files": [
+      "breadcrumbs.tsx"
+    ],
+    "needs": [
+      "button",
+      "link",
+      "surface"
+    ],
+    "summary": "Where the page sits. Long paths fold their middle, and phones get one way back.",
+    "use": "Pages three or more levels deep.",
+    "tags": [
+      "breadcrumbs",
+      "path",
+      "back",
+      "trail",
+      "hierarchy"
+    ],
+    "example": "<Breadcrumbs path={[{ label: \"Customers\", href: \"/customers\" }, { label: \"Northwind\", href: \"/customers/northwind\" }]} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "pagination",
+    "kind": "component",
+    "files": [
+      "pagination.tsx"
+    ],
+    "needs": [
+      "button",
+      "surface"
+    ],
+    "summary": "Previous, next, and a page number that grows into every page.",
+    "use": "Tables and lists too long for one page.",
+    "tags": [
+      "pagination",
+      "pages",
+      "next",
+      "previous",
+      "paging"
+    ],
+    "example": "<Pagination label=\"Invoices\" page={page} pages={12} onPage={setPage} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "command-search",
+    "kind": "component",
+    "files": [
+      "command-search.tsx"
+    ],
+    "needs": [
+      "button",
+      "mac",
+      "search",
+      "surface",
+      "told"
+    ],
+    "summary": "A field that becomes its own results. Finds pages, actions, and things. Opens with Ctrl K.",
+    "use": "One per app, in the top bar.",
+    "tags": [
+      "command",
+      "palette",
+      "search",
+      "spotlight",
+      "shortcut",
+      "cmdk",
+      "jump",
+      "global"
+    ],
+    "example": "<CommandSearch commands={[{ id: \"new\", label: \"Write an invoice\", group: \"Actions\", onSelect: create }]} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "sidebar",
+    "kind": "component",
+    "files": [
+      "sidebar.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "nav-list"
+    ],
+    "summary": "The main pages of an app, always in sight, with room for a workspace menu and who is signed in.",
+    "use": "Apps with four or more main pages. Put it in app-frame.",
+    "tags": [
+      "sidebar",
+      "navigation",
+      "menu",
+      "drawer",
+      "main"
+    ],
+    "example": "<Sidebar nav={nav} current={pathname} top={workspace} bottom={<Person name=\"Felix Tran\" />} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "top-bar",
+    "kind": "component",
+    "files": [
+      "top-bar.tsx"
+    ],
+    "needs": [
+      "button",
+      "link",
+      "nav-list",
+      "surface"
+    ],
+    "summary": "Stays at the top. When links don't fit, the menu button grows into them.",
+    "use": "The top of an app or a public site. Pass links on a site with no sidebar.",
+    "tags": [
+      "header",
+      "navbar",
+      "topbar",
+      "hamburger",
+      "mobile",
+      "navigation"
+    ],
+    "example": "<TopBar brand=\"Northwind\" links nav={nav} current={pathname} actions={<Button look=\"bright\">Try it</Button>} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "app-frame",
+    "kind": "component",
+    "files": [
+      "app-frame.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Puts the sidebar, top bar, and page together. The sidebar gives way on phones.",
+    "use": "The outside of a whole app.",
+    "tags": [
+      "layout",
+      "shell",
+      "frame",
+      "app",
+      "dashboard",
+      "scaffold"
+    ],
+    "example": "<AppFrame sidebar={<Sidebar nav={nav} current={pathname} />} bar={<TopBar nav={nav} current={pathname} />}>{page}</AppFrame>",
+    "group": "Getting around"
+  },
+  {
+    "name": "steps",
+    "kind": "component",
+    "files": [
+      "steps.tsx"
+    ],
+    "needs": [
+      "button",
+      "keep-focus"
+    ],
+    "summary": "Where you are in something with an end. The bright part grows into the next step, which writes out its name, and point at a finished one to see where it takes you back to.",
+    "use": "A checkout or a setup of three to six pages. When all the questions fit on one page, use step-form, which has its own steps.",
+    "tags": [
+      "stepper",
+      "wizard",
+      "progress",
+      "checkout",
+      "onboarding",
+      "process"
+    ],
+    "example": "<Steps label=\"Checkout\" at={at} onBack={setAt} doneLabel=\"Order placed\" steps={[{ label: \"Your cart\", short: \"Cart\" }, { label: \"Delivery\" }, { label: \"Payment\" }]} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "user-menu",
+    "kind": "component",
+    "files": [
+      "user-menu.tsx"
+    ],
+    "needs": [
+      "button",
+      "link",
+      "person",
+      "surface",
+      "theme-switch"
+    ],
+    "summary": "Your picture grows into your account. Your name and email travel up to become its heading, and switching workspace is a second view of the same surface.",
+    "use": "At the end of a top-bar with compact, or at the bottom of a sidebar with side set to up. For actions on one thing, use action-menu.",
+    "tags": [
+      "account",
+      "profile",
+      "avatar",
+      "workspace",
+      "sign out",
+      "log out",
+      "dropdown"
+    ],
+    "example": "<UserMenu compact align=\"end\" name=\"Felix Tran\" email=\"felix@northwind.example\" items={[{ label: \"Profile\", href: \"/profile\" }]} workspaces={workspaces} workspace={current} onSwitch={setCurrent} onSignOut={signOut} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "resizable-panels",
+    "kind": "component",
+    "files": [
+      "resizable-panels.tsx"
+    ],
+    "needs": [
+      "remember"
+    ],
+    "summary": "Two or three panels with a line to drag. Pull one small enough and its title turns on its side and becomes the strip that opens it again.",
+    "use": "Lists beside what they open, when people work there all day. For one thing out of a list, detail-panel takes less room. On phones the panels stack.",
+    "tags": [
+      "split",
+      "splitter",
+      "pane",
+      "drag",
+      "collapse",
+      "layout",
+      "columns"
+    ],
+    "example": "<ResizablePanels label=\"Messages\" rememberAs=\"messages\" panels={[{ title: \"Inbox\", summary: \"3 unread\", content: <Inbox /> }, { title: \"Message\", size: 2, content: <Message /> }]} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "scroll-area",
+    "kind": "component",
+    "files": [
+      "scroll-area.tsx"
+    ],
+    "needs": [
+      "motion",
+      "rolling-number"
+    ],
+    "summary": "A list that scrolls inside a page and counts what you can't see yet. There is one mark per row, and the rows on screen stand up.",
+    "use": "A list of up to about a hundred rows that must not make the page long. For more, use a table with pagination.",
+    "tags": [
+      "scrollbar",
+      "overflow",
+      "list",
+      "scroll",
+      "more",
+      "viewport"
+    ],
+    "example": "<ScrollArea label=\"Team\" noun={[\"person\", \"people\"]}>{team.map((p) => <Person key={p.name} {...p} />)}</ScrollArea>",
+    "group": "Getting around"
+  },
+  {
+    "name": "phone-tab-bar",
+    "kind": "component",
+    "files": [
+      "phone-tab-bar.tsx"
+    ],
+    "needs": [
+      "link",
+      "scroller"
+    ],
+    "summary": "The main pages of an app at the bottom of a phone. The surface slides to the one you press, and its icon rolls over into its name. It steps aside while you scroll down.",
+    "use": "Three to five main pages on phones. Put it last on the page. On wider screens use top-bar or sidebar.",
+    "tags": [
+      "bottom navigation",
+      "mobile",
+      "tabs",
+      "navigation",
+      "dock",
+      "ios"
+    ],
+    "example": "<PhoneTabBar current=\"/invoices\" items={[{ label: \"Home\", href: \"/\", icon: <Home /> }, { label: \"Invoices\", href: \"/invoices\", icon: <Page /> }]} />",
+    "group": "Getting around"
+  },
+  {
+    "name": "page-outline",
+    "kind": "component",
+    "files": [
+      "page-outline.tsx"
+    ],
+    "needs": [
+      "button",
+      "motion",
+      "scroller",
+      "surface"
+    ],
+    "summary": "What is on a long page. A marker follows your reading and is as long as what fits on your screen. On phones it is one line that grows into the list.",
+    "use": "Guides, terms, and settings with four or more headings. Wrap it around the text. For parts that show one at a time, use tabs.",
+    "tags": [
+      "table of contents",
+      "toc",
+      "scrollspy",
+      "anchor",
+      "headings",
+      "docs"
+    ],
+    "example": "<PageOutline items={[{ id: \"start\", label: \"Before you start\" }, { id: \"photos\", label: \"Photos\" }]}>{article}</PageOutline>",
+    "group": "Getting around"
+  },
+  {
+    "name": "detail-panel",
+    "kind": "component",
+    "files": [
+      "detail-panel.tsx"
+    ],
+    "needs": [
+      "button",
+      "surface"
+    ],
+    "summary": "A row that grows into everything about itself, with its name and amount travelling up.",
+    "use": "Looking at one thing without leaving the list. Replaces drawers, side sheets, and detail dialogs.",
+    "tags": [
+      "drawer",
+      "sheet",
+      "side panel",
+      "dialog",
+      "modal",
+      "detail",
+      "preview"
+    ],
+    "example": "<DetailPanel title=\"Northwind Traders\" detail=\"Invoice 4821\" value=\"$1,240\" facts={[{ label: \"Sent\", value: \"Dec 15\" }]} actions={(close) => <Button className=\"flex-1\" onClick={close}>Send reminder</Button>} />",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "expandable",
+    "kind": "component",
+    "files": [
+      "expandable.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "fold"
+    ],
+    "summary": "A part of the page that opens in place. The plus turns into a minus.",
+    "use": "Questions and answers, and settings few people change. Not for things everyone needs to see.",
+    "tags": [
+      "accordion",
+      "collapse",
+      "disclosure",
+      "faq",
+      "details",
+      "expand"
+    ],
+    "example": "<Expandable title=\"Reminders\" summary=\"3 days before\">{settings}</Expandable>",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "hint",
+    "kind": "component",
+    "files": [
+      "hint.tsx"
+    ],
+    "needs": [
+      "surface"
+    ],
+    "summary": "A word that grows into its meaning (Hint), and an icon button that widens to say its name (HintButton).",
+    "use": "Explaining a term, or naming an icon. Replaces tooltips and popovers. Never hide something people need.",
+    "tags": [
+      "tooltip",
+      "popover",
+      "help",
+      "info",
+      "icon button",
+      "explain"
+    ],
+    "example": "<HintButton label=\"Copy link\" onClick={copy}><LinkIcon /></HintButton>\n\nYour <Hint word=\"net revenue\">What is left after refunds, fees, and tax.</Hint> grew.",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "page-message",
+    "kind": "component",
+    "files": [
+      "page-message.tsx"
+    ],
+    "needs": [
+      "button",
+      "fold",
+      "told"
+    ],
+    "summary": "A message in the page itself, with what to do about it.",
+    "use": "Something the whole page should know. For the result of one button, let the button say it.",
+    "tags": [
+      "alert",
+      "banner",
+      "notice",
+      "callout",
+      "warning",
+      "notification"
+    ],
+    "example": "<PageMessage tone=\"alert\" title=\"Payments are paused\" action={{ label: \"Update card\", onSelect: update }}>Your card expired on Dec 20.</PageMessage>",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "undo-line",
+    "kind": "component",
+    "files": [
+      "undo-line.tsx"
+    ],
+    "needs": [
+      "button",
+      "told"
+    ],
+    "summary": "Stands where the thing was, with a few seconds to bring it back.",
+    "use": "Removing or archiving something that can be restored. Replaces toasts. Remove it on the server at once and restore it in onUndo, because onDone is not called when somebody leaves the page first. In a list, pass undo to DataRow.",
+    "tags": [
+      "toast",
+      "snackbar",
+      "undo",
+      "restore",
+      "removed"
+    ],
+    "example": "<DataRow title=\"Felix Tran\" gone={gone} undo={removed ? { label: \"Removed Felix Tran\", onUndo: restore, onDone: forget } : undefined} />",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "announcement-bar",
+    "kind": "component",
+    "files": [
+      "announcement-bar.tsx"
+    ],
+    "needs": [
+      "button",
+      "fold",
+      "motion",
+      "remember",
+      "surface"
+    ],
+    "summary": "One line of news at the top of a site. It grows into the whole story where it stands, and leaves for good when closed.",
+    "use": "Something new that everyone may want to know. For a problem or something people must do, use page-message.",
+    "tags": [
+      "banner",
+      "news",
+      "changelog",
+      "notification",
+      "header",
+      "promo"
+    ],
+    "example": "<AnnouncementBar title=\"Reminders now send themselves\" rememberAs=\"news-reminders\" action={{ label: \"Turn them on\", href: \"/reminders\" }}>When an invoice is three days late, we send a friendly note for you.</AnnouncementBar>",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "cookie-choice",
+    "kind": "component",
+    "files": [
+      "cookie-choice.tsx"
+    ],
+    "needs": [
+      "button",
+      "motion",
+      "remember",
+      "surface",
+      "switch",
+      "told"
+    ],
+    "summary": "Asks about cookies once, with both answers equally easy to press. Then it sinks to the end of the page and stays there as a small button, so people can change their mind.",
+    "use": "Any site with cookies it could do without. Put it after the footer, not inside it. Start the counting only when onChoose says so.",
+    "tags": [
+      "consent",
+      "gdpr",
+      "privacy",
+      "banner",
+      "cookies",
+      "tracking"
+    ],
+    "example": "<CookieChoice onChoose={(allowed) => allowed.includes(\"count\") && startCounting()} kinds={[{ value: \"count\", label: \"Counting visits\", detail: \"We see how many people read a page, not who they are.\" }]} />",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "setup-checklist",
+    "kind": "component",
+    "files": [
+      "setup-checklist.tsx"
+    ],
+    "needs": [
+      "button",
+      "fold",
+      "motion",
+      "rolling-number",
+      "told"
+    ],
+    "summary": "What is left to do before something is ready. The next task is large and bright and shrinks to a line when it is finished. At the end it says one sentence and leaves.",
+    "use": "The first days in a new account, with three to six tasks in any order. When the order is fixed, use step-form.",
+    "tags": [
+      "onboarding",
+      "getting started",
+      "tasks",
+      "todo",
+      "progress",
+      "welcome"
+    ],
+    "example": "<SetupChecklist title=\"Set up Northwind\" tasks={tasks} done={account.done} onDo={start} doneLabel=\"Northwind is ready\" />",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "growing-card",
+    "kind": "component",
+    "files": [
+      "growing-card.tsx"
+    ],
+    "needs": [
+      "button",
+      "surface"
+    ],
+    "summary": "A card that grows into its whole story right where it stands. The picture and the title travel, and the grid around it never moves.",
+    "use": "Stories, places, and products people look into and come back from. For rows without a picture, use detail-panel.",
+    "tags": [
+      "card",
+      "grid",
+      "gallery",
+      "article",
+      "expand",
+      "lightbox",
+      "picture"
+    ],
+    "example": "<GrowingCard title=\"Why invoices go out at nine\" detail=\"December 21\" picture={<img src=\"/nine.jpg\" alt=\"\" />}>We looked at when people open their invoices.</GrowingCard>",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "unsaved-changes-bar",
+    "kind": "component",
+    "files": [
+      "unsaved-changes-bar.tsx"
+    ],
+    "needs": [
+      "button",
+      "rolling-number",
+      "motion",
+      "scroller",
+      "told"
+    ],
+    "summary": "The save button of a long form. It stays where it is, and a bar grows out of it that counts the changes, undoes them all, and leads to the field that needs fixing.",
+    "use": "Settings and other forms people come back to. For a form that is sent once, use a plain button. For changes that take effect at once, use switch.",
+    "tags": [
+      "save",
+      "dirty",
+      "form",
+      "discard",
+      "settings",
+      "sticky"
+    ],
+    "example": "<UnsavedChangesBar changes={3} errors={0} onSave={save} onUndo={reset} />",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "offline-notice",
+    "kind": "component",
+    "files": [
+      "offline-notice.tsx"
+    ],
+    "needs": [
+      "button",
+      "fold",
+      "rolling-number",
+      "told"
+    ],
+    "summary": "Says calmly that the connection is gone and what is safe. The line breaks, what is waiting lines up in front of the gap, and runs across once it closes. With onTry it asks your server again by itself, waits longer each time, and shows when the next try comes.",
+    "use": "Apps where people keep working without a connection. Pass offline and onTry when it is your own server that can't be reached. For any other problem on the page, use page-message.",
+    "tags": [
+      "connection",
+      "network",
+      "offline",
+      "sync",
+      "status",
+      "online",
+      "reconnect",
+      "auto retry",
+      "server down"
+    ],
+    "example": "<OfflineNotice works=\"You can keep reading and writing.\" waiting={unsent.length} offline={!answers} onTry={() => ping().then(() => setAnswers(true))} />",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "reorder-list",
+    "kind": "component",
+    "files": [
+      "reorder-list.tsx"
+    ],
+    "needs": [
+      "motion",
+      "rolling-number",
+      "scroller"
+    ],
+    "summary": "Rows people put in order by mouse, touch, or keyboard. The one you pick up becomes the bright surface, and the others make room and count themselves again.",
+    "use": "Up to about 30 things where the order means something. When the order comes from a value, sort a table instead.",
+    "tags": [
+      "drag and drop",
+      "sortable",
+      "sort",
+      "priority",
+      "order",
+      "rank"
+    ],
+    "example": "<ReorderList label=\"What to pay first\" items={bills} onReorder={(ids) => setBills(ids.map((id) => bills.find((b) => b.id === id)))} />",
+    "group": "Opening and telling"
+  },
+  {
+    "name": "sign-in",
+    "kind": "block",
+    "files": [
+      "sign-in.tsx"
+    ],
+    "needs": [
+      "button",
+      "code-field",
+      "password-field",
+      "text-field",
+      "told"
+    ],
+    "summary": "Signs in with an emailed code or a password, one question at a time in the same place.",
+    "use": "The sign-in page. Give onSendCode with onCode, or give onPassword.",
+    "tags": [
+      "login",
+      "log in",
+      "auth",
+      "authentication",
+      "password",
+      "otp"
+    ],
+    "example": "<SignIn product=\"Northwind\" onSendCode={sendCode} onCode={async (email, code) => (await check(email, code)) ? undefined : \"That code isn't right.\"} />",
+    "group": "Blocks"
+  },
+  {
+    "name": "settings",
+    "kind": "block",
+    "files": [
+      "settings.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Lays out a settings page: SettingsSection for a group, SettingRow for one setting.",
+    "use": "A settings, account, or preferences page. Fill it with Switch, SelectField, QuickForm, and ConfirmAction.",
+    "tags": [
+      "preferences",
+      "account",
+      "profile",
+      "configuration",
+      "options"
+    ],
+    "example": "<SettingsSection title=\"Workspace\" detail=\"What customers see.\">\n  <SettingRow label=\"Name\" detail=\"Northwind Traders\"><QuickForm quiet align=\"end\" label=\"Rename\" … /></SettingRow>\n  <Switch label=\"A summary every Monday\" />\n</SettingsSection>",
+    "group": "Blocks"
+  },
+  {
+    "name": "chat-box",
+    "kind": "block",
+    "files": [
+      "chat-box.tsx"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "motion"
+    ],
+    "summary": "A conversation. Follows new words as they arrive, unless you scroll up to read.",
+    "use": "Talking to an AI or a person. Give its container a height.",
+    "tags": [
+      "chat",
+      "ai",
+      "assistant",
+      "messages",
+      "conversation",
+      "prompt",
+      "streaming"
+    ],
+    "example": "<ChatBox messages={messages} busy={writing} onSend={send} onStop={stop} onRetry={resend} placeholder=\"Ask about your invoices\" starters={[\"Who is late?\"]} />",
+    "group": "Blocks"
+  },
+  {
+    "name": "pricing",
+    "kind": "block",
+    "files": [
+      "pricing.tsx"
+    ],
+    "needs": [
+      "button",
+      "headline-number",
+      "motion",
+      "segmented-control"
+    ],
+    "summary": "Plans side by side with one button. The surface slides to the plan you pick.",
+    "use": "A pricing page or an upgrade step. Two or three plans, paid monthly, yearly, once, or any way you list in periods.",
+    "tags": [
+      "plans",
+      "subscription",
+      "billing",
+      "upgrade",
+      "tiers",
+      "price"
+    ],
+    "example": "<Pricing plans={plans} defaultValue=\"team\" yearLabel=\"Yearly, 20% off\" onChoose={(plan, period) => checkout(plan, period)} />",
+    "group": "Blocks"
+  },
+  {
+    "name": "landing",
+    "kind": "block",
+    "files": [
+      "landing.tsx"
+    ],
+    "needs": [
+      "link",
+      "person"
+    ],
+    "summary": "The parts of a public page: Hero, Reasons, Quote, PageSection, Closing, and Footer.",
+    "use": "A home or product page. Show working parts of the product, never stock pictures. Wrap the page in a div with @container/page.",
+    "tags": [
+      "hero",
+      "marketing",
+      "homepage",
+      "home page",
+      "features",
+      "testimonial",
+      "cta",
+      "footer",
+      "website"
+    ],
+    "example": "<Hero title=\"Get paid without asking twice\" actions={<Button look=\"bright\">Try it</Button>} show={<LineChart … />}>Northwind sends your invoices.</Hero>",
+    "group": "Blocks"
+  },
+  {
+    "name": "page-header",
+    "kind": "block",
+    "files": [
+      "page-header.tsx"
+    ],
+    "needs": [
+      "button",
+      "flight",
+      "surface"
+    ],
+    "summary": "The top of an app page. The large title is also the switch to the pages beside it, or the field that renames it, with a sentence about how things are and one main action.",
+    "use": "The first thing on a page with a list or a document. Give siblings when people jump between a few pages, and onRename when they own the title. For a title that shrinks while scrolling use TitleOnScroll.",
+    "tags": [
+      "title",
+      "heading",
+      "page switcher",
+      "rename",
+      "status",
+      "toolbar",
+      "app"
+    ],
+    "example": "<PageHeader\n  title=\"Invoices\"\n  siblings={[{ title: \"Invoices\" }, { title: \"Customers\", detail: \"2 new\" }]}\n  onSwitch={go}\n  facts={[{ text: \"3 late\", tone: \"alert\", onSelect: showLate }, { text: \"12 on time\" }]}\n  action={<Button look=\"bright\">New invoice</Button>}\n/>",
+    "group": "Blocks"
+  },
+  {
+    "name": "comparison-table",
+    "kind": "block",
+    "files": [
+      "comparison-table.tsx"
+    ],
+    "needs": [
+      "fold",
+      "motion",
+      "rolling-number",
+      "segmented-control",
+      "switch"
+    ],
+    "summary": "You and two others, one thing after the other. The bright column slides to the one people compare with, and what differs moves to the top.",
+    "use": "A page that says honestly how you differ from others. To compare your own plans use PlanComparison, and for data use Table.",
+    "tags": [
+      "versus",
+      "competitors",
+      "alternatives",
+      "features",
+      "compare",
+      "differences",
+      "marketing"
+    ],
+    "example": "<ComparisonTable\n  label=\"Northwind and others\"\n  names={[\"Northwind\", \"Harbor Books\", \"Ledgerline\"]}\n  rows={[{ label: \"Invoices\", values: [\"Unlimited\", \"30 a month\", \"Unlimited\"] }]}\n/>",
+    "group": "Blocks"
+  },
+  {
+    "name": "contact-section",
+    "kind": "block",
+    "files": [
+      "contact-section.tsx"
+    ],
+    "needs": [
+      "button",
+      "flight",
+      "link"
+    ],
+    "summary": "A message written as one sentence with three blanks. After sending, the words people typed move into the answer. Beside it are other ways to reach you, and whether someone is there right now.",
+    "use": "A contact page or the end of a public page. Put it in a PageSection. For more than three questions use StepForm.",
+    "tags": [
+      "contact form",
+      "support",
+      "opening hours",
+      "email",
+      "phone",
+      "get in touch",
+      "message"
+    ],
+    "example": "<PageSection title=\"Talk to us\">\n  <ContactSection\n    onSend={send}\n    reply=\"before noon tomorrow\"\n    hours={{ zone: \"Europe/Zurich\", place: \"Zurich\", days: [null, [8, 18], [8, 18], [8, 18], [8, 18], [8, 16.5], null] }}\n    ways={[{ label: \"Call\", value: \"+41 44 555 01 20\", href: \"tel:+41445550120\" }]}\n  />\n</PageSection>",
+    "group": "Blocks"
+  },
+  {
+    "name": "questions",
+    "kind": "block",
+    "files": [
+      "questions.tsx"
+    ],
+    "needs": [
+      "copy-button",
+      "empty-state",
+      "flight",
+      "icon-morph",
+      "motion",
+      "search",
+      "text-field",
+      "told"
+    ],
+    "summary": "Questions people ask. The one you open steps forward in large type with its answer beside it, and the others step back. Every answer has a link of its own.",
+    "use": "Questions on a public or help page. Search comes by itself with eight or more. For parts of a form or settings use Expandable.",
+    "tags": [
+      "faq",
+      "help",
+      "accordion",
+      "answers",
+      "support",
+      "searchable",
+      "deep link"
+    ],
+    "example": "<PageSection title=\"Questions\">\n  <Questions items={[{ question: \"Can I change plans later?\", answer: \"Yes, at any time.\" }]} />\n</PageSection>",
+    "group": "Blocks"
+  },
+  {
+    "name": "logo-strip",
+    "kind": "block",
+    "files": [
+      "logo-strip.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "Names of customers or partners in one slow line. Point at one and the line comes to rest, and the name goes on to say what they do with the product.",
+    "use": "Real customers only, with their permission, and something true to say about each. With fewer than five names, write them in a sentence.",
+    "tags": [
+      "customers",
+      "partners",
+      "marquee",
+      "logo cloud",
+      "social proof",
+      "brands"
+    ],
+    "example": "<LogoStrip\n  label=\"Who uses Northwind\"\n  names={[{ name: \"Tailspin\", does: \"takes deposits for bikes that are still being built\", mark: <path d=\"M4 12h16\" /> }]}\n/>",
+    "group": "Blocks"
+  },
+  {
+    "name": "notification-list",
+    "kind": "block",
+    "files": [
+      "notification-list.tsx"
+    ],
+    "needs": [
+      "button",
+      "empty-state",
+      "status-label",
+      "text-morph",
+      "keep-focus",
+      "told"
+    ],
+    "summary": "What happened, day by day. New things are bright, reading them all is one wave of quiet that runs down the list, and an invite or a failed payment is dealt with in its own row.",
+    "use": "A page or panel for things that happened while someone was away. For the history of one thing use Timeline.",
+    "tags": [
+      "notifications",
+      "inbox",
+      "activity",
+      "unread",
+      "mark as read",
+      "alerts",
+      "invite"
+    ],
+    "example": "<NotificationList\n  notices={[{ id: \"1\", from: \"Maya Lindström\", text: \"invited you to the Lisbon office\", at: new Date(), unread: true, actions: [{ label: \"Accept\", doneLabel: \"You are in\", onSelect: accept }] }]}\n  onRead={markRead}\n  onOpen={open}\n/>",
+    "group": "Blocks"
+  },
+  {
+    "name": "plan-comparison",
+    "kind": "block",
+    "files": [
+      "plan-comparison.tsx"
+    ],
+    "needs": [
+      "button",
+      "motion",
+      "segmented-control",
+      "text-morph"
+    ],
+    "summary": "Every plan in full, with the answers in words. The one you pick is one bright column, and what gets better than in the plan before stands out in it.",
+    "use": "Under Pricing, for people who want every detail. The names stay in sight while they scroll. To compare yourself with others use ComparisonTable.",
+    "tags": [
+      "plans",
+      "pricing table",
+      "features",
+      "tiers",
+      "compare plans",
+      "sticky header"
+    ],
+    "example": "<PlanComparison\n  plans={[{ value: \"solo\", name: \"Solo\", price: \"$10 a month\", action: \"Start with Solo\" }, { value: \"team\", name: \"Team\", price: \"$24 a month\", action: \"Start with Team\" }]}\n  groups={[{ label: \"Invoices\", rows: [{ label: \"Invoices a month\", values: [\"30\", \"Unlimited\"] }] }]}\n  onChoose={checkout}\n/>",
+    "group": "Blocks"
+  },
+  {
+    "name": "numbers-band",
+    "kind": "block",
+    "files": [
+      "numbers-band.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "Three or four numbers that share one line from edge to edge. Point at one and it grows and tells its story, and the others make room.",
+    "use": "True numbers on a public page, each with where it comes from. On phones every story is open. In an app use HeadlineNumber.",
+    "tags": [
+      "stats",
+      "numbers",
+      "metrics",
+      "big type",
+      "about page",
+      "facts",
+      "marketing"
+    ],
+    "example": "<NumbersBand numbers={[{ value: \"4 days\", label: \"until an invoice is paid\", story: \"Half of all invoices are paid sooner than that.\" }]} />",
+    "group": "Blocks"
+  },
+  {
+    "name": "not-found",
+    "kind": "block",
+    "files": [
+      "not-found.tsx"
+    ],
+    "needs": [
+      "button",
+      "flight",
+      "link",
+      "motion",
+      "search",
+      "text-field"
+    ],
+    "summary": "For an address that leads nowhere. It shows which letters are wrong, puts them right before your eyes, and lets people search for the rest in the same place.",
+    "use": "The page for wrong addresses. Give it every page people may open. For a list that is empty use EmptyState.",
+    "tags": [
+      "404",
+      "error page",
+      "wrong address",
+      "did you mean",
+      "missing page",
+      "search"
+    ],
+    "example": "<NotFound path={location.pathname} pages={[{ label: \"Invoices\", href: \"/invoices\" }, { label: \"Customers\", href: \"/customers\" }]} />",
+    "group": "Blocks"
+  },
+  {
+    "name": "newsletter",
+    "kind": "block",
+    "files": [
+      "newsletter.tsx"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "flight",
+      "told"
+    ],
+    "summary": "One line and one field, on top of the last mail you sent. The field becomes the next mail in that list, with the day it comes.",
+    "use": "Near the end of a public page, or under an article. Say how often mail comes and keep to it. To create an account use SignIn.",
+    "tags": [
+      "email signup",
+      "subscribe",
+      "mailing list",
+      "updates",
+      "form",
+      "footer"
+    ],
+    "example": "<Newsletter\n  title=\"How small companies get paid on time\"\n  often=\"One mail on the first Tuesday of the month\"\n  last={{ subject: \"Three shops that stopped chasing\", date: \"Dec 1\" }}\n  next=\"Jan 5\"\n  onJoin={join}\n/>",
+    "group": "Blocks"
+  },
+  {
+    "name": "use-task",
+    "kind": "core",
+    "files": [
+      "use-task.ts"
+    ],
+    "needs": [],
+    "summary": "Moves async work through rest, open, busy, done, and failed.",
+    "use": "A custom surface that saves, sends, or deletes something.",
+    "tags": [
+      "async",
+      "loading",
+      "error",
+      "success",
+      "state"
+    ],
+    "example": "const { step, setStep, run } = useTask()"
+  },
+  {
+    "name": "told",
+    "kind": "core",
+    "files": [
+      "told.ts"
+    ],
+    "needs": [],
+    "summary": "Has a screen reader read a message when it appears.",
+    "use": "Put ref={told} on a message that appears after an action, such as Saved or No results. For a message that is always there and only changes its words, use role=\"status\". For an error, use role=\"alert\".",
+    "tags": [
+      "screen reader",
+      "announce",
+      "live region",
+      "aria-live",
+      "status",
+      "accessibility"
+    ],
+    "example": "{saved && <p ref={told}>Saved</p>}"
+  },
+  {
+    "name": "keep-focus",
+    "kind": "core",
+    "files": [
+      "keep-focus.ts"
+    ],
+    "needs": [],
+    "summary": "Keeps the keyboard in place when the pressed control goes away.",
+    "use": "For anything where a pressed button disappears, such as removing a row. Give it a ref to the box around the controls. Not needed inside a Surface.",
+    "tags": [
+      "focus",
+      "keyboard",
+      "accessibility",
+      "remove",
+      "focus management"
+    ],
+    "example": "const box = useRef<HTMLDivElement>(null)\nuseKeepFocus(box)"
+  },
+  {
+    "name": "tokens",
+    "kind": "core",
+    "files": [
+      "tokens.css"
+    ],
+    "needs": [],
+    "summary": "Tailwind 4 theme with ground, surface, ink, and state colors. Dark by default, light with data-theme=\"light\".",
+    "use": "Always. Import it once after tailwindcss.",
+    "tags": [
+      "theme",
+      "color",
+      "dark",
+      "light",
+      "css"
+    ],
+    "example": "@import \"tailwindcss\";\n@import \"./tokens.css\";"
+  },
+  {
+    "name": "motion",
+    "kind": "core",
+    "files": [
+      "motion.ts"
+    ],
+    "needs": [],
+    "summary": "The spring, the reduced-motion check, and useSpotlight, which slides a surface between options. The edge in front leaves first and the one behind catches up, so it stretches on its way.",
+    "use": "A custom control where one choice out of several is lit. Pass { whole: true } when people type into it, so it steps along quickly in one piece.",
+    "tags": [
+      "spring",
+      "animation",
+      "easing",
+      "slide",
+      "reduced motion",
+      "elastic tab indicator",
+      "sliding pill"
+    ],
+    "example": "const { box, lit } = useSpotlight<HTMLDivElement, HTMLDivElement>(value)"
+  },
+  {
+    "name": "strip",
+    "kind": "core",
+    "files": [
+      "strip.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "keep-focus"
+    ],
+    "summary": "One shape for several controls, with a light that follows the pointer and a line that names icons.",
+    "use": "Building a new kind of toolbar.",
+    "tags": [
+      "toolbar",
+      "bar",
+      "icons"
+    ],
+    "example": "<Strip label=\"Zoom\"><button data-part=\"\" data-name=\"Zoom in\" className={PART}>{plus}</button></Strip>"
+  },
+  {
+    "name": "field",
+    "title": "Field wrapper",
+    "kind": "core",
+    "files": [
+      "field.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Gives a control of your own the same label, hint, and error as every other field. Add FIELD to a box, and it becomes the surface while you are in it.",
+    "use": "Controls this library doesn't have: a pair of small inputs, a set of shapes, a map. If there is already a field for it, such as text-field, use that.",
+    "tags": [
+      "label",
+      "hint",
+      "error",
+      "field",
+      "form",
+      "wrapper",
+      "custom",
+      "input"
+    ],
+    "example": "<Field id=\"ends\" label=\"Card ends\" hint=\"It is on the front of your card.\" error={error}>\n  <div className={`flex h-12 items-center rounded-surface px-5 ${FIELD}`}>\n    <input id=\"ends\" className={INPUT} aria-invalid={!!error} aria-describedby=\"ends-note\" />\n  </div>\n</Field>",
+    "group": "Forms"
+  },
+  {
+    "name": "multi-select",
+    "kind": "component",
+    "files": [
+      "multi-select.tsx"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "picker-field",
+      "search",
+      "surface",
+      "told"
+    ],
+    "summary": "Pick several from a list, and the field says them the way a person would: \"Felix, Maya and 2 more\". The picked ones gather into one lit block.",
+    "use": "Choosing several known things, such as people or days. For words people make up use tag-field. For two to five short options that are always in view use toggle-group.",
+    "tags": [
+      "multiple",
+      "select",
+      "people",
+      "checkbox",
+      "list",
+      "combobox",
+      "form",
+      "field"
+    ],
+    "example": "<MultiSelect label=\"Who can approve\" allLabel=\"Everyone\" options={people} value={team} onChange={setTeam} />",
+    "group": "Forms"
+  },
+  {
+    "name": "color-picker",
+    "kind": "component",
+    "files": [
+      "color-picker.tsx",
+      "oklch.ts"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "surface"
+    ],
+    "summary": "A field that takes on the color you point at, and names it. Its words turn light or dark to stay readable.",
+    "use": "Letting people choose any color, such as a brand color. To choose between a few set colors use radio-group.",
+    "tags": [
+      "color",
+      "hex",
+      "palette",
+      "swatch",
+      "brand",
+      "theme",
+      "form",
+      "field"
+    ],
+    "example": "<ColorPicker label=\"Brand color\" value={brand} onChange={setBrand} />",
+    "group": "Forms"
+  },
+  {
+    "name": "time-picker",
+    "kind": "component",
+    "files": [
+      "time-picker.tsx"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "surface"
+    ],
+    "summary": "Pick an hour and it travels up to become the big time, then the same place offers the minutes. Typing 930 works too.",
+    "use": "One time of day, with a step and limits if you need them. Put it next to date-picker for a day and a time.",
+    "tags": [
+      "time",
+      "hour",
+      "minute",
+      "clock",
+      "schedule",
+      "am",
+      "pm",
+      "form",
+      "field"
+    ],
+    "example": "<TimePicker label=\"Reminders go out at\" value={time} onChange={setTime} step={15} min=\"08:00\" max=\"18:00\" />",
+    "group": "Forms"
+  },
+  {
+    "name": "phone-field",
+    "kind": "component",
+    "files": [
+      "phone-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "respace",
+      "search-list",
+      "surface"
+    ],
+    "summary": "A phone number with its country inside the field. Blanks show how much is still to come, and a pasted number brings its own country.",
+    "use": "Any phone number. Gives back the full number, such as +84901234567.",
+    "tags": [
+      "phone",
+      "mobile",
+      "telephone",
+      "number",
+      "country",
+      "code",
+      "form",
+      "field"
+    ],
+    "example": "<PhoneField label=\"Mobile\" value={phone} onChange={setPhone} country=\"CH\" />",
+    "group": "Forms"
+  },
+  {
+    "name": "money-field",
+    "kind": "component",
+    "files": [
+      "money-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "respace",
+      "search-list",
+      "surface"
+    ],
+    "summary": "An amount of money, written large, with its digits gliding apart as commas appear. Large amounts are also said in words.",
+    "use": "Amounts of money, with one currency or a choice of a few. For a count people nudge use number-field.",
+    "tags": [
+      "money",
+      "amount",
+      "currency",
+      "price",
+      "payment",
+      "budget",
+      "number",
+      "form",
+      "field"
+    ],
+    "example": "<MoneyField label=\"Credit limit\" value={limit} onChange={setLimit} currency={currency} currencies={[\"USD\", \"EUR\"]} onCurrencyChange={setCurrency} />",
+    "group": "Forms"
+  },
+  {
+    "name": "mention-field",
+    "kind": "component",
+    "files": [
+      "mention-field.tsx"
+    ],
+    "needs": [
+      "field",
+      "grow-field",
+      "motion",
+      "person",
+      "search"
+    ],
+    "summary": "A text field where @ grows a short list of people, and the one you pick travels into the text.",
+    "use": "Comments and notes that should reach people. Gives back the text and the ids of everyone named. Without names use text-area.",
+    "tags": [
+      "mention",
+      "at",
+      "people",
+      "comment",
+      "note",
+      "tag",
+      "autocomplete",
+      "textarea",
+      "form"
+    ],
+    "example": "<MentionField label=\"Note\" people={people} value={note} onChange={setNote} />",
+    "group": "Forms"
+  },
+  {
+    "name": "address-field",
+    "kind": "component",
+    "files": [
+      "address-field.tsx"
+    ],
+    "needs": [
+      "button",
+      "field",
+      "grow-field",
+      "motion",
+      "told"
+    ],
+    "summary": "One line to search in that unfolds into a whole address, already filled in and easy to change.",
+    "use": "Any postal address, with your own search service. People can always type it in themselves.",
+    "tags": [
+      "state",
+      "province",
+      "address",
+      "street",
+      "city",
+      "postcode",
+      "country",
+      "location",
+      "autocomplete",
+      "shipping",
+      "form"
+    ],
+    "example": "<AddressField label=\"Delivery address\" value={address} onChange={setAddress} onSearch={findAddresses} />",
+    "group": "Forms"
+  },
+  {
+    "name": "search-field",
+    "kind": "component",
+    "files": [
+      "search-field.tsx"
+    ],
+    "needs": [
+      "button"
+    ],
+    "summary": "A small button that becomes a full-width field in the line it already has, and counts what it finds. Nothing on the page moves.",
+    "use": "Narrowing a list or table on this page. To jump anywhere in the app use command-search.",
+    "tags": [
+      "search",
+      "filter",
+      "find",
+      "query",
+      "results",
+      "shortcut",
+      "toolbar",
+      "field"
+    ],
+    "example": "<SearchField label=\"Search invoices\" value={query} onChange={setQuery} count={found.length} slash><h2>Invoices</h2></SearchField>",
+    "group": "Forms"
+  },
+  {
+    "name": "inline-edit",
+    "kind": "component",
+    "files": [
+      "inline-edit.tsx"
+    ],
+    "needs": [
+      "button",
+      "use-task",
+      "told"
+    ],
+    "summary": "Text you can change right where you read it, without it moving a pixel. The surface grows around the letters, saves, and says so.",
+    "use": "Changing a name or note right where people read it. It takes on the size and font of the text around it. For several values at once use a form.",
+    "tags": [
+      "edit",
+      "rename",
+      "inline",
+      "title",
+      "text",
+      "in place",
+      "save",
+      "field"
+    ],
+    "example": "<h1><InlineEdit label=\"Project name\" value={name} onSave={rename} /></h1>",
+    "group": "Forms"
+  },
+  {
+    "name": "rating",
+    "kind": "component",
+    "files": [
+      "rating.tsx"
+    ],
+    "needs": [
+      "field"
+    ],
+    "summary": "One to five, where the surface grows to your number and the large word above changes with it. RatingValue shows an average.",
+    "use": "Asking how something was, or showing an average. For yes or no questions use radio-group.",
+    "tags": [
+      "rating",
+      "score",
+      "review",
+      "feedback",
+      "satisfaction",
+      "survey",
+      "stars",
+      "form"
+    ],
+    "example": "<Rating label=\"How was the delivery?\" value={score} onChange={setScore} />",
+    "group": "Forms"
+  },
+  {
+    "name": "picker-field",
+    "kind": "core",
+    "files": [
+      "picker-field.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "field"
+    ],
+    "summary": "The shared shell of every field that opens: label, resting value, hint, error, and the surface.",
+    "use": "Building a new kind of field that becomes the thing you pick from.",
+    "tags": [
+      "field",
+      "picker",
+      "popup",
+      "open",
+      "custom"
+    ],
+    "example": "<PickerField label=\"Color\" open={open} onOpen={show} onClose={hide} popup=\"dialog\" icon=\"list\" placeholder=\"Choose one\" face={<Shared id=\"v\">Blue</Shared>}>...</PickerField>"
+  },
+  {
+    "name": "calendar",
+    "kind": "core",
+    "files": [
+      "calendar.tsx"
+    ],
+    "needs": [
+      "surface",
+      "button",
+      "motion"
+    ],
+    "summary": "One month of days with keyboard support, limits, blocked days, and ranges. Goes inside a surface.",
+    "use": "Building a custom date control. In forms use date-picker or date-range.",
+    "tags": [
+      "month",
+      "days",
+      "grid"
+    ],
+    "example": "<Calendar start={day} onPick={setDay} />"
+  },
+  {
+    "name": "fold",
+    "kind": "core",
+    "files": [
+      "fold.tsx"
+    ],
+    "needs": [
+      "motion"
+    ],
+    "summary": "Opens and closes by height, without cutting off surfaces that grow from inside it.",
+    "use": "Showing or hiding part of a page in place.",
+    "tags": [
+      "collapse",
+      "expand",
+      "accordion",
+      "height"
+    ],
+    "example": "<Fold open={more}>...</Fold>"
+  },
+  {
+    "name": "scrub",
+    "kind": "core",
+    "files": [
+      "scrub.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Lets a drawing be read by pointer, finger, or arrow keys.",
+    "use": "Building a new kind of chart.",
+    "tags": [
+      "chart",
+      "hover",
+      "read",
+      "crosshair"
+    ],
+    "example": "<Scrub label=\"Sales by day\" count={30} at={at} onMove={setAt} read={(i) => days[i].label} />"
+  },
+  {
+    "name": "chart-frame",
+    "kind": "core",
+    "files": [
+      "chart-frame.tsx"
+    ],
+    "needs": [
+      "headline-number"
+    ],
+    "summary": "What every chart shares: a headline that turns into the reading, side and bottom labels, and a table for screen readers.",
+    "use": "Building a new kind of chart. Otherwise use line-chart or bar-chart.",
+    "tags": [
+      "chart",
+      "axis",
+      "legend",
+      "grid"
+    ],
+    "example": "See line-chart.tsx for a full example."
+  },
+  {
+    "name": "search",
+    "kind": "core",
+    "files": [
+      "search.tsx"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Finds and marks text, ignoring case and accents.",
+    "use": "Building a new kind of search list.",
+    "tags": [
+      "filter",
+      "match",
+      "highlight",
+      "accent"
+    ],
+    "example": "search(people, query)"
+  },
+  {
+    "name": "link",
+    "kind": "core",
+    "files": [
+      "link.tsx"
+    ],
+    "needs": [],
+    "summary": "A link that uses your router. Give the router once with Navigate. Give its prefetch with Prepare, and a link fetches its page as soon as someone rests on it, reaches it by keyboard, or touches it.",
+    "use": "Every link between pages of your app.",
+    "tags": [
+      "router",
+      "href",
+      "anchor",
+      "next",
+      "react-router",
+      "prefetch",
+      "preload on hover"
+    ],
+    "example": "<Navigate value={router.push}>\n  <Prepare value={router.prefetch}>\n    <Link href=\"/invoices\">Invoices</Link>\n  </Prepare>\n</Navigate>"
+  },
+  {
+    "name": "nav-list",
+    "kind": "core",
+    "files": [
+      "nav-list.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "fold",
+      "link",
+      "motion"
+    ],
+    "summary": "The links inside a sidebar or phone menu, with one marker that slides to the current page.",
+    "use": "Building your own menu. Otherwise use sidebar and top-bar.",
+    "tags": [
+      "links",
+      "menu"
+    ],
+    "example": "<NavList groups={nav} current=\"/invoices\" />"
+  },
+  {
+    "name": "pull",
+    "kind": "core",
+    "files": [
+      "pull.ts"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "How far something gives when it is pulled past its limit.",
+    "use": "Building a control that people drag, so its limits feel soft.",
+    "tags": [
+      "drag",
+      "limit",
+      "rubber",
+      "stretch",
+      "edge"
+    ],
+    "example": "resist(pixelsPast, 18)"
+  },
+  {
+    "name": "chart-parts",
+    "kind": "core",
+    "files": [
+      "chart-parts.tsx"
+    ],
+    "needs": [
+      "rolling-number",
+      "motion"
+    ],
+    "summary": "What the charts without a side scale share: the headline, the table for screen readers, ink shades, reading by pointer, finger or keys, smooth lines, and moving a drawing from one shape to the next.",
+    "use": "Building a new kind of chart. With a side scale, start from chart-frame.",
+    "tags": [
+      "chart",
+      "shades",
+      "curve",
+      "measure",
+      "table",
+      "animation"
+    ],
+    "example": "See share-bar.tsx for a short example and stacked-area.tsx for one that moves."
+  },
+  {
+    "name": "scroller",
+    "kind": "core",
+    "files": [
+      "scroller.ts"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Finds the box that scrolls around an element, and listens to it.",
+    "use": "Building something that follows scrolling, inside a page or a panel.",
+    "tags": [
+      "scroll",
+      "container",
+      "listener"
+    ],
+    "example": "const box = scrollerOf(element)\nonScroll(box, () => box.scrollTop)"
+  },
+  {
+    "name": "remember",
+    "kind": "core",
+    "files": [
+      "remember.ts"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Keeps a small value in this browser, and stays quiet when it can't.",
+    "use": "Remembering a size, or that something was closed. While drawing use useKept, which is null on a server. Not for anything that belongs to the account.",
+    "tags": [
+      "localstorage",
+      "store",
+      "persist"
+    ],
+    "example": "remember(\"panels\", sizes)\nconst kept = useKept<number[]>(\"panels\")"
+  },
+  {
+    "name": "highlight",
+    "kind": "core",
+    "files": [
+      "highlight.ts",
+      "code.css"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Splits code into parts and gives them their colors, in dark and light.",
+    "use": "Used by CodeBlock. Use it alone to color code in a place of your own, inside an element with data-code.",
+    "tags": [
+      "syntax",
+      "tokenizer",
+      "code colors"
+    ],
+    "example": "highlight(\"const a = 1\", \"tsx\")"
+  },
+  {
+    "name": "mac",
+    "kind": "core",
+    "files": [
+      "mac.ts"
+    ],
+    "needs": [
+      "tokens"
+    ],
+    "summary": "Tells whether this person uses a Mac.",
+    "use": "Writing Command or Ctrl. While drawing use useMac, and in a key handler use isMac.",
+    "tags": [
+      "keyboard",
+      "command key",
+      "ctrl",
+      "platform"
+    ],
+    "example": "const mac = useMac()\nmac ? \"⌘K\" : \"Ctrl K\""
+  },
+  {
+    "name": "respace",
+    "kind": "core",
+    "files": [
+      "respace.ts"
+    ],
+    "needs": [],
+    "summary": "Tidies text while someone types and keeps the caret where they had it.",
+    "use": "Inside fields that add spaces or commas, such as phone-field and money-field.",
+    "tags": [
+      "caret",
+      "format",
+      "mask",
+      "typing",
+      "input"
+    ],
+    "example": "onChange={(e) => setDigits(respace(e, text, /[0-9]/, addSpaces))}"
+  },
+  {
+    "name": "search-list",
+    "kind": "core",
+    "files": [
+      "search-list.tsx"
+    ],
+    "needs": [
+      "picker-field",
+      "search",
+      "surface",
+      "told"
+    ],
+    "summary": "A list to pick one thing from, with a search box when it is long.",
+    "use": "Inside fields of your own that grow into a list. On its own use select-field or search-select.",
+    "tags": [
+      "list",
+      "options",
+      "search",
+      "pick",
+      "listbox"
+    ],
+    "example": "<SearchList label=\"Country\" options={countries} value={country} onPick={setCountry} />"
+  },
+  {
+    "name": "word-swap",
+    "kind": "component",
+    "files": [
+      "word-swap.tsx"
+    ],
+    "needs": [
+      "motion"
+    ],
+    "summary": "One word in a headline that changes. A thin edge passes through it, with the old letters ahead and the new ones behind, and the width springs to fit.",
+    "use": "The headline of a public page that is true for several kinds of people. It goes through the words once and stays on the last. For facts that keep changing use RollingWords, and for labels use TextMorph.",
+    "tags": [
+      "headline",
+      "hero",
+      "rotating words",
+      "text loop",
+      "changing word",
+      "animated text"
+    ],
+    "example": "<h1><WordSwap before=\"Invoices for\" words={[\"studios\", \"bakeries\", \"builders\", \"anyone\"]} /></h1>",
+    "group": "Words in motion"
+  },
+  {
+    "name": "text-morph",
+    "kind": "component",
+    "files": [
+      "text-morph.tsx"
+    ],
+    "needs": [
+      "flight"
+    ],
+    "summary": "A label that turns into another one. The letters both share travel to their new place, and only the rest comes and goes.",
+    "use": "Buttons and short headings that change what they say, such as Save to Saved. Keep the two texts alike and on one line. For a number use RollingNumber.",
+    "tags": [
+      "label",
+      "button text",
+      "morph",
+      "save",
+      "follow",
+      "animated text",
+      "transition"
+    ],
+    "example": "<Button look=\"quiet\" onClick={toggle}>\n  <TextMorph>{on ? \"Following\" : \"Follow\"}</TextMorph>\n</Button>",
+    "group": "Words in motion"
+  },
+  {
+    "name": "text-reveal",
+    "kind": "component",
+    "files": [
+      "text-reveal.tsx"
+    ],
+    "needs": [
+      "flight",
+      "motion"
+    ],
+    "summary": "A heading or paragraph that appears once, when it comes into view. A thin line is drawn under each row of words, and the words rise from behind it.",
+    "use": "One or two headings on a public page. Don't use it on text people came to read quickly, or in an app.",
+    "tags": [
+      "heading",
+      "scroll reveal",
+      "line by line",
+      "appear",
+      "entrance",
+      "animated text"
+    ],
+    "example": "<TextReveal as=\"h2\" className=\"text-[64px] leading-none font-medium tracking-[-0.06em]\">\n  Every invoice tells you what happened to it\n</TextReveal>",
+    "group": "Words in motion"
+  },
+  {
+    "name": "shimmer-text",
+    "kind": "component",
+    "files": [
+      "shimmer-text.tsx"
+    ],
+    "needs": [
+      "flight",
+      "motion",
+      "told"
+    ],
+    "summary": "Says that something is being worked on. Light walks through the letters one by one, and when it is done the letters become the result.",
+    "use": "Waits of a few seconds where a word helps, such as an assistant thinking. When you know how far it is, use Progress. For a page that loads, use Loading.",
+    "tags": [
+      "thinking",
+      "loading text",
+      "shimmer",
+      "ai",
+      "working",
+      "status",
+      "generating"
+    ],
+    "example": "<ShimmerText working={busy}>{busy ? \"Reading 14 invoices\" : \"Two invoices are late\"}</ShimmerText>",
+    "group": "Words in motion"
+  },
+  {
+    "name": "rolling-words",
+    "kind": "component",
+    "files": [
+      "rolling-words.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "flight",
+      "icon-morph"
+    ],
+    "summary": "Short facts, one after the other on one line. Words that two facts share stay in place and only the rest rolls. The ring around the pause button shows how long is left.",
+    "use": "Two to six facts that are nice to know, at the top of a page. It waits while you point at it. Never put something people must see in it.",
+    "tags": [
+      "ticker",
+      "rotating text",
+      "facts",
+      "news line",
+      "text loop",
+      "announcements"
+    ],
+    "example": "<RollingWords label=\"Today\" facts={[\"12 invoices were paid today\", \"3 invoices were opened today\"]} />",
+    "group": "Words in motion"
+  },
+  {
+    "name": "wave-text",
+    "kind": "component",
+    "files": [
+      "wave-text.tsx"
+    ],
+    "needs": [
+      "motion"
+    ],
+    "summary": "A big heading that hangs together like cloth. Letters rise under the pointer, pull their neighbours along, and settle.",
+    "use": "One very large word or line on a public page, such as the name of the product. It is still until someone touches it.",
+    "tags": [
+      "heading",
+      "hover",
+      "interactive text",
+      "cloth",
+      "playful",
+      "big type"
+    ],
+    "example": "<h1 className=\"text-[128px] leading-none font-medium tracking-[-0.06em]\">\n  <WaveText>Northwind</WaveText>\n</h1>",
+    "group": "Words in motion"
+  },
+  {
+    "name": "icon-morph",
+    "kind": "component",
+    "files": [
+      "icon-morph.tsx"
+    ],
+    "needs": [
+      "motion"
+    ],
+    "summary": "One line icon that turns into another by moving and turning its own strokes: menu to close, play to pause, plus to check.",
+    "use": "Inside a Button whose meaning changes when pressed. Change the aria-label with it. It knows eleven icons and takes your own paths, one for each stroke.",
+    "tags": [
+      "icon",
+      "menu",
+      "hamburger",
+      "play",
+      "pause",
+      "check",
+      "animated icon"
+    ],
+    "example": "<Button look=\"quiet\" icon aria-label={open ? \"Close menu\" : \"Open menu\"} onClick={toggle}>\n  <IconMorph icon={open ? \"close\" : \"menu\"} />\n</Button>",
+    "group": "Words in motion"
+  },
+  {
+    "name": "title-on-scroll",
+    "kind": "component",
+    "files": [
+      "title-on-scroll.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "A page whose large title shrinks into the bar at the top as you scroll. It is one title the whole way, and your scrolling moves it.",
+    "use": "App pages with a long list or text, where people need to know where they are. It wraps the whole page. Set top when a TopBar is above it.",
+    "tags": [
+      "large title",
+      "sticky header",
+      "scroll",
+      "page title",
+      "collapsing header",
+      "mobile"
+    ],
+    "example": "<TitleOnScroll title=\"Invoices\" detail=\"2 late, 4 waiting\" actions={<Button look=\"bright\">New invoice</Button>}>\n  <InvoiceList />\n</TitleOnScroll>",
+    "group": "Words in motion"
+  },
+  {
+    "name": "flight",
+    "kind": "core",
+    "files": [
+      "flight.tsx"
+    ],
+    "needs": [
+      "motion"
+    ],
+    "summary": "Moves letters or words from where they were to where they are now when text changes. The real text stays in the page the whole time.",
+    "use": "Building pieces whose text changes size, place, or wording. For a plain label use TextMorph.",
+    "tags": [
+      "letters",
+      "words",
+      "travel",
+      "flip",
+      "text animation"
+    ],
+    "example": "<Flight by=\"word\" when={open}>{question}</Flight>"
+  },
+  {
+    "name": "grow-field",
+    "kind": "core",
+    "files": [
+      "grow-field.tsx"
+    ],
+    "needs": [
+      "tokens",
+      "motion"
+    ],
+    "summary": "A field whose lower edge grows into a list while someone types. The caret stays, and neighbours don't move.",
+    "use": "Inside text fields of your own that suggest things, such as mention-field and address-field.",
+    "tags": [
+      "suggest",
+      "autocomplete",
+      "list",
+      "typing",
+      "field"
+    ],
+    "example": "<GrowField grown={open ? rows * 48 + 12 : 0} below={list}>{input}</GrowField>"
+  }
+]

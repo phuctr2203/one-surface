@@ -1,0 +1,33 @@
+{
+  "when": [
+    "The heading of the one part of a public page that should make people stop.",
+    "The first sentence of a story or a yearly report."
+  ],
+  "not": [
+    { "text": "It is text in an app. People see it every day and don't want to wait for it.", "use": "page-header" },
+    { "text": "One word in it should change.", "use": "word-swap" },
+    { "text": "It is more than a few lines. Reading has to wait for each of them." }
+  ],
+  "keys": [],
+  "readers": [
+    "The real text is on the page from the start, so a screen reader reads it at any time.",
+    "The rising words are a copy that is hidden from it."
+  ],
+  "motion": [
+    "When about a third of it is on the screen, a thin line is drawn under each row and the words rise from behind it.",
+    "Each row takes a bit over a second, and the next one starts a tenth of a second later. It happens once.",
+    "With reduced motion the text is simply there."
+  ],
+  "small": [
+    "The rows are the ones people see, so on a phone there are more and shorter ones.",
+    "When the width changes in the middle of it, for example when a phone is turned, the text is there at once."
+  ],
+  "agents": [
+    "`children` is plain text only, without links or bold words.",
+    "`as` is the element it becomes: `h1`, `h2`, `h3`, or `p`. Without it, it is a paragraph.",
+    "Give the size through `className`, as you would for a heading.",
+    "One or two of them on a page. When everything rises, nothing stands out.",
+    "It draws its line in the color of the text. Don't add another animation around it."
+  ],
+  "related": ["word-swap", "wave-text", "landing", "rolling-words"]
+}

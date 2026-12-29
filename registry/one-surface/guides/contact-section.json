@@ -1,0 +1,36 @@
+{
+  "when": [
+    "The contact page of a small company, where people write a line and leave their address.",
+    "The end of a public page, with a phone number and whether somebody is there right now."
+  ],
+  "not": [
+    { "text": "You need more than three answers.", "use": "step-form" },
+    { "text": "People expect an answer at once, in the same place.", "use": "chat-box" },
+    { "text": "They should only leave an address to get news.", "use": "newsletter" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from blank to blank, to Send, and to the other ways to reach you." },
+    { "keys": ["Enter"], "does": "In a blank or on Send, sends the message." }
+  ],
+  "readers": [
+    "Every blank has a name of its own, such as Your email. The words around it are read between the blanks.",
+    "What is still missing is read at once, and focus goes to the first empty blank.",
+    "After sending, focus goes to the answer. When it failed, it goes back to the blank people were in."
+  ],
+  "motion": [
+    "After sending, the words people typed travel into the answer in about half a second. The other words fade.",
+    "With reduced motion the answer is there at once."
+  ],
+  "small": [
+    "The sentence wraps, and its letters go from 48 pixels down to 28.",
+    "The other ways to reach you stand below it. From 896 pixels on they stand beside it."
+  ],
+  "agents": [
+    "`onSend` gets `name`, `about`, and `email`. Return a promise and throw when it failed. The words stay in their blanks then.",
+    "`reply` goes on after We answer, so write before noon tomorrow without a capital or a full stop. Only promise what you keep.",
+    "`hours` has seven days with Sunday first. Half past five is 17.5, and `null` is a closed day.",
+    "`ways` are links: `tel:` for a number, `mailto:` for an address.",
+    "The sentence is in English. For another language change it in the file, because the order of the blanks may differ."
+  ],
+  "related": ["newsletter", "chat-box", "questions", "step-form"]
+}

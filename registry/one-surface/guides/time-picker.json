@@ -1,0 +1,41 @@
+{
+  "when": [
+    "When a reminder goes out each day, in steps of 15 minutes.",
+    "The start of a meeting, next to the day it is on."
+  ],
+  "not": [
+    { "text": "It is how long something takes. That is a number of minutes.", "use": "number-field" },
+    { "text": "It is a day and not a time.", "use": "date-picker" },
+    { "text": "There are only a few times that are free. Show just those.", "use": "radio-group" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the field, or takes the hour or the minutes in focus." },
+    { "keys": ["Numbers"], "does": "Types the time from anywhere in it: 930 becomes 9:30." },
+    { "keys": ["Enter"], "does": "In the large time, takes what was typed." },
+    { "keys": ["Arrow keys"], "does": "Goes from hour to hour, or through the minutes. From the large time, Arrow down goes into them." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or the last hour or minute." },
+    { "keys": ["Backspace"], "does": "Goes back from the minutes to the hours, when nothing is typed." },
+    { "keys": ["Escape"], "does": "Closes it and keeps the time from before." }
+  ],
+  "readers": [
+    "The field says its label and the time. Focus starts on the current hour, or on one around nine.",
+    "Every minute is read as a whole time, such as 9:30, and the chosen one is marked.",
+    "What is wrong with a typed time is read at once."
+  ],
+  "motion": [
+    "The field grows into the hours in about half a second. The hour people pick travels up and becomes the large time.",
+    "With reduced motion each view is there at once."
+  ],
+  "small": [
+    "It is at least as wide as the field and never wider than the screen. Every hour is 44 pixels high.",
+    "A phone shows its number keyboard for typing, or the one with letters when AM and PM are used."
+  ],
+  "agents": [
+    "`value` is always written as 09:30 or 13:30, also with `hour12`. That only changes what people see.",
+    "`step` is checked for typed times too. Without it, any minute can be typed, and the list shows every fifth.",
+    "`min` and `max` are the first and last time that can be picked. The hours outside are not shown.",
+    "It knows no time zone. Say in the `hint` whose time it is, when people are in several places.",
+    "`onChange` is called once, after the minutes."
+  ],
+  "related": ["date-picker", "number-field", "select-field", "date-range"]
+}

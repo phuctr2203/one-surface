@@ -1,0 +1,39 @@
+{
+  "when": [
+    "Orders from a shop, from fairs, and by phone, where the total matters as much as the parts.",
+    "Costs over a year that are made of three or four kinds."
+  ],
+  "not": [
+    { "text": "The mix matters and the total doesn't.", "use": "stream-chart" },
+    { "text": "The lines don't add up to anything.", "use": "line-chart" },
+    { "text": "It is one moment only.", "use": "share-bar" }
+  ],
+  "keys": [
+    { "keys": ["Arrow left", "Arrow right"], "does": "Goes back or on in time." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Goes to the part above or below." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last moment of that part." },
+    { "keys": ["Enter", "Space"], "does": "Drops the part to the ground, or puts it back." },
+    { "keys": ["Escape"], "does": "Puts all parts back." }
+  ],
+  "readers": [
+    "The drawing is read like a slider: part, moment, amount, and total, such as Shop, Dec: 540 of 602.",
+    "Each name beside it is a button with its amount, and says whether that part is on the ground.",
+    "The same numbers and the totals are there as a table that only readers see."
+  ],
+  "motion": [
+    "The drawing opens from left to right in 900 milliseconds.",
+    "A part drops to the ground in about half a second while the total keeps its shape.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "The names stand at the right in a column of 84 pixels, 112 when there is more room. Long ones are cut at their end.",
+    "By finger, a press reads that spot and drops the part. The names are easier to hit."
+  ],
+  "agents": [
+    "`parts` go from the ground up, each with one value for each entry in `labels`. Put the steadiest part first.",
+    "Keep to five parts. After that the shades repeat.",
+    "Values below zero don't work here, because the parts are put on top of each other.",
+    "Without `headline` the latest total stands there. A missing value counts as zero."
+  ],
+  "related": ["stream-chart", "line-chart", "share-bar", "bar-chart"]
+}

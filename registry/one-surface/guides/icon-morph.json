@@ -1,0 +1,31 @@
+{
+  "when": [
+    "A button that opens and closes a menu, with the icon turning from three lines into a cross.",
+    "Play and pause, or sound on and off, on one button."
+  ],
+  "not": [
+    { "text": "The button has room for a word. Let the word change.", "use": "text-morph" },
+    { "text": "It switches between dark and light.", "use": "theme-switch" },
+    { "text": "It turns into a check after copying something.", "use": "copy-button" }
+  ],
+  "keys": [],
+  "readers": [
+    "The icon itself is hidden from screen readers. The button around it has to say what it does.",
+    "When the icon changes, change the name of the button with it."
+  ],
+  "motion": [
+    "Every stroke moves and turns to its place in the next icon, in 460 milliseconds.",
+    "Pressed again in the middle, it goes on from where the strokes are.",
+    "With reduced motion the new icon is there at once."
+  ],
+  "small": [
+    "It keeps its size on every screen, 20 pixels unless you change it. The button around it should be at least 44."
+  ],
+  "agents": [
+    "It knows `menu`, `close`, `search`, `plus`, `minus`, `check`, `arrow`, `play`, `pause`, `sound`, and `muted`.",
+    "Your own icon is a list of paths on a 24 by 24 grid, one for each stroke. Only lines, no filled shapes.",
+    "Put it into a `Button` with `icon` and an `aria-label` that changes too, such as Open menu and Close menu.",
+    "Show what a press will do: the pause sign while it plays."
+  ],
+  "related": ["text-morph", "button", "theme-switch", "hint"]
+}

@@ -1,0 +1,37 @@
+{
+  "when": [
+    "The busy hours of a restaurant, one hill for each weekday.",
+    "How long deliveries take in several cities, where the shape says more than the average."
+  ],
+  "not": [
+    { "text": "People compare exact amounts.", "use": "bar-chart" },
+    { "text": "The groups add up to a total.", "use": "stacked-area" },
+    { "text": "There are only one or two groups.", "use": "line-chart" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the hills and reads the top of the bright one." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "Goes along the hill." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Goes to the hill behind or in front, at the same place." },
+    { "keys": ["Home", "End"], "does": "Goes to the start or end of the hill." }
+  ],
+  "readers": [
+    "It is read like a slider: group, place, and amount, such as Friday, 13:00: 41.",
+    "The same numbers are there as a table that only readers see."
+  ],
+  "motion": [
+    "The hills rise in 700 milliseconds, one shortly after the other.",
+    "The hill people point at fills with ink and comes to the front.",
+    "With reduced motion the hills are there at once."
+  ],
+  "small": [
+    "The names take up to 120 pixels at the left, and long ones are cut at their end.",
+    "Each group adds 44 pixels of height, at every width."
+  ],
+  "agents": [
+    "Each group has one value for each entry in `labels`. All hills share one scale, so they can be compared.",
+    "`groups` stand in the order you pass them, the first one at the back. Keep a natural order, such as the days of the week.",
+    "Without `highlight` the group with the highest point is bright.",
+    "There is no scale at the side. Say the unit through `format`, such as 41 guests."
+  ],
+  "related": ["bar-chart", "line-chart", "activity-heatmap", "stacked-area"]
+}

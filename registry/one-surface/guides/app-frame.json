@@ -1,0 +1,33 @@
+{
+  "when": [
+    "The start of a new app, before the first page, so every page gets the same outside.",
+    "An app that people use on a computer and on a phone, with the same pages on both."
+  ],
+  "not": [
+    { "text": "It is a public site or an app with up to three pages. The bar alone is enough.", "use": "top-bar" },
+    { "text": "People work in two areas beside each other and change their widths.", "use": "resizable-panels" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "The first press on a page shows Skip to the page." },
+    { "keys": ["Enter"], "does": "On Skip to the page, jumps past the menu to the content." }
+  ],
+  "readers": [
+    "A link at the very start skips the menu. It can only be seen while it has the focus.",
+    "The page is marked as the main part, so a screen reader can jump straight to it.",
+    "When the sidebar gives way, it is hidden from everyone, so the menu is never read twice."
+  ],
+  "motion": [
+    "Nothing moves by itself. When the width changes, the sidebar comes and goes at once."
+  ],
+  "small": [
+    "When the frame is narrower than 768 pixels the sidebar goes away, and the bar's menu holds the pages.",
+    "The space around the page gets smaller too."
+  ],
+  "agents": [
+    "Pass a `TopBar` with the same `nav` as the `Sidebar`. Without it, phones have no way to the other pages.",
+    "`children` is the page. Don't put another `main` inside, because the frame already brings one.",
+    "It looks at its own width and not at the window. It works inside a preview or a split screen too.",
+    "Put it once around all pages in your layout, not into every page."
+  ],
+  "related": ["sidebar", "top-bar", "page-header", "phone-tab-bar"]
+}

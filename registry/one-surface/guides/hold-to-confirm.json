@@ -1,0 +1,36 @@
+{
+  "when": [
+    "Actions that can't be undone in a tool people use all day, such as stopping a server or clearing a queue.",
+    "Lists where the same dangerous button comes up often, and a question every time would slow people down."
+  ],
+  "not": [
+    { "text": "The action is rare, or people see it for the first time. A question explains more than a hold.", "use": "confirm-action" },
+    { "text": "The action can be taken back. Do it at once and offer the way back.", "use": "undo-line" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Held down, runs the action once the button is full. A short press asks first." },
+    { "keys": ["Tab"], "does": "Moves between Cancel and the action while the question is open." },
+    { "keys": ["Escape"], "does": "Closes the question and changes nothing." }
+  ],
+  "readers": [
+    "Nobody has to be able to hold. A press from a screen reader or voice control opens the question instead.",
+    "The button says beforehand what a hold and a press do.",
+    "The question opens with focus on Cancel. Working and done are read aloud, and a failure is read at once."
+  ],
+  "motion": [
+    "The danger color fills the button from left to right at an even speed for as long as the hold takes, 1.2 seconds unless you change it.",
+    "Letting go early drains it in a quarter of a second.",
+    "With reduced motion the question opens at once. The fill stays, because it shows the time that is left."
+  ],
+  "small": [
+    "The question is never wider than the screen and keeps 12 pixels from its edges.",
+    "Holding on a phone doesn't select the words or open the phone's own menu."
+  ],
+  "agents": [
+    "`consequence` is one plain sentence about what is lost. Don't write \"Are you sure?\".",
+    "`onConfirm` must return a promise. Reject it when the action failed, and say in `failedLabel` what is still safe.",
+    "Keep the same words for the action in `label` and `doneLabel`: Stop server, then Server stopped.",
+    "Leave `seconds` between 0.8 and 2. Shorter feels like a click, longer like a punishment."
+  ],
+  "related": ["confirm-action", "undo-line", "split-button"]
+}

@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Setting up a new workspace: name, people, plan.",
+    "A checkout where the answers so far should stay in sight above the question."
+  ],
+  "not": [
+    { "text": "It is one or two fields. Put them on the page together.", "use": "text-field" },
+    { "text": "The steps can be done in any order, over several days.", "use": "setup-checklist" },
+    { "text": "Every step is a page of its own.", "use": "steps" }
+  ],
+  "keys": [
+    { "keys": ["Enter"], "does": "In a field, continues to the next step, and sends everything on the last one." },
+    { "keys": ["Enter", "Space"], "does": "On the title of a finished step, opens that step again." },
+    { "keys": ["Tab"], "does": "Goes through finished steps, the open one, and its button. Steps that come later are skipped." }
+  ],
+  "readers": [
+    "It is a numbered list, and the open step is marked as the current one. Finished steps say Finished and their answer.",
+    "Continuing puts focus on the first field of the next step, or on the radio button that is chosen.",
+    "A failure is read at once, and `doneLabel` is read at the end. The focus then stays on the form."
+  ],
+  "motion": [
+    "A step folds into its answer while the next one opens, in 380 milliseconds.",
+    "With reduced motion the steps change at once."
+  ],
+  "small": [
+    "It is one column at every width. The title and the answer share a line, and a long answer is cut at its end.",
+    "The open step is scrolled into view when it is out of sight."
+  ],
+  "agents": [
+    "Keep the answers in your own state. A folded step is taken off the page, and text in a field without `value` is lost.",
+    "`check` returns false to stay. Show what to fix with `error` on the fields.",
+    "`summary` is the answer in a few words, worked out from your state.",
+    "After an earlier step was changed, Continue jumps to the furthest step again. Check everything once more in `onSubmit`.",
+    "`onSubmit` must return a promise. If it rejects, the answers stay and the button says Try again."
+  ],
+  "related": ["steps", "setup-checklist", "radio-group", "text-field"]
+}

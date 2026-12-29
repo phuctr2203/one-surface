@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Homes by rent, where people want to know if a little more money gives them many more to choose from.",
+    "A filter over orders by amount, with the number of matches always in view."
+  ],
+  "not": [
+    { "text": "It is a single value.", "use": "slider" },
+    { "text": "It is a range of days.", "use": "date-range" },
+    { "text": "Two or three fixed steps are enough, such as under 50, 50 to 100, and over 100.", "use": "filter-chips" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the lower end to the upper end." },
+    { "keys": ["Arrow keys"], "does": "Moves that end by one `step`." },
+    { "keys": ["Home", "End"], "does": "Moves that end as far as it can go. The two ends never cross." }
+  ],
+  "readers": [
+    "It is a group with your `label` as its name and two sliders, called Lowest and Highest.",
+    "Every move reads the value and how many things are inside, such as $900, 24 homes.",
+    "The numbers under the bars are hidden from readers."
+  ],
+  "motion": [
+    "The window follows the finger without a delay. After a press or a key it moves in 300 milliseconds.",
+    "The bars change their height in half a second when the things change, and the count rolls.",
+    "With reduced motion everything is there at once."
+  ],
+  "small": [
+    "Each end can be held within 44 pixels of width by finger. Moving up or down scrolls the page.",
+    "Below 384 pixels of width only three of the five numbers under the bars are shown."
+  ],
+  "agents": [
+    "`items` is a plain list of numbers, one for each thing. It counts them itself.",
+    "Pass `min` and `max`. Without them they come from `items`, so the ends move when the list changes.",
+    "`value` is a pair, `[low, high]`, and both ends count as inside.",
+    "Pass `noun` with one and many, `[\"home\", \"homes\"]`, and `format` for money or sizes."
+  ],
+  "related": ["slider", "filter-bar", "filter-chips", "date-range"]
+}

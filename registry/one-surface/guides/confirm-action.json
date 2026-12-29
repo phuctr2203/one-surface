@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Deleting something other people use too, such as a workspace or a shared report.",
+    "A step that goes out into the world, such as a refund or sending a contract, where one sentence prevents a mistake."
+  ],
+  "not": [
+    { "text": "It can be taken back. Do it at once and leave a way back.", "use": "undo-line" },
+    { "text": "People do it many times a day, and a question each time would slow them down.", "use": "hold-to-confirm" },
+    { "text": "You need a value from the person as well, such as a name.", "use": "quick-form" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the question. In the question, presses the button that has focus." },
+    { "keys": ["Tab"], "does": "Moves between Cancel and the action. Leaving the question closes it." },
+    { "keys": ["Escape"], "does": "Closes the question and changes nothing. While the work runs it does nothing." }
+  ],
+  "readers": [
+    "The question is a dialog named after the action. Focus starts on Cancel.",
+    "The `label` is read while the work runs, and `doneLabel` when it is done.",
+    "A failure is read at once, in the place of the question."
+  ],
+  "motion": [
+    "The button grows into the question in about half a second, and its words travel to the red button.",
+    "The result stays for 1.6 seconds before the button comes back. With `once` it stays for good.",
+    "With reduced motion every step changes at once."
+  ],
+  "small": [
+    "The question is 332 pixels wide and never wider than the screen, with 12 pixels left at its sides.",
+    "If the two buttons don't fit next to each other, they go below each other."
+  ],
+  "agents": [
+    "`onConfirm` must return a promise. If it rejects, the question stays open with `failedLabel` and Try again.",
+    "Write one sentence in `consequence` about what will be gone and for whom. Don't write \"Are you sure?\".",
+    "The default `failedLabel` says that nothing was changed. If you can't know that, such as with payments, write your own.",
+    "Pass `once` for things that must not happen twice. No button comes back then."
+  ],
+  "related": ["hold-to-confirm", "undo-line", "action-menu", "quick-form"]
+}

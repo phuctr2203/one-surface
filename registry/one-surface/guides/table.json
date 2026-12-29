@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Invoices with customer, date, amount, and state that people sort and compare.",
+    "The result of a filter, where the old rows stay and fade while new ones load."
+  ],
+  "not": [
+    { "text": "There are only two or three facts for each item.", "use": "data-row" },
+    { "text": "Rows hold other rows, and their amounts add up.", "use": "tree-table" },
+    { "text": "It compares you with others on a public page.", "use": "comparison-table" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the columns that can be sorted, and then the actions of each row." },
+    { "keys": ["Enter", "Space"], "does": "Sorts by that column. Pressing again turns the order around." }
+  ],
+  "readers": [
+    "It is a real table with your `label` as its name, also on phones where it looks like a list. The first column names the row.",
+    "The sorted column says whether it goes up or down.",
+    "While `busy` it is marked as busy. The number of rows isn't read after a change."
+  ],
+  "motion": [
+    "After sorting, every row travels to its new place in about half a second.",
+    "While `busy` the old rows fade a little.",
+    "With reduced motion the rows change places at once."
+  ],
+  "small": [
+    "When its place is narrower than 672 pixels, each row becomes an entry with its facts below each other and their names beside them.",
+    "The buttons to sort stay above, and the actions go to the top right of each entry."
+  ],
+  "agents": [
+    "Each column needs `key`, `label` and `show`. Add `sort` to make it sortable, and return a plain number or text there.",
+    "Pass `number` for amounts. It lines up the digits, and the first press then sorts from high to low.",
+    "`id` must stay the same for a row, or rows can't travel.",
+    "It sorts the rows it has. If you load page by page, only the rows of this page are sorted.",
+    "All `rows` are drawn. For long lists use `Pagination`, and say in `empty` what will appear here."
+  ],
+  "related": ["data-row", "tree-table", "pagination", "filter-chips"]
+}

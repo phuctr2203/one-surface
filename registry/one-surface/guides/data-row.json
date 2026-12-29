@@ -1,0 +1,35 @@
+{
+  "when": [
+    "The people in a workspace, with a face, a role, and one button each.",
+    "Recent payments on a start page, where a press opens one."
+  ],
+  "not": [
+    { "text": "Every item has four or more facts, or people want to sort.", "use": "table" },
+    { "text": "The items are things that happened, in order of time.", "use": "timeline" },
+    { "text": "People change the order themselves.", "use": "reorder-list" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the row, if it can be opened, and then to its actions." },
+    { "keys": ["Enter", "Space"], "does": "Opens the row, or presses the action that has focus." }
+  ],
+  "readers": [
+    "It is a list with your `label` as its name. A row that opens is a button called by its title.",
+    "When a row is removed, focus goes to the next row, and to the one before if there is none.",
+    "With `undo` the row says what happened, and that is read aloud."
+  ],
+  "motion": [
+    "A row that is gone closes up in 380 milliseconds, and the rows below move up.",
+    "With reduced motion it is gone at once."
+  ],
+  "small": [
+    "Title and detail are cut at their end when there is no room. The value and the actions stay whole.",
+    "A row is at least 72 pixels high at every width."
+  ],
+  "agents": [
+    "Put rows into a `DataList` with a `label`. A row alone is a list item without a list.",
+    "To remove one, set `gone` first and take it out of your data afterwards. With `undo`, set `gone` in `onDone`.",
+    "Anything people press belongs in `actions`. When `onOpen` is set, controls in `value` or `leading` can't be pressed.",
+    "In a list pass `quiet` to the buttons, so only rows that need something stand out."
+  ],
+  "related": ["table", "undo-line", "person", "status-label"]
+}

@@ -1,0 +1,40 @@
+{
+  "when": [
+    "The answer of an API on a page for developers, where people look for one value.",
+    "The details of an event or an order that support people have to read."
+  ],
+  "not": [
+    { "text": "It is code or a file, and its exact form matters.", "use": "code-block" },
+    { "text": "The rows all have the same facts.", "use": "table" },
+    { "text": "It is only one value to copy.", "use": "copy-button" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the search to each name and each value." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Goes to the line above or below, in the same column." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "Goes to the name or to the value of the line." },
+    { "keys": ["Enter", "Space"], "does": "On a name, opens it or copies its path. On a value, copies it." },
+    { "keys": ["Escape"], "does": "In the search, empties it." }
+  ],
+  "readers": [
+    "It is a part of the page with your `label` as its name. Names that open say whether they are open.",
+    "What was copied is read aloud, with Path copied, Copied, or Copied as JSON.",
+    "After typing in the search, the number of places found is read."
+  ],
+  "motion": [
+    "A copied line lights up from the side that was pressed, in half a second, and goes dark after 1.8 seconds.",
+    "Lines open and close in 380 milliseconds, also while people search.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "Each line is at least 44 pixels high.",
+    "Below 448 pixels of width each level moves in by 12 pixels in place of 20."
+  ],
+  "agents": [
+    "`data` is the value itself, not text. Turn text into an object first.",
+    "`root` is how every copied path starts: `order.customer.name`. `defaultOpen` takes such paths.",
+    "Names, dates, and yes or no are shown in words. Copying gives what really stands there.",
+    "It shows everything it gets. Take out keys and passwords before you pass it.",
+    "Lists show 50 entries first, with a button for the rest. Pass `bare` for a few lines without search."
+  ],
+  "related": ["code-block", "copy-button", "tree-view", "table"]
+}

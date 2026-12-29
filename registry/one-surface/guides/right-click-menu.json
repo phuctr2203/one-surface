@@ -1,0 +1,36 @@
+{
+  "when": [
+    "Files and folders in a grid, where people expect a right click to work.",
+    "Cards on a board that people rename, copy, or move many times a day."
+  ],
+  "not": [
+    { "text": "It would be the only way to these actions. Show a button for them.", "use": "action-menu" },
+    { "text": "It is a list on a phone, and people act on many rows one after another.", "use": "swipe-row" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Runs `onOpen`, the normal press. On an action, runs that." },
+    { "keys": ["Menu", "Shift F10"], "does": "Opens the actions, as in other programs. Macs don't have this key." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "Moves through the actions, and around at the ends." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last action." },
+    { "keys": ["Escape"], "does": "Closes the actions and goes back to the item." }
+  ],
+  "readers": [
+    "The item is a button with your `label` as its name. What is drawn inside isn't read, so say in `label` what matters.",
+    "The actions open as a dialog called Actions for and the `label`, with focus on the first one that can be used."
+  ],
+  "motion": [
+    "The item itself grows into the list in about half a second. It stays on top as the heading.",
+    "With reduced motion the list is there at once."
+  ],
+  "small": [
+    "On touch a press of 0.45 seconds opens it. Moving the finger more than 8 pixels stops that, so scrolling still works.",
+    "The list is as wide as the item, and at least 300 pixels."
+  ],
+  "agents": [
+    "Show the same actions in a visible place too, such as an `ActionMenu` on the opened thing.",
+    "Pass `onOpen`. Without it a normal press on the item does nothing.",
+    "Color the text inside with `text-current`, because the item changes its color when it opens.",
+    "The item fills the width of its place. Put it in a grid or a box with a width."
+  ],
+  "related": ["action-menu", "swipe-row", "floating-toolbar"]
+}

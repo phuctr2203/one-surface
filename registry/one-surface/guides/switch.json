@@ -1,0 +1,34 @@
+{
+  "when": [
+    "Turning a weekly mail on or off in a settings page, saved the moment it is pressed.",
+    "Pausing something that runs, such as a rule or a feed."
+  ],
+  "not": [
+    { "text": "Nothing happens until people press save.", "use": "checkbox" },
+    { "text": "It is a choice between two named things, such as monthly and yearly.", "use": "segmented-control" }
+  ],
+  "keys": [
+    { "keys": ["Space"], "does": "Turns it on or off." },
+    { "keys": ["Tab"], "does": "Goes to the next control." }
+  ],
+  "readers": [
+    "It is a switch that says on or off, called by its `label`. The `detail` is read after it.",
+    "It doesn't say whether saving worked. If it fails, tell people beside it."
+  ],
+  "motion": [
+    "The knob slides over in about 360 milliseconds. It stretches on the way and lands round.",
+    "It gets a little wider while it is pressed.",
+    "With reduced motion it is on the other side at once."
+  ],
+  "small": [
+    "The whole row can be pressed, not only the knob. It is at least 48 pixels high.",
+    "Long labels go onto more lines, and the switch stays at the right."
+  ],
+  "agents": [
+    "It takes everything an `input` takes. Read `e.target.checked` in `onChange`, and save there.",
+    "If saving fails, set `checked` back and say why. The switch doesn't wait for your work.",
+    "The `label` names the thing that is on: Weekly summary. Don't write Turn on.",
+    "Put what it changes into `detail`, in one line."
+  ],
+  "related": ["checkbox", "settings", "toggle-group", "segmented-control"]
+}

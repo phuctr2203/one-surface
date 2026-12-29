@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A new shop or workspace that needs a logo, a bank account, and a first product before it is of use.",
+    "The start page of an account, for the days until everything is ready."
+  ],
+  "not": [
+    { "text": "The steps must be done in one order and in one go.", "use": "step-form" },
+    { "text": "It is a page of a checkout.", "use": "steps" },
+    { "text": "People make the list themselves and tick things off.", "use": "checkbox" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the button of the large task, and to the other tasks that are left." },
+    { "keys": ["Enter", "Space"], "does": "Starts the large task, or makes the one in focus large." }
+  ],
+  "readers": [
+    "The tasks are a list in order. The large one is marked as the current step, and finished ones say Finished.",
+    "When a task gets large, or the next one takes its place, focus goes to its button.",
+    "When it didn't work, that is read at once. The last sentence is read aloud when all is finished."
+  ],
+  "motion": [
+    "The bright surface slides to the next task in about half a second, and the finished one shrinks to a line.",
+    "After the last task it shows one sentence for about 3 seconds, then folds away.",
+    "With reduced motion everything changes at once. The 3 seconds stay."
+  ],
+  "small": [
+    "It fills the width it gets, also a narrow column beside the page.",
+    "Each line is at least 48 pixels high, and all of it can be pressed."
+  ],
+  "agents": [
+    "Keep `done` with the account, not in the browser. A task counts as finished only when its value is in there.",
+    "Return a promise from `onDo`, and add the value to `done` when the work is really finished. Reject it when it failed.",
+    "Don't draw it when everything was finished on an earlier visit, or it says goodbye again every time.",
+    "Write `label` as something to do, such as Add your logo, and `action` as what the button does, such as Choose a file.",
+    "`detail` says why it matters or how long it takes, in one sentence."
+  ],
+  "related": ["step-form", "steps", "empty-state", "progress"]
+}

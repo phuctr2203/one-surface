@@ -1,0 +1,36 @@
+{
+  "when": [
+    "A long list of invoices, files, or messages where people tick several rows and then do one thing with all of them.",
+    "Lists that are longer than the screen, where a bar at the top would be out of reach."
+  ],
+  "not": [
+    { "text": "The actions are about a single row. Put them at the end of that row.", "use": "action-menu" },
+    { "text": "The actions are about the whole page, whether something is selected or not.", "use": "page-header" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the button that clears the selection, and then to each action. The arrow keys don't move in it." },
+    { "keys": ["Enter", "Space"], "does": "Runs the action, or clears the selection." }
+  ],
+  "readers": [
+    "It is a toolbar called Selection. With nothing selected it only holds the words in `rest`.",
+    "How many are selected is read aloud, such as 3 selected, also when it changes.",
+    "When the selection is cleared from inside the bar, focus stays on the bar and not on the page."
+  ],
+  "motion": [
+    "The bar grows or shrinks to its content in 450 milliseconds and changes its color.",
+    "The actions fade in within 400 milliseconds, and the digits of the count roll.",
+    "With reduced motion everything changes at once."
+  ],
+  "small": [
+    "Below 672 pixels of width the actions show only their icons. Below 448 the word selected is hidden too.",
+    "About five actions fit on a phone. What doesn't fit is cut off.",
+    "It stays 16 pixels above the bottom edge while the list scrolls."
+  ],
+  "agents": [
+    "Put it right after the list, in the same parent. It sticks to the bottom only as long as that parent is in view.",
+    "`count` is how many things are selected. You keep the selection, and `onClear` has to empty it.",
+    "Every action needs an `icon`, because phones show nothing else. The `label` is its name.",
+    "`onSelect` isn't waited for. Empty the selection when the work is done, and leave an `UndoLine` for what was removed."
+  ],
+  "related": ["table", "undo-line", "action-menu", "right-click-menu"]
+}

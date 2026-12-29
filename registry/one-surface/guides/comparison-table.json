@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A page for people who are choosing between you and one or two others they already know.",
+    "Moving over from another product, when people want to know what will be different."
+  ],
+  "not": [
+    { "text": "It compares your own plans.", "use": "plan-comparison" },
+    { "text": "It is data that people sort and pick from.", "use": "table" },
+    { "text": "You can't check what the others offer. Then say only what you do yourself.", "use": "landing" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to Only show differences and to the names people can compare with." },
+    { "keys": ["Arrow keys"], "does": "On a name, compares with the one before or after, at once." },
+    { "keys": ["Space"], "does": "On the switch, hides or shows what is the same in both." }
+  ],
+  "readers": [
+    "It is a table with the name from `label`. Each answer belongs to a row and to a name at the top.",
+    "The names of the others are radio buttons, such as Compare with Harbor Books.",
+    "The sentence above says how many things are different. It is not read aloud by itself when it changes."
+  ],
+  "motion": [
+    "The bright column slides to the other name in about half a second.",
+    "Rows that differ now move to the top in 480 milliseconds. What is the same folds away in 380.",
+    "With reduced motion everything is in its new place at once."
+  ],
+  "small": [
+    "Under 672 pixels only you and one other are shown, two columns wide. The choice of the other stands above.",
+    "The name of each thing gets a line of its own there."
+  ],
+  "agents": [
+    "Put yourself first in `names`, then one or two others.",
+    "`values` has one answer for every name, in the same order. Two answers count as the same only when the words are exactly the same.",
+    "Write answers in a few words, such as 30 a month. Don't use a check mark or a cross.",
+    "Say it when others are better at something. Only write what you can prove, and with the date you looked."
+  ],
+  "related": ["plan-comparison", "table", "pricing", "segmented-control"]
+}

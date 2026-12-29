@@ -1,0 +1,32 @@
+{
+  "when": [
+    "The name of the product at the end of a public page, as wide as the page.",
+    "The one large line of a page about design or an event."
+  ],
+  "not": [
+    { "text": "It should do something by itself when people get there.", "use": "text-reveal" },
+    { "text": "It is a heading in an app or one of many on a page.", "use": "page-header" },
+    { "text": "The text is smaller than about 60 pixels. The rising can hardly be seen then." }
+  ],
+  "keys": [],
+  "readers": [
+    "A screen reader finds the whole text once, as one word or line.",
+    "The single letters are hidden from it, so nothing is spelled out."
+  ],
+  "motion": [
+    "It is still until somebody touches it. Letters near the pointer rise by up to a third of their height and pull their neighbours along.",
+    "When the pointer leaves, they swing back and come to rest.",
+    "With reduced motion the letters never move."
+  ],
+  "small": [
+    "A finger on it lifts the letters too. The page still scrolls.",
+    "It wraps between words. A long single word needs a smaller size on a phone, so set the size with the width."
+  ],
+  "agents": [
+    "`children` is plain text, best one word or a very short line.",
+    "Put it into the element with the size, such as an `h1`. It takes on the font around it.",
+    "Leave some room above it, because the letters rise out of their line.",
+    "It is only for fun. Don't make people touch it to find something, and use it once on a page."
+  ],
+  "related": ["text-reveal", "word-swap", "landing"]
+}

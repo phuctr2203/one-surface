@@ -1,0 +1,37 @@
+{
+  "when": [
+    "On which days of the year a team sent invoices.",
+    "A habit such as reading or training, where days in a row matter."
+  ],
+  "not": [
+    { "text": "People want to know the exact rise or fall.", "use": "line-chart" },
+    { "text": "Days have events with names.", "use": "event-calendar" },
+    { "text": "It is about hours of the day for each weekday.", "use": "ridge-chart" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the dots and reads the last day." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "The next or previous day." },
+    { "keys": ["Arrow right", "Arrow left"], "does": "One week on or back." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last day in view." }
+  ],
+  "readers": [
+    "The dots are read like a slider: the date, the amount, and which day in a row it is.",
+    "A table that only readers see has each month with its total and its busiest day."
+  ],
+  "motion": [
+    "The dots grow from left to right when they appear, in about a second.",
+    "While people point, the days in a row light up and the headline rolls.",
+    "With reduced motion everything is there at once."
+  ],
+  "small": [
+    "It shows as many weeks as fit, up to 53. A phone shows the last months only.",
+    "The dots never get closer than 17 pixels. A finger can be pulled across them to read."
+  ],
+  "agents": [
+    "`days` has one entry for each day, with `day` as text such as `2026-12-24`. A second entry for the same day replaces the first.",
+    "Days you leave out count as none.",
+    "The headline adds up only the days in view, so it is smaller on a phone. The line below says since when.",
+    "Pass `end` with today's date. Without it the chart ends on the last day that has something."
+  ],
+  "related": ["event-calendar", "line-chart", "ridge-chart", "bar-chart"]
+}

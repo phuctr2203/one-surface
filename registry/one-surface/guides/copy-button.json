@@ -1,0 +1,34 @@
+{
+  "when": [
+    "An invite link in a settings page that people paste into a chat. `CopyValue` shows the link, and all of it is the button.",
+    "A code sample or an address on a page, with a small Copy button beside it."
+  ],
+  "not": [
+    { "text": "People also edit the value.", "use": "text-field" },
+    { "text": "It is a piece of code with several lines. It has its own way to copy.", "use": "code-block" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Copies. Pressing again copies again." }
+  ],
+  "readers": [
+    "Copied is read aloud after every press, also after the second one.",
+    "If the browser refuses, the button says Failed, or Couldn't copy with `CopyValue`, and that is read too.",
+    "`CopyValue` is called Copy and its label. For `CopyButton` pass `name` when Copy alone says too little."
+  ],
+  "motion": [
+    "A lit side comes in from the left in half a second, with a check that draws itself.",
+    "After 1.8 seconds it leaves to the right.",
+    "With reduced motion the words change at once."
+  ],
+  "small": [
+    "The button never changes size, because room for the second label is kept from the start.",
+    "In a narrow place `CopyValue` leaves out letters in the middle. The last six always stay, and copying gives the whole value."
+  ],
+  "agents": [
+    "`text` is what lands on the clipboard. `label` is what the button says.",
+    "Browsers only allow copying on a safe address, https or localhost. On plain http it says Failed.",
+    "Use `CopyValue` with `label` and `value` for something people only copy. Say in `hint` how long it works.",
+    "`doneLabel` is one or two words, such as Link copied."
+  ],
+  "related": ["code-block", "button", "text-field"]
+}

@@ -1,0 +1,40 @@
+{
+  "when": [
+    "A room, a street, or a face before and after some work, photographed from the same place.",
+    "A plan laid over the photo of what was built, so people can check it against the real thing.",
+    "Two versions of one screen or one edited picture, when the difference is in small details."
+  ],
+  "not": [
+    { "text": "The two pictures don't line up or show different things. A line through them says nothing then.", "use": "carousel" },
+    { "text": "There is only one picture.", "use": "picture" },
+    { "text": "What changed is a number and not a look.", "use": "slope-chart" }
+  ],
+  "keys": [
+    { "keys": ["Arrow left", "Arrow down"], "does": "Shows 2% less of the first picture." },
+    { "keys": ["Arrow right", "Arrow up"], "does": "Shows 2% more of the first picture." },
+    { "keys": ["Shift Arrow keys"], "does": "Moves the line by 10%." },
+    { "keys": ["Page up", "Page down"], "does": "Moves the line by 10%, up for more of the first picture and down for less." },
+    { "keys": ["Home", "End"], "does": "Shows only the second picture, or only the first." },
+    { "keys": ["Space"], "does": "Jumps between the two pictures, so people can flip back and forth." }
+  ],
+  "readers": [
+    "The line is a slider. Its name says what is compared, and its value says how much of the first picture shows, such as 60% 2024.",
+    "At the ends it says Only and the name of the picture that is left.",
+    "Both pictures stay on the page for a screen reader, whatever the line covers. The names on the line are hidden, because the slider says them."
+  ],
+  "motion": [
+    "While you drag, the line follows without delay.",
+    "After a press or a key it slides to its new place in 400 milliseconds. With reduced motion it jumps there."
+  ],
+  "small": [
+    "It fills the width it gets, and both names stay on the line.",
+    "On touch, a tap moves the line there and a sideways pull drags it. A pull up or down still scrolls the page."
+  ],
+  "agents": [
+    "`before` and `after` are two pictures with the same width and height, taken from the same place. Give each its own `alt` that says what is on it.",
+    "`label` names the thing, such as The Lisbon office. Don't write Before and after there.",
+    "Keep `names` to one short word or a year. Both have to fit next to each other on the picture.",
+    "`start` goes from 0 to 100 and says how much of `before` shows at first."
+  ],
+  "related": ["picture", "carousel", "slope-chart"]
+}

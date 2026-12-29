@@ -1,0 +1,36 @@
+{
+  "when": [
+    "The top of a start page with a few facts of the day, such as how many invoices were paid.",
+    "A public page with three or four small true facts that don't each need a place."
+  ],
+  "not": [
+    { "text": "People must see it or do something about it.", "use": "page-message" },
+    { "text": "It is one word in a headline that should come to rest.", "use": "word-swap" },
+    { "text": "The facts are numbers people compare.", "use": "headline-number" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the button. The facts stand still while it has the focus." },
+    { "keys": ["Enter", "Space"], "does": "Stops the facts, or lets them go on. With reduced motion it shows the next one." }
+  ],
+  "readers": [
+    "All facts are there as a list with the name from `label`, so nobody has to wait for them.",
+    "The changing line is hidden from screen readers and is never read by itself.",
+    "The button says Pause or Play, or Next fact with reduced motion."
+  ],
+  "motion": [
+    "Each fact stays for 4 seconds unless you change it. The ring around the button shows the time that is left.",
+    "Words that two facts share stay or travel, and the others roll up in about half a second.",
+    "With reduced motion nothing changes by itself. People go on with the button."
+  ],
+  "small": [
+    "Long facts wrap. Room for the longest is kept, so the page below never moves.",
+    "On touch the facts don't wait under a finger. The button stops them."
+  ],
+  "agents": [
+    "Two to six `facts`, all different, and each one a short sentence that starts like the others.",
+    "Only true facts. When there is only one, write it as normal text.",
+    "`label` says what they are about, such as Today at Northwind. It is only heard.",
+    "Leave `seconds` at 4 or more, so people who read slowly can finish."
+  ],
+  "related": ["word-swap", "text-morph", "rolling-number", "numbers-band"]
+}

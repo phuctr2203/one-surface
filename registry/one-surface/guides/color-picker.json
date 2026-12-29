@@ -1,0 +1,38 @@
+{
+  "when": [
+    "The brand color that goes on invoices and mails of a customer.",
+    "A color for a team or a calendar, when any color is fine."
+  ],
+  "not": [
+    { "text": "There are only a few colors to choose from.", "use": "radio-group" },
+    { "text": "It is about how strong something is, such as how see through a picture is.", "use": "slider" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the field, or takes the color in focus." },
+    { "keys": ["Arrow keys"], "does": "Goes from color to color and shows each one large. It stops at the edges." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or the last color of the row." },
+    { "keys": ["Tab"], "does": "Goes between Close, the field for the code, and the colors." },
+    { "keys": ["Enter"], "does": "In the field for the code, takes the typed color." },
+    { "keys": ["Escape"], "does": "Closes it and keeps the color from before." }
+  ],
+  "readers": [
+    "Colors have names, such as Deep blue. The field says its label, the name, and the code.",
+    "Focus starts on the color that is closest to the current one. Each one is read with its name and code.",
+    "The large name is read aloud when it changes, and so is what is wrong with a typed code."
+  ],
+  "motion": [
+    "The field grows into the colors in about half a second, and its name and code travel along.",
+    "The top takes on the color people point at within 150 milliseconds. With reduced motion it changes at once."
+  ],
+  "small": [
+    "It is at least as wide as the field and never wider than the screen. Nine colors stand in a row, in six rows.",
+    "Slide a finger over the colors to see them large, and lift it to take one. Lift it outside and nothing is taken."
+  ],
+  "agents": [
+    "`value` is a hash with six letters or numbers. You get it back in small letters.",
+    "`onChange` is called once, when a color is taken, and not while people point.",
+    "For your own text on that color, check that it can be read. The field does that only for its own words.",
+    "People can type or paste a code, also with three letters. Don't add a second field for it."
+  ],
+  "related": ["radio-group", "slider", "select-field", "field"]
+}

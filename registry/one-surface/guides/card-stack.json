@@ -1,0 +1,43 @@
+{
+  "when": [
+    "Reviews or photos that wait for a yes or no before they go online.",
+    "Requests where a few seconds each are enough, such as days off or small expenses.",
+    "Work on a phone with one hand, such as sorting new names on the way home."
+  ],
+  "not": [
+    { "text": "People must compare the things with each other before they decide.", "use": "table" },
+    { "text": "A decision can't be taken back. Here a quick swipe is enough, so ask first instead.", "use": "confirm-action" },
+    { "text": "They only look and don't decide anything.", "use": "carousel" }
+  ],
+  "keys": [
+    { "keys": ["Arrow left"], "does": "Does what the left button does with the top card." },
+    { "keys": ["Arrow right"], "does": "Does what the right button does." },
+    { "keys": ["Backspace"], "does": "Puts the last card back." },
+    { "keys": ["Tab"], "does": "Goes from Put back to the pile, into the top card, and on to the two buttons." },
+    { "keys": ["Enter", "Space"], "does": "Presses the button that has the focus." }
+  ],
+  "readers": [
+    "The pile says how many cards are left and what the left and right arrow keys do.",
+    "The number left is read aloud after every card.",
+    "Only the top card is read. The cards below are hidden until it is their turn.",
+    "When Put back goes away, the keyboard stays inside the piece."
+  ],
+  "motion": [
+    "The card follows your finger and tilts a little, and the button on that side fills up as you pull.",
+    "A sent card shrinks towards its button and the next one grows into place in 450 milliseconds.",
+    "With reduced motion the card still follows your finger, but everything else changes at once."
+  ],
+  "small": [
+    "Pull a card about 112 pixels or give it a quick flick. A shorter pull lets it fall back.",
+    "A pull up or down still scrolls the page.",
+    "The two buttons do the same as pulling, and a long label is cut off when it doesn't fit."
+  ],
+  "agents": [
+    "`onSend` is called at once and nothing waits for it. If your server says no, tell people yourself with a `PageMessage`.",
+    "Keep sent cards in `items`. The pile remembers what is gone, and Put back only works for cards that are still in the list.",
+    "Undo the work in `onBack`. Without it the card comes back but its answer stays.",
+    "Don't put a text field in a card. Arrow keys and Backspace belong to the pile.",
+    "Name both sides by what they do, such as Hide and Show, and set `tone` to `danger` or `done`."
+  ],
+  "related": ["table", "confirm-action", "carousel", "swipe-row"]
+}

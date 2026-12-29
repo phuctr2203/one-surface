@@ -1,0 +1,36 @@
+{
+  "when": [
+    "18 of 100 customers pay late, on a page that should make people act.",
+    "The result of a survey with two to four answers, drawn as people."
+  ],
+  "not": [
+    { "text": "There are more than four parts.", "use": "share-bar" },
+    { "text": "The exact percent with decimals matters.", "use": "table" },
+    { "text": "It changes over time.", "use": "line-chart" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the parts in the list and reads each one." },
+    { "keys": ["Enter", "Space"], "does": "Keeps that part bright." }
+  ],
+  "readers": [
+    "The squares are hidden from readers. The list beside them has a button for each part with its count and its words.",
+    "The button of the bright part says that it is pressed.",
+    "The same numbers are there as a table that only readers see."
+  ],
+  "motion": [
+    "The squares appear one after the other, all within about a second.",
+    "The squares of the part you read melt into one shape in 420 milliseconds.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "The drawing is 320 pixels wide at most. The list stands below it, and beside it from 576 pixels of width.",
+    "The squares can be pressed too, but the rows are the larger target, 48 pixels high."
+  ],
+  "agents": [
+    "Each `name` finishes the sentence: 18 of 100 customers pay late. Write it as a verb, and `of` as a plural.",
+    "Pass amounts. They are shared out so that the squares always add up to 100.",
+    "A part too small for one square says Under 1.",
+    "Set `highlight` to the `name` of the part the page is about. Use `people` only when each one is a person."
+  ],
+  "related": ["share-bar", "gauge", "ranked-bars"]
+}

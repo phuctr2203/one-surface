@@ -1,0 +1,39 @@
+{
+  "when": [
+    "A table with hundreds of rows, where people want to come back to the same place.",
+    "Search results or old invoices, where someone wants to jump to the end."
+  ],
+  "not": [
+    { "text": "There are fewer than about a hundred short rows. Let them scroll in place.", "use": "scroll-area" },
+    { "text": "People look for one thing and know its name. Searching is faster than turning pages.", "use": "search-field" },
+    { "text": "It is a few big things to look at one by one.", "use": "carousel" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the arrow back to the page number and to the arrow forward." },
+    { "keys": ["Enter", "Space"], "does": "Turns the page, opens all page numbers, or goes to the one in focus." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "In the open numbers, goes to the one before or after." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "In the open numbers, goes one row up or down." },
+    { "keys": ["Escape"], "does": "Closes the numbers and stays on the same page." }
+  ],
+  "readers": [
+    "It is named after what the pages hold, such as Invoices pages.",
+    "The number says Page 3 of 12, go to another. The open numbers start with focus on the current page.",
+    "The arrows keep the focus at the first and last page and say that they can't be used.",
+    "After an arrow the new page number is not read aloud by itself."
+  ],
+  "motion": [
+    "The page number grows into all page numbers in about half a second, and the current number travels to its place.",
+    "With reduced motion they are there at once."
+  ],
+  "small": [
+    "It is three controls next to each other, so it fits on every phone.",
+    "The open numbers stand in rows of five, stay on the screen, and scroll when there are many."
+  ],
+  "agents": [
+    "`page` counts from 1. Keep it in your address, so a page can be shared and the back button works.",
+    "With fewer than two `pages` it shows nothing, so you don't need to check that yourself.",
+    "`label` says what the pages hold, in the plural, such as Invoices.",
+    "It only turns the page number. Load the rows in `onPage`, and keep the old ones until the new ones are there."
+  ],
+  "related": ["table", "scroll-area", "search-field", "filter-chips"]
+}

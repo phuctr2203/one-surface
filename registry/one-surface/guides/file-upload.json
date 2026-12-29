@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Receipts added to an expense, several at a time.",
+    "One document that a form needs, such as a contract as a PDF."
+  ],
+  "not": [
+    { "text": "The file is a list of customers or products that should become records. People then need to check the rows first." },
+    { "text": "It is a signature.", "use": "signature-pad" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the box, and then to the buttons of every file." },
+    { "keys": ["Enter", "Space"], "does": "On the box, opens the computer's own window for files. On a file, stops it, removes it, or tries again." }
+  ],
+  "readers": [
+    "The box is the browser's own file field with your `label` as its name.",
+    "Each file has a progress bar with its name, and a button called Stop or Remove and the name.",
+    "What is wrong with a file is read when it appears. That a file is done isn't read, but its row then says Uploaded.",
+    "After a file is removed, focus goes back to the box. After Try again it goes to Stop."
+  ],
+  "motion": [
+    "Each row fills from left to right as far as its upload is. When it is done, the light fades away.",
+    "A new row slides in by 8 pixels in 300 milliseconds.",
+    "With reduced motion rows appear at once, and the filled part still shows how far it is."
+  ],
+  "small": [
+    "On a phone a press on the box opens the phone's own choice of photos and files.",
+    "It fills the width of its place, and long file names are cut at the end."
+  ],
+  "agents": [
+    "Uploading starts at once. `onUpload` gets one file, a function to call with a number from 0 to 1, and a `signal` to pass on to your request.",
+    "It must return a promise. When it rejects, the row offers Try again.",
+    "Say in `kinds` in words what `accept` allows, and give `maxSize` in megabytes. Check both on your server too.",
+    "`onRemove` is only called for files that had finished. Delete them on your server there.",
+    "Leaving the page or taking the field away stops all uploads that still run."
+  ],
+  "related": ["progress", "picture", "signature-pad", "step-form"]
+}

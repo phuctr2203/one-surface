@@ -1,0 +1,36 @@
+{
+  "when": [
+    "The last twenty runs of a nightly backup, in the row of that job.",
+    "Checks of a website, where one that failed should catch the eye."
+  ],
+  "not": [
+    { "text": "The bars are amounts people compare exactly.", "use": "bar-chart" },
+    { "text": "Each run needs a sentence or a button.", "use": "timeline" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the bars and names the last run." },
+    { "keys": ["Arrow right", "Arrow up"], "does": "The next run." },
+    { "keys": ["Arrow left", "Arrow down"], "does": "The run before." },
+    { "keys": ["Home", "End"], "does": "Goes to the oldest or the newest run." }
+  ],
+  "readers": [
+    "The bars are read like a slider. Each run says its label, and failed when it did.",
+    "The line below says in words how many failed: 1 of 14 failed."
+  ],
+  "motion": [
+    "The bars grow in 400 milliseconds when they appear.",
+    "While people point, the other bars fade back.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "It is never wider than 240 pixels, and gets narrower with its place.",
+    "A finger can read it too. The line below names the run."
+  ],
+  "agents": [
+    "`runs` go from oldest to newest. Only the last `slots` are shown, 20 unless you change it.",
+    "Use the same `slots` in every row of a list, so the bars line up. Places without a run stay as short marks.",
+    "`size` is the height, such as the seconds a run took. The largest one fills the height.",
+    "`label` on a run says when it ran and what happened: Dec 23, 41 s."
+  ],
+  "related": ["bar-chart", "timeline", "data-row", "status-label"]
+}

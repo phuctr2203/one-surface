@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Volume or brightness in a small panel, where there is no room for a label above the bar.",
+    "How strong an effect is, such as opacity, while people watch the picture and not the number."
+  ],
+  "not": [
+    { "text": "There are a few fixed steps people should see.", "use": "slider" },
+    { "text": "The exact number matters.", "use": "number-field" },
+    { "text": "It is only on or off.", "use": "switch" }
+  ],
+  "keys": [
+    { "keys": ["Arrow keys"], "does": "One `step` more or less." },
+    { "keys": ["Page up", "Page down"], "does": "A larger jump. The browser decides how far." },
+    { "keys": ["Home", "End"], "does": "Goes to the lowest or highest value." }
+  ],
+  "readers": [
+    "It is the browser's own slider with your `label`. The value is read the way `format` writes it.",
+    "The value in the bar is hidden from readers, so it isn't read twice.",
+    "An error is read when it appears."
+  ],
+  "motion": [
+    "The bar follows the finger. After a press it moves in about a third of a second.",
+    "Pulled past an end, the whole bar stretches up to 18 pixels and springs back in half a second.",
+    "With reduced motion it doesn't stretch, and changes are there at once."
+  ],
+  "small": [
+    "It is 64 pixels high and fills the width of its place.",
+    "Moving up or down with a finger scrolls the page."
+  ],
+  "agents": [
+    "Name and value stand inside the bar. Keep the `label` to one or two words, or it is cut at its end.",
+    "`onChange` comes on every small move. Change what people see at once, and save a little later.",
+    "Give `format`, or people read a bare number.",
+    "Without `min` and `max` it goes from 0 to 100."
+  ],
+  "related": ["slider", "ruler-slider", "number-field", "switch"]
+}

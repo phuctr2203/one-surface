@@ -1,0 +1,39 @@
+{
+  "when": [
+    "The name of a project at the top of its page, which its owner changes now and then.",
+    "A note about a customer that people correct while they read it."
+  ],
+  "not": [
+    { "text": "Several values are changed together and saved once.", "use": "unsaved-changes-bar" },
+    { "text": "It is the title of a page that also leads to other pages.", "use": "page-header" },
+    { "text": "It is a yes or no.", "use": "switch" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "On the text, starts changing it." },
+    { "keys": ["Enter"], "does": "While changing, saves. With `lines` it starts a new line." },
+    { "keys": ["Ctrl Enter"], "does": "Saves when there are several lines. On a Mac it is Command and Enter." },
+    { "keys": ["Escape"], "does": "Leaves without saving, and goes back to the text." },
+    { "keys": ["Tab"], "does": "Goes to Save and Cancel. Going on from there saves too." }
+  ],
+  "readers": [
+    "The text has a button of its own that says Edit and what it is, such as Edit project name.",
+    "Saved is read aloud. A failure or a wrong text is read at once, and focus goes back into the field.",
+    "After saving or leaving by keyboard, focus is on the button of the text again."
+  ],
+  "motion": [
+    "The surface grows around the text in 360 milliseconds. The letters stay exactly where they are.",
+    "Saved shows for about a second. With reduced motion the surface is there and gone at once."
+  ],
+  "small": [
+    "Save and Cancel stand below the text and cover what is there, so nothing moves.",
+    "Pressing anywhere else saves too. On a phone that is the usual way out."
+  ],
+  "agents": [
+    "`onSave` must return a promise. Throw when it failed. The typed text stays, and people can try again.",
+    "Change `value` when the save worked, or the old text comes back.",
+    "Without `check`, an empty text is saved too. Return a sentence that says how to fix it.",
+    "Put it inside the element with the right size, such as an `h1`. It takes on the font around it.",
+    "Leaving the field saves, so don't use it for something that can't be changed back."
+  ],
+  "related": ["page-header", "text-field", "unsaved-changes-bar", "quick-form"]
+}

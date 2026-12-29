@@ -1,0 +1,30 @@
+{
+  "when": [
+    "The state of a payment in a list: Paid, Failed, Waiting.",
+    "Beside the title of a job that is running or paused."
+  ],
+  "not": [
+    { "text": "It is a category or a topic people made up.", "use": "tag-field" },
+    { "text": "You can say how far the work is.", "use": "progress" },
+    { "text": "Something went wrong that the whole page should know.", "use": "page-message" }
+  ],
+  "keys": [],
+  "readers": [
+    "The word is read as plain text. The icon is hidden, so the word has to say it all.",
+    "A change isn't read by itself."
+  ],
+  "motion": [
+    "A new state fades in and rises by 4 pixels in 300 milliseconds.",
+    "`busy` has a small ring that turns. With reduced motion the ring fades in and out, and the word changes at once."
+  ],
+  "small": [
+    "It is as wide as its icon and word, at every width."
+  ],
+  "agents": [
+    "`state` is one of `done`, `alert`, `paused`, `waiting` and `busy`. Only `alert` colors the word.",
+    "The word is one text child: Paid, Failed. Don't put a sentence in it.",
+    "Use `alert` only when somebody has to do something. If every row has it, nothing stands out.",
+    "If people wait for the change on this page, put it in a box with `role=\"status\"` that is always there."
+  ],
+  "related": ["data-row", "progress", "run-history", "timeline"]
+}

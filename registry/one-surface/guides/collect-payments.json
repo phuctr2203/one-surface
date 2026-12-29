@@ -1,0 +1,39 @@
+{
+  "when": [
+    "A handful of open things on a start page that people work off one after another.",
+    "As a pattern to copy when a flow needs a list, one item, the work, and a result in the same place."
+  ],
+  "not": [
+    { "text": "There are many items with several facts each, and people want to compare them.", "use": "table" },
+    { "text": "Every item only needs a quick yes or no.", "use": "card-stack" },
+    { "text": "It is a single action with a question before it.", "use": "confirm-action" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the list, picks a payment, or presses the button that has focus." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "Moves through the list, and around at the ends." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last payment in the list." },
+    { "keys": ["Escape"], "does": "Closes everything, except while a payment is being collected." }
+  ],
+  "readers": [
+    "It opens as a dialog called Payments to collect, with focus on the first payment.",
+    "In a payment focus is on Collect now. Collecting payment is read while it runs, then the amount and collected.",
+    "When the bank says no, that is read at once."
+  ],
+  "motion": [
+    "The button grows into the list and then into the payment, about half a second each. Name and amount travel and get larger.",
+    "The receipt stays for 1.8 seconds, then the button comes back with one less to collect.",
+    "With reduced motion every step changes at once."
+  ],
+  "small": [
+    "It is 444 pixels wide, or as wide as the screen allows with 12 pixels at the sides.",
+    "The large amount shrinks to fit, so long amounts stay on one line.",
+    "The list doesn't scroll by itself. Keep it to a handful of payments."
+  ],
+  "agents": [
+    "It is a recipe. The words are fixed in the code, so copy it and change them for approvals or failed jobs.",
+    "`onCollect` gets the payment and must return a promise. Reject it when nothing was charged, because that is what the text says.",
+    "`amount` is a number in dollars and is written without a currency setting.",
+    "It remembers what was collected by `id`. Keep the ids stable when you load the list again."
+  ],
+  "related": ["confirm-action", "quick-form", "card-stack", "action-menu"]
+}

@@ -1,0 +1,39 @@
+{
+  "when": [
+    "The people in a team on a settings page, with other things below them.",
+    "A list beside a form, where the form should stay in sight."
+  ],
+  "not": [
+    { "text": "There are hundreds of rows. Turning pages is easier than scrolling that far.", "use": "pagination" },
+    { "text": "The list is the main thing on the page. Let the page itself scroll." },
+    { "text": "People look for one certain row in it. Give them a field to search too.", "use": "search-field" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the list, through anything in its rows, and to the button below." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Scrolls the list, as the browser does everywhere." },
+    { "keys": ["Page up", "Page down"], "does": "Scrolls almost one height of the list." },
+    { "keys": ["Home", "End"], "does": "Goes to the start or the end of the list." },
+    { "keys": ["Enter", "Space"], "does": "On the button, scrolls on. At the end it goes back to the top." }
+  ],
+  "readers": [
+    "It is a list inside a part of the page with the name from `label`.",
+    "The button says how many rows are still below, such as 12 more people. It can't be read before the browser has counted.",
+    "The small marks are hidden, because they only show what the button says."
+  ],
+  "motion": [
+    "The marks of the rows on screen stand up as you scroll, in 300 milliseconds.",
+    "In browsers that can do it, rows at the edge get smaller and paler. With reduced motion they don't.",
+    "The button scrolls smoothly, or at once with reduced motion."
+  ],
+  "small": [
+    "A finger scrolls it like any list. The page does not start to scroll along at its end.",
+    "On a phone a tall one can catch the finger. Keep `height` well under the height of the screen."
+  ],
+  "agents": [
+    "Give one child for each row. They are counted, so don't wrap them all in one element.",
+    "`noun` is the word for one and for several: `[\"person\", \"people\"]`. Without it the button says how many are below.",
+    "`height` is the tallest it gets, 320 pixels unless you change it. When everything fits, the button and the marks are gone.",
+    "A surface that grows from a row can't leave the edges of the list. For something tall, let the page scroll instead."
+  ],
+  "related": ["pagination", "search-field", "table", "data-row"]
+}

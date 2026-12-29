@@ -1,0 +1,42 @@
+{
+  "when": [
+    "A rule written as a sentence, such as remind me 3 days before, where the 3 can be changed.",
+    "A small settings row where people try a few values and watch what happens."
+  ],
+  "not": [
+    { "text": "It is a normal field in a form, with a label and an error.", "use": "number-field" },
+    { "text": "People should see the whole range and where they are in it.", "use": "slider" },
+    { "text": "The range is long, such as a weight.", "use": "ruler-slider" }
+  ],
+  "keys": [
+    { "keys": ["Arrow up", "Arrow right"], "does": "One step more. With Shift, ten." },
+    { "keys": ["Arrow down", "Arrow left"], "does": "One step less. With Shift, ten." },
+    { "keys": ["Page up", "Page down"], "does": "Ten steps more or less." },
+    { "keys": ["Home", "End"], "does": "Goes to the lowest or highest value." },
+    { "keys": ["Enter", "Space", "Numbers"], "does": "Starts typing a value." },
+    { "keys": ["Enter"], "does": "While typing, takes the value." },
+    { "keys": ["Escape"], "does": "While typing, brings back the old value." }
+  ],
+  "readers": [
+    "It is a number field with your `label` as its name. The value is read the way `format` writes it, with its limits.",
+    "The sentence around it isn't part of the name, so the label has to make sense alone.",
+    "After typing, focus goes back to the number."
+  ],
+  "motion": [
+    "While it is dragged it grows to 1.6 times its size, and its digits roll.",
+    "Past a limit it gives way up to 16 pixels and springs back.",
+    "With reduced motion the digits and the size change at once, and nothing gives way."
+  ],
+  "small": [
+    "The space for the widest number is kept, so the sentence never moves.",
+    "A finger can hit it within 44 pixels of height. Moving up or down scrolls the page.",
+    "Near the edge of the screen it moves inwards while it is large."
+  ],
+  "agents": [
+    "`min`, `max` and `label` are needed. Pass a `label` that says what is counted: Days before.",
+    "Pass the unit in the sentence or through `format`: `(n) => \"$\" + n`.",
+    "It has no error and no hint. Values outside the limits are moved to the nearest one.",
+    "It takes the size of the text around it. Below 16 pixels an iPhone zooms in when people type."
+  ],
+  "related": ["number-field", "slider", "inline-edit", "ruler-slider"]
+}

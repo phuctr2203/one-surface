@@ -1,0 +1,39 @@
+{
+  "when": [
+    "Offices, rooms, or products where one large picture at a time says more than a grid of small ones.",
+    "A few plans or examples on a phone, where they don't fit side by side.",
+    "Things with short names, so people can go straight to the one they want."
+  ],
+  "not": [
+    { "text": "Everyone must see all of it. Many people never go past the first one, so put it on the page." },
+    { "text": "The parts belong to one thing, such as Details and History. Those are tabs.", "use": "tabs" },
+    { "text": "People decide on each one before the next. Then the pile does the work.", "use": "card-stack" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the controls inside the current one, and to its name below." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "On the names, goes to the one before or after. It stops at the ends." },
+    { "keys": ["Home", "End"], "does": "On the names, goes to the first or the last." },
+    { "keys": ["Enter", "Space"], "does": "On a name, shows that one." }
+  ],
+  "readers": [
+    "It is a carousel with the name from `label`. The names below are tabs, and a screen reader says which one is chosen.",
+    "Only the current one can be reached. The neighbours can be seen but not focused or read.",
+    "It never moves by itself, so nothing goes away while someone reads."
+  ],
+  "motion": [
+    "The light on the names moves in step with your finger. Neighbours are a little smaller and paler, and grow as they come in.",
+    "Pressing a name slides there at the browser's own speed. With reduced motion it jumps there."
+  ],
+  "small": [
+    "Each one takes 78% of the width, so the edge of the next is always in sight.",
+    "People swipe sideways or press the neighbour. It stops with one in the middle, and the first and last one stop at the edge.",
+    "When the names don't fit, their row scrolls along and keeps the current one in view."
+  ],
+  "agents": [
+    "Every `name` must be different and one or two words long. It is the control, so don't write Slide 1.",
+    "Give all `content` the same height, or a tall one leaves empty room below the others.",
+    "`label` says what the things are, such as Offices.",
+    "Don't add a timer that moves it. It is made to stay still until someone moves it."
+  ],
+  "related": ["card-stack", "picture", "tabs", "image-compare"]
+}

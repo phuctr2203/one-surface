@@ -1,0 +1,111 @@
+/* Load the font in index.html:
+   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet"> */
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --color-ground: var(--ground);
+  --color-on-ground: var(--on-ground);
+  --color-on-ground-muted: var(--on-ground-muted);
+  --color-on-ground-done: var(--on-ground-done);
+  --color-on-ground-alert: var(--on-ground-alert);
+  --color-quiet: var(--quiet);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-danger: var(--ink-danger);
+  --color-done: var(--done);
+  --color-alert: var(--alert);
+  --color-danger: var(--danger);
+  --color-on-state: var(--on-state);
+  --color-focus: var(--focus);
+  --radius-surface: 28px;
+  --radius-inner: 16px;
+  --animate-travel: travel 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  --animate-drain: drain 6s linear forwards;
+
+  @keyframes drain {
+    to {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes travel {
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 300%;
+    }
+  }
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #18181b;
+  --on-ground: #f3f3f1;
+  --on-ground-muted: #a1a1a6;
+  --on-ground-done: #8fe3b0;
+  --on-ground-alert: #ffb39c;
+  --quiet: #29292e;
+  --surface: #f3f3f1;
+  --sunken: #e2e2de;
+  --ink: #101012;
+  --ink-muted: #5b5b60;
+  --ink-danger: #b3261e;
+  --done: #8fe3b0;
+  --alert: #ffb39c;
+  --danger: #b3261e;
+  --on-state: #101012;
+  --focus: #3d74ff;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #e8e8e4;
+  --on-ground: #101012;
+  --on-ground-muted: #55555a;
+  --on-ground-done: #186839;
+  --on-ground-alert: #a03814;
+  --quiet: #d6d6d1;
+  --surface: #18181b;
+  --sunken: #2c2c30;
+  --ink: #f3f3f1;
+  --ink-muted: #a1a1a6;
+  --ink-danger: #ff9c8c;
+  --focus: #3b6ef5;
+}
+
+/* A pane that is one large surface. Put data-flip and bg-ground on it, then use every component inside as if it sat on the page. */
+[data-flip] {
+  color-scheme: light;
+  --ground: #f3f3f1;
+  --on-ground: #101012;
+  --on-ground-muted: #5b5b60;
+  --on-ground-done: #186839;
+  --on-ground-alert: #a03814;
+  --quiet: #e2e2de;
+  --surface: #18181b;
+  --sunken: #2c2c30;
+  --ink: #f3f3f1;
+  --ink-muted: #a1a1a6;
+  --ink-danger: #ff9c8c;
+  --focus: #3b6ef5;
+}
+
+[data-theme="light"] [data-flip] {
+  color-scheme: dark;
+  --ground: #18181b;
+  --on-ground: #f3f3f1;
+  --on-ground-muted: #a1a1a6;
+  --on-ground-done: #8fe3b0;
+  --on-ground-alert: #ffb39c;
+  --quiet: #2c2c30;
+  --surface: #f3f3f1;
+  --sunken: #e2e2de;
+  --ink: #101012;
+  --ink-muted: #5b5b60;
+  --ink-danger: #b3261e;
+  --focus: #3d74ff;
+}

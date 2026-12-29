@@ -1,0 +1,34 @@
+{
+  "when": [
+    "The home page of a product that can show a working part of itself.",
+    "A page for one feature or one kind of customer, with the same parts in the same order."
+  ],
+  "not": [
+    { "text": "It is a page inside the app, with a list or a document.", "use": "page-header" },
+    { "text": "It is only about prices.", "use": "pricing" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the buttons you put in and the links of the footer." },
+    { "keys": ["Enter"], "does": "Goes to the page of a link." }
+  ],
+  "readers": [
+    "The title of `Hero` is the first heading of the page. `Reasons` and `PageSection` bring headings of the second level.",
+    "Every group of links in the footer is a menu with its own name.",
+    "What you pass in `show` is a real piece of the product, so it is read like one."
+  ],
+  "motion": [
+    "Nothing moves by itself. The pieces you put in bring their own motion."
+  ],
+  "small": [
+    "Titles get smaller with the width: the first one goes from 128 pixels down to 52.",
+    "Under 768 pixels everything stands in one column. The edge space goes down to 16 pixels."
+  ],
+  "agents": [
+    "Use `Hero`, two or three sections, `Closing`, and `Footer`, in this order. The buttons in `Hero` and `Closing` do the same thing.",
+    "The title of `Hero` says in up to eight words what it does for people. Use only one `Hero` on a page.",
+    "`show` holds a working piece, such as a `LineChart` with real looking data. No stock pictures.",
+    "Never invent a `Quote`, a number, or a customer. Leave the part out when there is none.",
+    "Every part brings its own space at the sides. Don't put it into a box with padding."
+  ],
+  "related": ["top-bar", "pricing", "questions", "numbers-band"]
+}

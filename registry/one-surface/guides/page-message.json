@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A card has expired and payments stop until someone changes it.",
+    "A long import has finished while people were on another page.",
+    "A page can only be read right now, because someone else is changing it."
+  ],
+  "not": [
+    { "text": "It is the result of one button. The button can say it itself.", "use": "button" },
+    { "text": "Something was removed and can come back.", "use": "undo-line" },
+    { "text": "It is news about the product that nobody has to act on.", "use": "announcement-bar" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the button of the message and to Close." },
+    { "keys": ["Enter", "Space"], "does": "Does what the button says, or closes the message." }
+  ],
+  "readers": [
+    "With `tone` set to `alert` it is read at once, over whatever is being read.",
+    "The other tones are read aloud politely when the message appears or changes.",
+    "Focus never jumps to it. After Close, focus stays at the place where the message was."
+  ],
+  "motion": [
+    "It fades in and comes down by 8 pixels in 400 milliseconds, and closes by height in 380.",
+    "With reduced motion it is there and gone at once."
+  ],
+  "small": [
+    "In a place narrower than 512 pixels the button goes below the words.",
+    "It takes the full width and pushes the page down. It never covers anything."
+  ],
+  "agents": [
+    "`title` says what is the case. The text in `children` says what it means for the person and what to do.",
+    "Use `alert` only when someone has to act now, and show one message at a time.",
+    "Leave `onClose` out while the problem is still there.",
+    "Once closed, the same message stays closed. Give a new one its own `key`, or it doesn't show.",
+    "`children` is plain text. A link goes into `action`."
+  ],
+  "related": ["announcement-bar", "undo-line", "offline-notice", "unsaved-changes-bar"]
+}

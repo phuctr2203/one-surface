@@ -1,0 +1,38 @@
+{
+  "when": [
+    "A public page with eight or more customers, each with one true thing they do with the product.",
+    "Partners or programs you work with, when what they are for matters more than the logo."
+  ],
+  "not": [
+    { "text": "You have fewer than five names. Write them in one sentence." },
+    { "text": "You want to show what customers reached. Use true numbers for that.", "use": "numbers-band" },
+    { "text": "It is what one customer said, in their own words.", "use": "landing" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from name to name. The line stops and moves until the whole name can be seen." },
+    { "keys": ["Enter", "Space"], "does": "Holds the name in focus, or lets go of it." },
+    { "keys": ["Escape"], "does": "Lets go, and the line moves on." }
+  ],
+  "readers": [
+    "It is a list with the name from `label`. Every name is a button that also says what they do with the product.",
+    "The second copy of the names, which makes the line endless, is hidden from screen readers.",
+    "The sentence under the names is hidden too, because the button already says it."
+  ],
+  "motion": [
+    "The line moves by 36 pixels in a second, and stands still while it is not on the screen.",
+    "When somebody points at a name it slows down softly and comes to rest, and what they do appears in half a second.",
+    "With reduced motion nothing moves. All names stand still in several lines."
+  ],
+  "small": [
+    "On touch, a press stops the line and shows the sentence. A second press lets it go on.",
+    "The names are smaller under 672 pixels, and the sentence never leaves the edge."
+  ],
+  "agents": [
+    "Only real customers who said yes. Never make up a name or a sentence.",
+    "`does` goes on from the name, such as takes deposits for bikes that are still being built. No capital and no full stop.",
+    "`mark` is the inside of an `svg` on a 24 by 24 grid in one color. Leave it out when you don't have it.",
+    "`names` can be written inside your component. Only other names make the line start again.",
+    "Every `name` must be different."
+  ],
+  "related": ["numbers-band", "landing", "comparison-table", "rolling-words"]
+}

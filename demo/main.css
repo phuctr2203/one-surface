@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../registry/one-surface/tokens.css";
+
+body {
+  background: var(--ground);
+  color: var(--on-ground);
+}

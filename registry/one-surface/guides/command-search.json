@@ -1,0 +1,41 @@
+{
+  "when": [
+    "An app with many pages, where people who know a name want to go straight there.",
+    "Common actions, such as writing an invoice, that should be reachable from every page.",
+    "Finding a customer or an order from anywhere, with results that come from your server."
+  ],
+  "not": [
+    { "text": "It should only narrow the list on this page.", "use": "search-field" },
+    { "text": "It fills in one answer in a form.", "use": "search-select" },
+    { "text": "There are only a few actions on one thing.", "use": "action-menu" }
+  ],
+  "keys": [
+    { "keys": ["Ctrl K"], "does": "Opens it from anywhere on the page. On a Mac it is Command and K." },
+    { "keys": ["Letters", "Numbers"], "does": "Narrow the list, with the best match on top." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "Moves to the next or the last result. It goes around at the ends." },
+    { "keys": ["Enter"], "does": "Runs the lit result and closes. While a Japanese or Chinese word is being put together, it only confirms the word." },
+    { "keys": ["Escape"], "does": "Closes it without doing anything." }
+  ],
+  "readers": [
+    "The keyboard stays in the field while the arrow keys move through the list, and a screen reader reads the lit result.",
+    "When nothing fits, the message with what to try is read aloud.",
+    "The button says its name and that Ctrl K opens it. After closing, focus is back on it."
+  ],
+  "motion": [
+    "The field in the bar grows into the results in about half a second, and the magnifying glass travels with it.",
+    "The light on the results moves at once, so holding an arrow key stays quick.",
+    "With reduced motion the results are there at once."
+  ],
+  "small": [
+    "Pass `icon` to show only the magnifying glass where there is little room.",
+    "The open field is never wider than the screen. The list is at most 60% of the screen high and scrolls."
+  ],
+  "agents": [
+    "One per page. Two of them would both open with Ctrl K.",
+    "Each command needs its own `id`, a `label`, and an `onSelect` that goes there or starts the work.",
+    "Put commands of one `group` next to each other. The headings only show while nothing is typed.",
+    "For results from a server, load them in `onQuery` and pass `busy` meanwhile. What you give back is searched again, so the typed word must be in `label` or `detail`.",
+    "Capitals and accents don't matter: thuy finds Thúy."
+  ],
+  "related": ["search-field", "top-bar", "action-menu", "search-select"]
+}

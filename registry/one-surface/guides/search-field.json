@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Above a table of invoices, next to its heading, where there is no room for a field all the time.",
+    "A list that is right there in the browser, so it gets shorter with every letter."
+  ],
+  "not": [
+    { "text": "People want to get to any page or thing in the app.", "use": "command-search" },
+    { "text": "They narrow the list by a state or a date and not by words.", "use": "filter-chips" },
+    { "text": "They pick one answer for a form.", "use": "search-select" }
+  ],
+  "keys": [
+    { "keys": ["/"], "does": "Goes to the field from anywhere on the page, when you pass `slash`. Not while people type somewhere else." },
+    { "keys": ["Tab"], "does": "Goes into the field, which opens it, and then to the button that clears it." },
+    { "keys": ["Escape"], "does": "Clears the words. Pressed again, it closes the field." }
+  ],
+  "readers": [
+    "It is marked as a search and has the name from `label`, also while it looks like a round button.",
+    "The count is read aloud as it changes, such as 12 found or Nothing found.",
+    "While it is open, the heading below it can't be reached."
+  ],
+  "motion": [
+    "The button opens to the full width of its line in 420 milliseconds, and the magnifying glass travels to the front.",
+    "With reduced motion the field is there at once. Nothing else on the page moves."
+  ],
+  "small": [
+    "Closed it is a circle of 48 pixels, so a long heading has room on a phone.",
+    "Open it takes the whole line. It closes by itself when it is empty and people go somewhere else."
+  ],
+  "agents": [
+    "It only gives you the words in `onChange`. Narrow the list yourself, and pass how many are left as `count`.",
+    "Put the heading inside as `children`, so both share one line.",
+    "For a search on a server, wait a moment after the last letter and set `busy`. Keep the old rows until the new ones come.",
+    "Pass `slash` to one field on a page only.",
+    "`label` says what it searches, such as Search invoices. With `named` it can be read at rest."
+  ],
+  "related": ["command-search", "filter-chips", "table", "filter-bar"]
+}

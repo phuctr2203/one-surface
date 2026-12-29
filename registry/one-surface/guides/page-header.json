@@ -1,0 +1,41 @@
+{
+  "when": [
+    "The first line of a page with invoices or orders, with how things are and one button for a new one.",
+    "A document whose title people change right where it stands.",
+    "Three or four pages next to each other, when there is no room for them in the menu."
+  ],
+  "not": [
+    { "text": "The title should stay in sight while people scroll.", "use": "title-on-scroll" },
+    { "text": "It is the top of a public page.", "use": "landing" },
+    { "text": "The page sits three or more levels deep and people need the way back up.", "use": "breadcrumbs" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "On the title, opens the pages beside it or the field to rename it." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Moves through the open pages. It goes around at the ends." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or the last of the open pages." },
+    { "keys": ["Enter"], "does": "In the field, saves the title." },
+    { "keys": ["Escape"], "does": "Closes the pages, or leaves the field without saving." }
+  ],
+  "readers": [
+    "The title is always the first heading of the page. The button beside it says the title and Go to another page, or Rename.",
+    "In the open pages the current one is marked, and focus starts there.",
+    "The sentence is read as one. A part that can be pressed is a button in it."
+  ],
+  "motion": [
+    "The title grows into the pages or the field in about half a second, and its own words travel along.",
+    "When the sentence changes, new words come up from below and old ones leave upwards.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "Under 672 pixels the button stands below the title. From there on it stands to the right.",
+    "The title goes from 72 pixels down to 36, and a long one wraps."
+  ],
+  "agents": [
+    "`siblings` are the pages next to this one, with this one among them. Their titles must be different, because `onSwitch` gets the title.",
+    "`onRename` gets the new title without spaces around it. Change `title` right away and save in the background.",
+    "Each of the `facts` is a count and what it means, such as 3 late. Two or three make a sentence.",
+    "`onSelect` on a fact should show only those things in the list below.",
+    "One `bright` button in `action`. It draws the first heading, so don't add another."
+  ],
+  "related": ["title-on-scroll", "breadcrumbs", "inline-edit", "tabs"]
+}

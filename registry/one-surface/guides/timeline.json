@@ -1,0 +1,32 @@
+{
+  "when": [
+    "The way of a parcel, from packed to delivered, with the step that is still to come.",
+    "What happened to one order or one contract, newest or oldest first."
+  ],
+  "not": [
+    { "text": "It is news about many things, read once and put away.", "use": "notification-list" },
+    { "text": "People plan by day and month.", "use": "event-calendar" },
+    { "text": "They are pages of a checkout people go through.", "use": "steps" }
+  ],
+  "keys": [],
+  "readers": [
+    "It is an ordered list with your `label` as its name. Title, detail, and time are read for each event.",
+    "What the dot and the color say is read before the title: Happening now, Needs someone, or Still to come."
+  ],
+  "motion": [
+    "Each event fades in and slides down by 8 pixels in 400 milliseconds, also one that is added later.",
+    "An event that is `busy` has a small ring that turns.",
+    "With reduced motion events appear at once, and the ring fades in and out."
+  ],
+  "small": [
+    "It keeps its three columns: the dot, the text, and the time at the right. Long titles wrap."
+  ],
+  "agents": [
+    "The events stand in the order you pass them. It doesn't sort by time.",
+    "`time` is text the way it should read: 14:20, or Dec 22.",
+    "`state` is `past` unless you say otherwise. Use `busy` for now, `alert` when somebody has to act, and `next` for what comes.",
+    "`more` holds something extra for one event, such as a `Person` or a button.",
+    "Every event needs its own `id`, so a new one can come in without the others moving wrongly."
+  ],
+  "related": ["steps", "notification-list", "data-row", "event-calendar"]
+}

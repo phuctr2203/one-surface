@@ -1,0 +1,39 @@
+{
+  "when": [
+    "A place in your product where people ask about their own data and get an answer in words.",
+    "Messages between a customer and your team, on one page or beside an order."
+  ],
+  "not": [
+    { "text": "People leave one remark under something and nobody answers at once.", "use": "mention-field" },
+    { "text": "They want to find a page or a customer by name.", "use": "command-search" },
+    { "text": "It is a question to your company that is answered by mail.", "use": "contact-section" }
+  ],
+  "keys": [
+    { "keys": ["Enter"], "does": "Sends the message. While an answer is being written it does nothing." },
+    { "keys": ["Shift Enter"], "does": "Starts a new line." },
+    { "keys": ["Tab"], "does": "Goes from the conversation to the field and to Send or Stop." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Scrolls the conversation when it has the focus." }
+  ],
+  "readers": [
+    "The conversation is marked as one, so new messages are read aloud as they arrive.",
+    "Every message says who it is from: the name you give, or You and Answer.",
+    "A message that didn't go out is read at once. After sending, focus stays in the field. Newer messages puts it into the conversation."
+  ],
+  "motion": [
+    "A new message comes up by 24 pixels and fades in within 400 milliseconds. With reduced motion it is simply there.",
+    "New words keep the end in view. As soon as people scroll up, it stays where they are reading."
+  ],
+  "small": [
+    "It fills its place on every width. Your own messages leave 15% free on the left.",
+    "The field grows with the text up to 192 pixels, then it scrolls.",
+    "Enter also sends on a phone, so there is no new line there without a Shift key."
+  ],
+  "agents": [
+    "Give the box around it a height, or the conversation can't scroll.",
+    "Add the message to `messages` in `onSend`, with an `id` that stays the same. For an answer that arrives bit by bit, change its `text` and set `state` to `writing`.",
+    "Set `busy` while an answer is written, and pass `onStop` so people can end it. What is there should stay.",
+    "When a message didn't go out, set its `state` to `failed` and pass `onRetry`. The field is already empty then.",
+    "`draw` is for text with formatting. Never turn the text into HTML there."
+  ],
+  "related": ["mention-field", "command-search", "contact-section", "shimmer-text"]
+}

@@ -1,0 +1,38 @@
+{
+  "when": [
+    "A public page with two or three plans that people pay by month or by year.",
+    "The step in an app where people move from the free plan to a paid one."
+  ],
+  "not": [
+    { "text": "People want to go through every single feature of each plan. Put that below it.", "use": "plan-comparison" },
+    { "text": "You compare your product with other companies.", "use": "comparison-table" },
+    { "text": "The choice is one of several in a form that is saved later.", "use": "radio-group" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the way to pay to the chosen plan, and to the button." },
+    { "keys": ["Arrow keys"], "does": "Chooses the plan or the way to pay before or after, at once." },
+    { "keys": ["Enter", "Space"], "does": "On the button, goes on with the chosen plan." }
+  ],
+  "readers": [
+    "The plans are the browser's own radio buttons, in a group called Plan. Each one is read with its name and its price.",
+    "The features are text below that, so people read them when they go through the page.",
+    "The button names the plan that is chosen, with the words from `action`."
+  ],
+  "motion": [
+    "The surface slides to the plan people pick in about half a second.",
+    "When the way to pay changes, the digits of the prices roll for about 900 milliseconds.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "Under 768 pixels the plans stand below each other, and the surface slides up and down.",
+    "The button stands below all plans and takes the full width."
+  ],
+  "agents": [
+    "`price` has one number for every `value` in `periods`, for example `month` and `year`. The year is a price per month too, unless you pass your own `periods`.",
+    "Leave `price` out for a plan people have to ask for. It says Let's talk then. A price of 0 says forever.",
+    "`action` names the plan, such as Start with Team. The button is the same one for all plans.",
+    "`onChoose` gets the plan and the period, and the button doesn't wait for it. Go to the checkout right away.",
+    "Set `closed` for a plan nobody can buy now, and let `action` say why."
+  ],
+  "related": ["plan-comparison", "comparison-table", "segmented-control", "landing"]
+}

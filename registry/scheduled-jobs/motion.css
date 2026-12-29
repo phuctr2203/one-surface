@@ -1,0 +1,86 @@
+/* How things come and go on this screen. */
+.jobs-swap-in {
+  animation: jobs-swap-in 320ms ease-out;
+}
+.jobs-bar-in {
+  transform-origin: bottom;
+  animation: jobs-bar-in 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.jobs-leave-soon {
+  animation: jobs-fade-out 250ms ease-in 1300ms forwards;
+}
+/* Clipping lasts only as long as the animation, so surfaces can grow past the row afterwards. */
+.jobs-row-in {
+  animation: jobs-row-open 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jobs-row-out {
+  animation: jobs-row-close 260ms ease-in forwards;
+}
+.jobs-row-in > * {
+  animation: jobs-clip-in 380ms;
+}
+.jobs-row-out > * {
+  animation: jobs-clip-out 260ms forwards;
+}
+
+@keyframes jobs-swap-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes jobs-bar-in {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes jobs-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes jobs-row-open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+@keyframes jobs-row-close {
+  from {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+@keyframes jobs-clip-in {
+  from,
+  to {
+    overflow: clip;
+    min-height: 0;
+  }
+}
+@keyframes jobs-clip-out {
+  from,
+  to {
+    overflow: clip;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jobs-swap-in,
+  .jobs-bar-in,
+  .jobs-row-in,
+  .jobs-row-in > *,
+  .jobs-row-out,
+  .jobs-row-out > * {
+    animation: none;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "when": [
+    "A new account that has no invoices yet, with the button to write the first one.",
+    "A search or a filter that found nothing, with a way back to everything."
+  ],
+  "not": [
+    { "text": "It is still loading, so nobody knows yet whether it is empty.", "use": "loading" },
+    { "text": "Loading went wrong. Say so and offer to try again.", "use": "page-message" },
+    { "text": "The address doesn't lead anywhere.", "use": "not-found" }
+  ],
+  "keys": [],
+  "readers": [
+    "The title and the sentence are plain text. The title isn't a heading.",
+    "Nothing is read by itself. After a search, say in your own status that nothing was found."
+  ],
+  "motion": [
+    "Nothing moves by itself."
+  ],
+  "small": [
+    "The title gets smaller with its place, from 72 down to 40 pixels.",
+    "The sentence keeps to about 384 pixels of width, so it stays easy to read."
+  ],
+  "agents": [
+    "`title` says what is true: No invoices yet. Don't write Oops.",
+    "The children are one or two sentences about what will appear here, or how to get out of this.",
+    "`action` is the one thing to do next, a `Button` or a `QuickForm`. Leave it out if there is nothing to do.",
+    "Use `small` for a part of a page, such as an empty list beside other things."
+  ],
+  "related": ["loading", "not-found", "table", "setup-checklist"]
+}

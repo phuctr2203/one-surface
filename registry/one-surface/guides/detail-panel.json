@@ -1,0 +1,36 @@
+{
+  "when": [
+    "A list of invoices, where a look at the dates and one button is all people need.",
+    "A few people or orders with four to eight facts each that don't fit in the row."
+  ],
+  "not": [
+    { "text": "It has a page of its own with a lot on it. Make the row a link.", "use": "data-row" },
+    { "text": "People compare several of them by the same facts.", "use": "table" },
+    { "text": "It is a story or a place with a picture.", "use": "growing-card" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the row, or presses the button in focus." },
+    { "keys": ["Tab"], "does": "Goes from Close to the buttons at the bottom. Leaving it closes it." },
+    { "keys": ["Escape"], "does": "Closes it and goes back to the row." }
+  ],
+  "readers": [
+    "At rest it is one button that says the title, the detail, and the value.",
+    "Open, it carries the title as its name and starts with focus on Close.",
+    "The facts are a list of names and values, so each value is read with its name."
+  ],
+  "motion": [
+    "The row grows into the details in about half a second. Title and value travel up and get larger.",
+    "The rows around it stay where they are. With reduced motion the details are there at once."
+  ],
+  "small": [
+    "It is as wide as the row, so it works in a narrow column and on a phone.",
+    "When it reaches past the bottom of the screen, the page scrolls so it can be seen."
+  ],
+  "agents": [
+    "`title` and `value` stand in both views, so keep them short. `value` is an amount or one or two words.",
+    "`actions` gets `close`. Call it when the work is done, so people are back in the list.",
+    "Inside, use `solid` for the main button and `soft` for the rest. Don't put another surface in `children`, such as a `ConfirmAction`.",
+    "Put what people need for a decision in the row itself. Opening is for the rest."
+  ],
+  "related": ["data-row", "table", "growing-card", "resizable-panels"]
+}

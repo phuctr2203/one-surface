@@ -1,0 +1,33 @@
+{
+  "when": [
+    "A headline such as Invoices for studios, bakeries, builders, when all of them are true.",
+    "A page that greets several kinds of people and ends with one word for all of them."
+  ],
+  "not": [
+    { "text": "The words should go on changing, such as facts of today.", "use": "rolling-words" },
+    { "text": "It is a label that changes when people press something.", "use": "text-morph" },
+    { "text": "It is a page in an app, where people came to work.", "use": "page-header" }
+  ],
+  "keys": [],
+  "readers": [
+    "A screen reader finds one normal sentence with all the words in it, separated by commas.",
+    "The changing words are hidden from it, so nothing is read again and again."
+  ],
+  "motion": [
+    "A thin edge passes through the word in 640 milliseconds, with the old letters ahead and the new ones behind.",
+    "Each word stays for 1.7 seconds unless you change it. It stops at the last one, and waits while it isn't on the screen.",
+    "With reduced motion the last word is there at once."
+  ],
+  "small": [
+    "When one of the words would not fit on the line, all of them start on a line of their own. Nothing jumps halfway.",
+    "Room for the longest word is kept, so the page below doesn't move."
+  ],
+  "agents": [
+    "End `words` with the one that sums it up. It stays there, and it is all that people with reduced motion see.",
+    "Three to five words. Write all of them so that the sentence is right with each.",
+    "`before` is the start of the sentence without a space at the end, and `after` is for a full stop.",
+    "Every word in `words` must be different.",
+    "Put it into an `h1`. It takes on the font around it. Use it once on a page."
+  ],
+  "related": ["rolling-words", "text-reveal", "text-morph", "landing"]
+}

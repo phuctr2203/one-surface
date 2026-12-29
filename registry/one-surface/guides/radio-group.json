@@ -1,0 +1,36 @@
+{
+  "when": [
+    "Two to four plans or roles that each need a line of explanation.",
+    "How something should be sent, where people should see all ways before they decide."
+  ],
+  "not": [
+    { "text": "There are more than six options.", "use": "select-field" },
+    { "text": "It changes how the same data is shown and isn't part of a form.", "use": "segmented-control" },
+    { "text": "Any number of them can be chosen.", "use": "checkbox" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the chosen option and then out of the group. The group is one stop." },
+    { "keys": ["Arrow keys"], "does": "Moves to the next or previous option and chooses it at once." },
+    { "keys": ["Space"], "does": "Chooses the option that has focus, when none is chosen yet." }
+  ],
+  "readers": [
+    "It is a group with your `label` as its name. The hint and the error belong to it.",
+    "Each option is a real radio button called by its label, and its `detail` is read after it.",
+    "An error is read when it appears."
+  ],
+  "motion": [
+    "The lit surface slides to the choice in less than half a second and stretches on its way.",
+    "With reduced motion it is there at once."
+  ],
+  "small": [
+    "The options stand below each other at every width.",
+    "The whole row can be pressed. It is at least 48 pixels high."
+  ],
+  "agents": [
+    "Give `value` and `onChange`, or only `defaultValue` when a form reads it by `name`.",
+    "`onChange` gets the `value` of the option, not the browser's event.",
+    "Because arrow keys choose at once, `onChange` can come several times. Don't save or pay in it.",
+    "Pick the usual option from the start when there is one. A group without a choice can't be emptied again later."
+  ],
+  "related": ["checkbox", "select-field", "segmented-control", "switch"]
+}

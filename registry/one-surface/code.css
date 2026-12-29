@@ -1,0 +1,52 @@
+/* Code gets a lighter panel and softer text, so it is comfortable to read. */
+[data-code] {
+  --ground: #2b2b31;
+  --on-ground: #dededa;
+  --on-ground-muted: #a9a9b0;
+  --quiet: #3e3e46;
+  --focus: #7ba2ff;
+  --code-text: #a3d9b1;
+  --code-word: #f5b09c;
+  --code-name: #9fc3f7;
+  --code-option: #e6d08f;
+  --code-value: #86d3d6;
+  background: var(--ground);
+  color: var(--on-ground);
+}
+
+[data-theme="light"] [data-code] {
+  --ground: #f7f7f5;
+  --on-ground: #2b2b30;
+  --on-ground-muted: #5f5f66;
+  --quiet: #e3e3df;
+  --focus: #3b6ef5;
+  --code-text: #1d6b3c;
+  --code-word: #a83a17;
+  --code-name: #1f55b0;
+  --code-option: #775800;
+  --code-value: #0b6a70;
+}
+
+[data-code-part="note"] {
+  color: var(--on-ground-muted);
+}
+
+[data-code-part="text"] {
+  color: var(--code-text);
+}
+
+[data-code-part="word"] {
+  color: var(--code-word);
+}
+
+[data-code-part="name"] {
+  color: var(--code-name);
+}
+
+[data-code-part="option"] {
+  color: var(--code-option);
+}
+
+[data-code-part="value"] {
+  color: var(--code-value);
+}

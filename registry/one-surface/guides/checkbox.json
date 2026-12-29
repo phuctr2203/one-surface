@@ -1,0 +1,35 @@
+{
+  "when": [
+    "Agreeing to terms before a form is sent.",
+    "Picking rows of a list, with a box on top that stands for all of them."
+  ],
+  "not": [
+    { "text": "The change happens at once, without a save button.", "use": "switch" },
+    { "text": "Only one of the choices can be true.", "use": "radio-group" },
+    { "text": "The choices are short words that fit in one line.", "use": "toggle-group" }
+  ],
+  "keys": [
+    { "keys": ["Space"], "does": "Ticks the box or takes the tick away." },
+    { "keys": ["Tab"], "does": "Goes to the next box. Every box is a stop." }
+  ],
+  "readers": [
+    "It is the browser's own check box, called by its `label`. The `detail` is read after it.",
+    "With `mixed` it says that only some are checked.",
+    "An error is read when it appears."
+  ],
+  "motion": [
+    "The check draws itself in a quarter of a second. The box gets a little smaller while it is pressed.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "Label and detail can be pressed too, so the target is as wide as the text and at least 44 pixels high.",
+    "Long labels go onto more lines beside the box."
+  ],
+  "agents": [
+    "It takes everything an `input` takes. Read `e.target.checked` in `onChange`.",
+    "`mixed` only shows the state. You work out whether some or all things below are checked.",
+    "Write the `label` so that a tick means yes: Email me when a payment fails. Avoid labels with not.",
+    "It has no label for a group. Put several into a `fieldset` with a `legend`."
+  ],
+  "related": ["switch", "radio-group", "toggle-group", "multi-select"]
+}

@@ -1,0 +1,32 @@
+{
+  "when": [
+    "Who owns a task, with a face, the name, and what they do.",
+    "Several people on one thing, as a row of overlapping faces with `People`."
+  ],
+  "not": [
+    { "text": "It is the menu of the person who is signed in.", "use": "user-menu" },
+    { "text": "It is a photo of something else.", "use": "picture" },
+    { "text": "People should pick somebody.", "use": "search-select" }
+  ],
+  "keys": [],
+  "readers": [
+    "Name and detail are read as plain text. The photo and the initials are hidden, so the name isn't read twice.",
+    "`People` is read as one picture with every name in it, also those behind the +3.",
+    "`Avatar` alone has no words for readers. Put the name beside it."
+  ],
+  "motion": [
+    "A photo that takes a while fades in over the initials in 450 milliseconds. One that is there at once doesn't.",
+    "With reduced motion the photo simply appears."
+  ],
+  "small": [
+    "The name and the detail are cut at their end when there is no room. A mouse resting on the name shows it in full.",
+    "The face is 40 pixels wide, 64 with `size=\"large\"`, and never shrinks."
+  ],
+  "agents": [
+    "Leave `photo` out when there is none. Initials are made from the first and last word of the name, also when a photo fails to load.",
+    "`detail` is one short fact, such as the job or the city.",
+    "`People` shows up to `max` faces, 4 unless you change it. With more it ends in a count.",
+    "In a `DataRow` use `Avatar` as `leading`, because the row writes the name itself."
+  ],
+  "related": ["data-row", "user-menu", "picture", "timeline"]
+}

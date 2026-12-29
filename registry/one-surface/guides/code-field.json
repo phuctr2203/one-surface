@@ -1,0 +1,36 @@
+{
+  "when": [
+    "The step after signing up, where people type the six digits from a mail.",
+    "A second step at sign-in, with a code from an app or a text message."
+  ],
+  "not": [
+    { "text": "You need the whole sign-in with sending the code again.", "use": "sign-in" },
+    { "text": "The code has letters in it. Only digits are taken here.", "use": "text-field" },
+    { "text": "It is a password.", "use": "password-field" }
+  ],
+  "keys": [
+    { "keys": ["Numbers"], "does": "Fill the next box. Letters and spaces are left out." },
+    { "keys": ["Backspace"], "does": "Takes away the last digit." },
+    { "keys": ["Tab"], "does": "Leaves the field. All boxes together are one stop." }
+  ],
+  "readers": [
+    "It is one normal field with your `label` as its name. The boxes are only drawn and hidden from readers.",
+    "An error is read when it appears."
+  ],
+  "motion": [
+    "The lit box steps along as people type, in less than half a second. A new digit grows into its box.",
+    "A line blinks softly where the next digit goes.",
+    "With reduced motion the box and the digits change at once, and the line stands still."
+  ],
+  "small": [
+    "The boxes share the width of the field and are 56 pixels high.",
+    "Phones show the number keyboard and can offer the code from a message by themselves."
+  ],
+  "agents": [
+    "`value` is text, so a zero at the start is kept. Don't turn it into a number.",
+    "`onComplete` runs as soon as all boxes are full. Check the code there, so nobody has to press a button.",
+    "When the code is wrong, empty `value` and say in `error` what to do. `onComplete` only runs again for a changed code.",
+    "`length` is 6 unless you change it. Say in `hint` where the code was sent."
+  ],
+  "related": ["sign-in", "password-field", "text-field"]
+}

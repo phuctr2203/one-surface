@@ -1,0 +1,38 @@
+{
+  "when": [
+    "Comments under an invoice or a plan, where many people only want to say that they agree.",
+    "News inside a team, so the writer sees that it was read without ten short replies."
+  ],
+  "not": [
+    { "text": "You ask how good something was, from bad to great.", "use": "rating" },
+    { "text": "People should say why. Give them a field to write in.", "use": "mention-field" },
+    { "text": "It is a decision that something waits for, such as approving a payment.", "use": "confirm-action" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from answer to answer and to the plus. An answer in focus shows who gave it." },
+    { "keys": ["Enter", "Space"], "does": "Gives that answer or takes it back. On the plus, opens the answers to choose from." },
+    { "keys": ["Escape"], "does": "Closes the open answers and goes back to the plus." }
+  ],
+  "readers": [
+    "Every answer is a button that says its word, how many gave it, and all their names. It also says whether you are one of them.",
+    "The open answers start with focus on the first one. After a pick, focus is back on the plus. When an answer goes away, focus goes to the one in its place.",
+    "The names that appear above an answer are hidden, because the button already says them."
+  ],
+  "motion": [
+    "The plus grows into the answers in about half a second, and the picked one flies into the row in the same time.",
+    "An answer fills up in 400 milliseconds, and its number rolls.",
+    "With reduced motion everything is in place at once."
+  ],
+  "small": [
+    "On touch, hold an answer for about a third of a second to see who gave it. A short press gives or takes back.",
+    "The names stay for 2 seconds after the finger is lifted. The open answers are never wider than the screen."
+  ],
+  "agents": [
+    "`given` holds the names of the others for every answer, without the person who is looking. Put their answers into `mine`.",
+    "`onChange` gives you the new list of `mine` at once. Save it in the background, and put it back when that fails.",
+    "For your own `answers`, give a `value`, a `label` of one or two words, and an `icon` in one color.",
+    "Write whole names in `given`. On screen only the first names are shown.",
+    "Without `mine` it keeps the choice to itself, starting with `defaultMine`."
+  ],
+  "related": ["rating", "mention-field", "chat-box", "toggle-group"]
+}

@@ -1,0 +1,34 @@
+{
+  "when": [
+    "Someone takes a person out of a team, and may have pressed the wrong row.",
+    "Archiving messages one after another, where a question each time would be in the way."
+  ],
+  "not": [
+    { "text": "It can't be brought back, such as money that was sent. Ask before.", "use": "confirm-action" },
+    { "text": "Nothing was removed, and people only need to know that it worked.", "use": "page-message" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "On Undo, brings the thing back." },
+    { "keys": ["Tab"], "does": "Goes to Undo and away again. The time stands still while the keyboard is on it." }
+  ],
+  "readers": [
+    "What happened is read aloud when the line appears.",
+    "When the pressed control has gone, focus goes to Undo. After undoing by keyboard, it goes to the first control of what came back.",
+    "For people who use the keyboard the time waits, so nobody has to hurry."
+  ],
+  "motion": [
+    "The line fades in within 300 milliseconds, and a bar gets shorter for 6 seconds unless you change it.",
+    "With reduced motion there is no fade. The bar stays, because it shows the time that is left."
+  ],
+  "small": [
+    "It takes the full width of the place where the thing was. A long text wraps.",
+    "The time waits under a mouse or the keyboard, but not under a finger. Give more `seconds` in an app for phones."
+  ],
+  "agents": [
+    "Remove the thing on your server at once, and restore it in `onUndo`. Then nothing depends on how long people stay.",
+    "`onDone` comes once, when the time is up or the page is left. Take the line away there. If the piece itself can go away first, use `useAtLeave`.",
+    "`label` says what happened and to what: Removed Felix Tran.",
+    "In a list, pass `undo` to `DataRow`. It keeps the place of the row for you."
+  ],
+  "related": ["data-row", "confirm-action", "swipe-row", "page-message"]
+}

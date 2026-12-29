@@ -1,0 +1,38 @@
+{
+  "when": [
+    "Terms or a policy, where people look for the one part that is about them.",
+    "A guide people read from top to bottom and want to know how much is left.",
+    "A long settings page with a heading for every group."
+  ],
+  "not": [
+    { "text": "Only one part is needed at a time and the others can be hidden.", "use": "tabs" },
+    { "text": "The text has fewer than four headings. People see them all while scrolling." },
+    { "text": "The entries lead to other pages.", "use": "sidebar" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from heading to heading in the list." },
+    { "keys": ["Enter"], "does": "Goes to that part of the text. On phones it also opens the list." },
+    { "keys": ["Escape"], "does": "Closes the open list on phones." }
+  ],
+  "readers": [
+    "It is a menu called On this page. The part people are reading is marked in it.",
+    "Pressing an entry moves the focus to that part of the text, so reading goes on from there.",
+    "On phones the line says the name of the current part. The marker beside the list is hidden, because it only shows a place."
+  ],
+  "motion": [
+    "The marker follows the scrolling without delay, and is as long as what fits on the screen.",
+    "Pressing an entry scrolls there smoothly. With reduced motion it jumps.",
+    "On phones the line grows into the list in about half a second."
+  ],
+  "small": [
+    "Under 768 pixels it is one line at the top, such as Photos, 2 of 6. It stays in sight and grows into the list.",
+    "On wider places the list stands to the right of the text and stays there."
+  ],
+  "agents": [
+    "Wrap it around the text. Every `id` in `items` must be on a section or heading inside, in the same order.",
+    "When one `id` is missing in the text, its entry does nothing. Build `items` from the headings themselves.",
+    "Pressing an entry doesn't change the address. When people should share a link to a part, do that yourself.",
+    "Keep each `label` short. On phones it is cut off at the end of the line."
+  ],
+  "related": ["tabs", "sidebar", "expandable", "breadcrumbs"]
+}

@@ -1,0 +1,37 @@
+{
+  "when": [
+    "How people found your shop: search, friends, an advert.",
+    "Answers in a survey that go from very bad to very good, in that order."
+  ],
+  "not": [
+    { "text": "The sizes don't add up to a whole.", "use": "ranked-bars" },
+    { "text": "One share should be felt more than read.", "use": "square-chart" },
+    { "text": "The mix changes over time.", "use": "stacked-area" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the bar and reads the first part." },
+    { "keys": ["Arrow right", "Arrow up"], "does": "The next part." },
+    { "keys": ["Arrow left", "Arrow down"], "does": "The part before." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last part." }
+  ],
+  "readers": [
+    "The bar is read like a slider. Each part says its name, its share, and its amount.",
+    "The same is there as a table that only readers see."
+  ],
+  "motion": [
+    "The bar opens from left to right in 900 milliseconds when it appears.",
+    "While people point at a part, the others step back in 300 milliseconds.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "Names that don't fit on their part hang below it, one on each line. In a narrow place it gets higher.",
+    "A finger pulled across it reads the parts, and up or down scrolls the page."
+  ],
+  "agents": [
+    "Pass amounts, not percentages. The shares are worked out, and rounded ones may not add up to exactly 100.",
+    "It sorts by size. Pass `ordered` when the order means something, such as from bad to good.",
+    "At rest the headline is the share of the largest part. Set `headline` and `note` when another one matters.",
+    "Parts of zero or less are left out."
+  ],
+  "related": ["ranked-bars", "square-chart", "treemap", "usage-meter"]
+}

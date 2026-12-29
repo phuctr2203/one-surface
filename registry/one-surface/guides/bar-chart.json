@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Orders for each month of a year.",
+    "How many people reached each step of a sign-up."
+  ],
+  "not": [
+    { "text": "The bars are named things, such as countries, and the largest matters.", "use": "ranked-bars" },
+    { "text": "There are more than about 30, and the course matters.", "use": "line-chart" },
+    { "text": "The bars are runs of a job that worked or failed.", "use": "run-history" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the chart, and the headline becomes the reading." },
+    { "keys": ["Arrow right", "Arrow up"], "does": "The next bar." },
+    { "keys": ["Arrow left", "Arrow down"], "does": "The bar before." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last bar." }
+  ],
+  "readers": [
+    "The chart is read like a slider: each bar says its label and its value.",
+    "The same numbers are there as a table that only readers see."
+  ],
+  "motion": [
+    "The bars grow from the ground in half a second when they appear or change.",
+    "While people point, the light moves to that bar in 120 milliseconds and the headline rolls.",
+    "With reduced motion everything changes at once."
+  ],
+  "small": [
+    "It fills the width of its place, and the bars get narrower. At most four labels stand along the bottom.",
+    "A finger pulled sideways reads the bars, and up or down scrolls the page. The reading stays after letting go."
+  ],
+  "agents": [
+    "`bars` stand in the order you pass them. Keep to time or another order that means something.",
+    "The last bar is bright at rest. If the month isn't over, say so in its `label` or in `note`.",
+    "`headline` is the number at rest, such as the total. Without it the value of the last bar stands there.",
+    "Amounts below zero hang down from the zero line."
+  ],
+  "related": ["line-chart", "ranked-bars", "run-history", "stacked-area"]
+}

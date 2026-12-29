@@ -1,0 +1,38 @@
+{
+  "when": [
+    "Topics or keywords on an article, where people make up their own words.",
+    "Several email addresses pasted at once from a mail."
+  ],
+  "not": [
+    { "text": "People choose from things you already know, such as people or teams.", "use": "multi-select" },
+    { "text": "It is always one value.", "use": "text-field" }
+  ],
+  "keys": [
+    { "keys": ["Enter", ","], "does": "Adds what was typed." },
+    { "keys": ["Backspace", "Arrow left"], "does": "At the start of the field, goes to the last tag." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "On a tag, goes to the next one or back into the field." },
+    { "keys": ["Delete", "Backspace", "Enter", "Space"], "does": "On a tag, removes it and goes back into the field." },
+    { "keys": ["Tab"], "does": "Leaves the field and adds what was still in it." }
+  ],
+  "readers": [
+    "After every change the whole list is read: Added, and then all tags.",
+    "Each tag is a button called Remove and its word.",
+    "What is wrong is read when it appears, and the word stays in the field to be fixed."
+  ],
+  "motion": [
+    "A new tag grows into its place in 200 milliseconds.",
+    "If a word is there already, the old tag shakes shortly.",
+    "With reduced motion tags come at once and nothing shakes."
+  ],
+  "small": [
+    "The tags go onto new lines, and the field gets higher.",
+    "Tags are 44 pixels high, and a press removes one. A very long tag is cut at its end."
+  ],
+  "agents": [
+    "`onChange` gets the whole new list. Repeats are refused, no matter if letters are large or small.",
+    "`check` returns how to fix one tag, or nothing when it is fine: This is missing an @.",
+    "When several are pasted, the good ones are added and the first bad one stays in the field.",
+    "Say in `hint` how to add one: Press Enter after each one. With `max`, name the limit there too."
+  ],
+  "related": ["multi-select", "text-field", "mention-field"]
+}

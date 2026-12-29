@@ -1,0 +1,38 @@
+{
+  "when": [
+    "Inviting somebody by email from the top of a list.",
+    "Giving something a new name, or adding one tag, without leaving the page."
+  ],
+  "not": [
+    { "text": "The text already stands on the page and people want to change it there.", "use": "inline-edit" },
+    { "text": "There are several questions that follow each other.", "use": "step-form" },
+    { "text": "The field should always be in view, such as in settings.", "use": "text-field" }
+  ],
+  "keys": [
+    { "keys": ["Enter"], "does": "Opens the form. In the field, sends it." },
+    { "keys": ["Space"], "does": "Opens the form, or presses the button that has focus." },
+    { "keys": ["Tab"], "does": "Moves from the field to the button. Leaving the form closes it and keeps the text." },
+    { "keys": ["Escape"], "does": "Closes the form, as the cross in its corner does. What was typed is still there next time." }
+  ],
+  "readers": [
+    "The form is a dialog named after the button. Focus goes straight into the field, which has its own label.",
+    "What is wrong is read at once and belongs to the field.",
+    "The `submitLabel` is read while it is being sent, and `doneLabel` when it is done."
+  ],
+  "motion": [
+    "The button grows into the form in about half a second, and its label becomes the heading.",
+    "The result stays for 1.6 seconds, then the button comes back and the field is empty.",
+    "With reduced motion every step changes at once."
+  ],
+  "small": [
+    "The form is 348 pixels wide and never wider than the screen.",
+    "With `type=\"email\"` phones show the keyboard for addresses."
+  ],
+  "agents": [
+    "`onSubmit` gets the text and must return a promise. If it rejects, the form stays open with the text in it.",
+    "`check` returns how to fix the value, or nothing when it is fine. Without it only an empty field is refused.",
+    "Name the same thing in all three labels: Invite teammate, Send invite, Invite sent.",
+    "There is only one field. Don't put a second question into the `placeholder`."
+  ],
+  "related": ["inline-edit", "confirm-action", "text-field", "step-form"]
+}

@@ -1,0 +1,37 @@
+{
+  "when": [
+    "The end of a price page, with the five questions people ask before they pay.",
+    "A help page with twenty short answers, where each one can be sent to someone as a link."
+  ],
+  "not": [
+    { "text": "It hides parts of a form or a settings page.", "use": "expandable" },
+    { "text": "An answer is something everyone must know. Say it on the page." },
+    { "text": "The answers are long guides. Give each its own page.", "use": "page-outline" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the search, to every question, and to Copy link below the open answer." },
+    { "keys": ["Enter", "Space"], "does": "Opens the question in focus, or closes it. Another open one closes." }
+  ],
+  "readers": [
+    "Every question is a heading with a button in it that says whether it is open.",
+    "Closed answers are not on the page, so they are not read by accident.",
+    "After copying the link, that is read aloud. So is that a search found nothing."
+  ],
+  "motion": [
+    "The words of the question grow and travel to their new lines in about half a second, and the other questions step back.",
+    "The answer fades in within 400 milliseconds.",
+    "With reduced motion it is open at once."
+  ],
+  "small": [
+    "Under 768 pixels the answer stands below its question. On wider places it stands beside it.",
+    "The questions get smaller with the width, so a long one still fits."
+  ],
+  "agents": [
+    "Give each question an `id` when its words may change, so old links still work. Without it, the link is made from the question.",
+    "The link is made from the letters of the question, in any script. A question made only of signs needs an `id`.",
+    "The first question is open at first. Pass `defaultOpen` with -1 for none.",
+    "The search looks through answers only when they are plain text.",
+    "Write the question in the words people use, and start the answer with yes, no, or the number."
+  ],
+  "related": ["expandable", "landing", "contact-section", "page-outline"]
+}

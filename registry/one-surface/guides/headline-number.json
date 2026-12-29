@@ -1,0 +1,31 @@
+{
+  "when": [
+    "Revenue this month at the top of a sales page.",
+    "Two to four numbers side by side on a start page, each with a smaller `size`."
+  ],
+  "not": [
+    { "text": "The number stands inside a sentence or a row.", "use": "rolling-number" },
+    { "text": "It only makes sense against a limit.", "use": "gauge" },
+    { "text": "It is a public page, and each number needs its story.", "use": "numbers-band" }
+  ],
+  "keys": [],
+  "readers": [
+    "The number is read as one piece, such as $245,306, and not digit by digit.",
+    "The change is plain text after it. Nothing is read by itself when the number changes."
+  ],
+  "motion": [
+    "When the value changes, each digit rolls to its new place in about a second, one shortly after the other.",
+    "With reduced motion the new number is there at once."
+  ],
+  "small": [
+    "The number shrinks to fit its place and stays on one line, however long it is.",
+    "Put several next to each other in a grid that stacks on phones."
+  ],
+  "agents": [
+    "`value` is text the way it should be read: `$245,306`. Format it before you pass it.",
+    "`change` is a comparison in words: 12% more than November. Don't use an arrow or a bare percent.",
+    "Pass `good` only when the change is clearly good or bad. Fewer returns are good, although the number went down.",
+    "Use one large number for each page. Children stand below it, such as a chart or a link."
+  ],
+  "related": ["rolling-number", "line-chart", "gauge", "numbers-band"]
+}

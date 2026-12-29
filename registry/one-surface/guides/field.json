@@ -1,0 +1,35 @@
+{
+  "when": [
+    "The card number, the day, and the code of a card, side by side under one label.",
+    "A size people pick by pressing one of a few drawn shapes, inside a form with normal fields.",
+    "A map or an input from another program that should look like the rest of the form."
+  ],
+  "not": [
+    { "text": "It is one line of text. That field is ready made.", "use": "text-field" },
+    { "text": "It is a list to pick from.", "use": "select-field" },
+    { "text": "It is a row on a settings page that takes effect at once.", "use": "settings" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes into the control you put inside. The field adds no keys of its own." }
+  ],
+  "readers": [
+    "The label belongs to the control with the same `id`, so pressing the label goes there.",
+    "An error takes the place of the hint and is read at once.",
+    "The hint is only read with the control when you connect the two yourself."
+  ],
+  "motion": [
+    "With `FIELD`, the box turns into the bright surface within 200 milliseconds while people are in it. With reduced motion it changes at once."
+  ],
+  "small": [
+    "It takes the full width of its place.",
+    "`INPUT` writes in 16 pixels, so an iPhone doesn't zoom in when people press the field."
+  ],
+  "agents": [
+    "Give `Field` and your control the same `id`.",
+    "Put `aria-describedby` on the control with `noteId(id, { hint, error })`, and `aria-invalid` while there is an error.",
+    "Put `FIELD` on the box and `INPUT` on the `input` inside. Don't add a border or a focus ring.",
+    "`error` says how to fix it, such as Type the four digits on the back. Keep what people typed.",
+    "Pass `off` when the control can't be used now, so the label gets quiet too."
+  ],
+  "related": ["text-field", "select-field", "number-field", "inline-edit"]
+}

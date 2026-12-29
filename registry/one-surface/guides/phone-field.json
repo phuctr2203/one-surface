@@ -1,0 +1,39 @@
+{
+  "when": [
+    "A number for a delivery, where the driver may call.",
+    "Signing up with a phone, before a code is sent to it.",
+    "Customers in several countries, who write their numbers in different ways."
+  ],
+  "not": [
+    { "text": "It is a code that was sent to the phone.", "use": "code-field" },
+    { "text": "It is another long number, such as one of a customer.", "use": "text-field" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the country to the number." },
+    { "keys": ["Enter", "Space"], "does": "On the country, opens the list. In the list, Enter takes the lit one." },
+    { "keys": ["Letters"], "does": "In the open list, narrows the countries." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "In the open list, goes from country to country, and around at the ends." },
+    { "keys": ["Escape"], "does": "Closes the list and keeps the country." }
+  ],
+  "readers": [
+    "The country is a button that says its name and code, such as Country: Switzerland, +41.",
+    "After a country is picked, focus goes to the number.",
+    "The blanks for missing digits are only drawn and not read. Say in the `hint` when it matters."
+  ],
+  "motion": [
+    "The field grows into the list of countries in about half a second, and the code travels back into the field.",
+    "A new code slides in within 300 milliseconds. With reduced motion it is there at once."
+  ],
+  "small": [
+    "A phone shows its number keyboard and can offer the person's own number.",
+    "The list of countries is at least as wide as the field and scrolls inside itself."
+  ],
+  "agents": [
+    "`value` is the whole number, such as +84901234567, or an empty text. Store it like that, without spaces.",
+    "`country` is where people begin, as two letters. Use the country of the customer when you know it.",
+    "It doesn't say whether a number is complete or real. Check it on your server and pass `error`.",
+    "The list has 27 countries. A pasted number from another one is kept as it is.",
+    "Don't add a second field for the country code."
+  ],
+  "related": ["text-field", "code-field", "address-field", "search-select"]
+}

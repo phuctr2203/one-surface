@@ -1,0 +1,37 @@
+{
+  "when": [
+    "An app people use with one thumb, with three to five places they go to again and again.",
+    "Pages with something waiting, such as new messages, that should show from everywhere."
+  ],
+  "not": [
+    { "text": "People use the app on a computer.", "use": "sidebar" },
+    { "text": "It is a public site with a few links and one button.", "use": "top-bar" },
+    { "text": "It divides one page into parts.", "use": "tabs" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from page to page. The bar comes back when the focus gets there." },
+    { "keys": ["Enter"], "does": "Goes to that page." }
+  ],
+  "readers": [
+    "It is a menu called Main unless you give another `label`. The page people are on is marked as the current one.",
+    "Every link has its name, also when only the icon shows. With something waiting it says the number, such as Messages, 3 new.",
+    "On screen the number is only a dot."
+  ],
+  "motion": [
+    "The surface slides to the page people press and its icon rolls over into its name, in 450 milliseconds.",
+    "The bar slides away while people scroll down, and comes back when they scroll up or reach the end.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "It leaves room for the line at the bottom of phones without a home button.",
+    "With five pages each icon keeps about a seventh of the width, and the current one gets the rest for its name.",
+    "It doesn't hide itself on wide screens. Do that yourself, where the sidebar or the top bar takes over."
+  ],
+  "agents": [
+    "Put it last on the page, inside the box that scrolls. It sticks to the bottom from there.",
+    "`current` must be exactly one of the `href` values. Otherwise no page is lit.",
+    "`label` of each entry is one short word. Two words don't fit next to four icons.",
+    "`count` only turns on the dot and is read aloud. Pass 0 or leave it out when nothing waits."
+  ],
+  "related": ["sidebar", "top-bar", "app-frame", "tabs"]
+}

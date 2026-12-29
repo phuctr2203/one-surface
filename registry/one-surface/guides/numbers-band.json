@@ -1,0 +1,34 @@
+{
+  "when": [
+    "A public page with three or four numbers you can prove, such as how fast invoices are paid.",
+    "A look back at a year, where every number has a short story."
+  ],
+  "not": [
+    { "text": "It is a number people work with in an app.", "use": "headline-number" },
+    { "text": "The numbers belong together over time.", "use": "bar-chart" },
+    { "text": "You can't say where a number comes from. Then leave it out." }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "On wide places, goes from number to number. The one in focus grows and tells its story." }
+  ],
+  "readers": [
+    "Every number is read with what it counts, such as 4 days until an invoice is paid.",
+    "All stories are on the page the whole time, so a screen reader reads them one after another."
+  ],
+  "motion": [
+    "The number people point at grows up to 1.6 times in 560 milliseconds, and the others make room.",
+    "Its story fades in within 300 milliseconds. With reduced motion everything is in place at once."
+  ],
+  "small": [
+    "Under 720 pixels the numbers stand below each other, and every story is open. Nothing has to be pressed there.",
+    "On a wide touch screen, a press on a number shows its story."
+  ],
+  "agents": [
+    "Three or four `numbers`. With more, each one gets too small on the shared line.",
+    "Keep `value` under seven letters, such as $41M, and write it as it should be read.",
+    "`label` goes on from the number: until an invoice is paid.",
+    "`story` says in one or two sentences where the number comes from. Never invent one.",
+    "Every `label` must be different."
+  ],
+  "related": ["headline-number", "landing", "logo-strip", "bar-chart"]
+}

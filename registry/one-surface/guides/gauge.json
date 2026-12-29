@@ -1,0 +1,33 @@
+{
+  "when": [
+    "Storage that is 412 of 600 GB full, with how long it will last.",
+    "A budget that may already be spent, where people ask how much is over."
+  ],
+  "not": [
+    { "text": "The limit is shared by several things people want to tell apart.", "use": "usage-meter" },
+    { "text": "It is work that ends when it is full.", "use": "progress" },
+    { "text": "There is no limit.", "use": "headline-number" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Changes between what is used and what is left. Over the limit there is nothing to press." }
+  ],
+  "readers": [
+    "It is a button that says everything: Storage: 412 GB used of 600 GB. Show what is left.",
+    "Used, limit, and left are there as a small table that only readers see."
+  ],
+  "motion": [
+    "The ring fills in 700 milliseconds, and the light goes to the other side when it is pressed.",
+    "The digits in the middle roll.",
+    "With reduced motion everything changes at once."
+  ],
+  "small": [
+    "It is 320 pixels wide at most and shrinks with its place. The number shrinks with it, down to 32 pixels."
+  ],
+  "agents": [
+    "`value` can be larger than `limit`. It then says how much is over, by itself.",
+    "Pass `format` for the unit: 412 GB.",
+    "`note` says how it is going in words: Lasts until about March 9. `tone` only colors that line.",
+    "`limit` must be more than zero."
+  ],
+  "related": ["usage-meter", "progress", "headline-number", "square-chart"]
+}

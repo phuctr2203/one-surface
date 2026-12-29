@@ -1,0 +1,39 @@
+{
+  "when": [
+    "The page of one customer or one order with separate parts, such as Notes, Files, and Invoices.",
+    "Parts that are too long to stand below each other, when people need only one of them at a time.",
+    "Parts with a number worth knowing before opening, such as two open notes."
+  ],
+  "not": [
+    { "text": "Each part has its own address and people share it. Those are pages, so link to them.", "use": "sidebar" },
+    { "text": "It is the same data shown in another way, such as by day or by week.", "use": "segmented-control" },
+    { "text": "People read all the parts in order. Leave them on one page and show where they are.", "use": "page-outline" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the chosen tab, then to its part below, and then to the controls in it." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "Shows the tab before or after. It goes around at the ends." },
+    { "keys": ["Home", "End"], "does": "Shows the first or the last tab." }
+  ],
+  "readers": [
+    "The row has the name from `label`. A screen reader says which tab is chosen, and reads its number with it.",
+    "The part below carries the name of its tab.",
+    "Parts that are not chosen are hidden from everyone, so nothing is read twice."
+  ],
+  "motion": [
+    "The light slides to the new word in about half a second, and letters change color exactly at its edge.",
+    "The new part comes in from the side over 24 pixels in 320 milliseconds.",
+    "With reduced motion the light and the part change at once."
+  ],
+  "small": [
+    "When the words don't fit, the row scrolls sideways and brings the chosen one to the middle.",
+    "The row has no scroll bar, so keep the names short enough that part of the next one shows."
+  ],
+  "agents": [
+    "Use it alone, and it remembers the choice. Pass `value` with `onChange` when the choice lives in your address or state.",
+    "`content` is only drawn when its tab is opened for the first time. After that it stays, so typed text is not lost.",
+    "`label` says what is divided, such as Customer. It is only heard, not seen.",
+    "`count` is a number, not text. Leave it out when nobody needs it.",
+    "Don't put a second row of tabs inside a tab."
+  ],
+  "related": ["segmented-control", "page-outline", "expandable", "carousel"]
+}

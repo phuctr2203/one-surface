@@ -1,0 +1,38 @@
+{
+  "when": [
+    "Folders in folders, or a customer with orders with items, where people often go up one level.",
+    "Pages people reach from a link in a mail, so they see where they have landed."
+  ],
+  "not": [
+    { "text": "The app has only one or two levels. The main pages are enough.", "use": "sidebar" },
+    { "text": "It should show how far people are in a checkout or a setup.", "use": "steps" },
+    { "text": "People jump between things on the same level, such as from one customer to the next.", "use": "page-header" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from page to page, and through the folded pages once they are open." },
+    { "keys": ["Enter"], "does": "Goes to that page, or opens the folded ones." },
+    { "keys": ["Space"], "does": "Opens the folded pages when their button has the focus." },
+    { "keys": ["Escape"], "does": "Closes the folded pages." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Moves through the folded pages once they are open. Home and End go to the first and the last." }
+  ],
+  "readers": [
+    "It is called Where you are, so people can jump to it or past it.",
+    "The last name is marked as the page they are on, and is not a link. The lines between the names are hidden.",
+    "The button in the middle says how many pages it holds, such as Show 3 pages in between."
+  ],
+  "motion": [
+    "The button with three dots grows into the list of folded pages in about half a second. With reduced motion the list is there at once.",
+    "Nothing else moves."
+  ],
+  "small": [
+    "When its place is narrower than 320 pixels, only the page above is left, as one way back with an arrow.",
+    "In a wider place a long name of the current page is cut off, and the whole name shows when the mouse rests on it."
+  ],
+  "agents": [
+    "Give the whole `path` from the top down. The last entry is this page, so don't leave it out.",
+    "Every `href` must be different, because it also tells the entries apart.",
+    "`max` is 4 unless you change it. A longer path shows the first page, the button, the page above, and this page.",
+    "Links use your router when you gave it once with `Navigate`."
+  ],
+  "related": ["page-header", "sidebar", "top-bar", "steps"]
+}

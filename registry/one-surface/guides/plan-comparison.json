@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Below the prices, for the person who has to check one feature before paying.",
+    "Plans with twenty or more differences in a few groups, such as Invoices, Team, and Help."
+  ],
+  "not": [
+    { "text": "People only need to know which plan is for them. A few lines for each plan are enough.", "use": "pricing" },
+    { "text": "It compares your product with others.", "use": "comparison-table" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the button and to the chosen plan." },
+    { "keys": ["Arrow keys"], "does": "On a plan, chooses the one before or after, at once." },
+    { "keys": ["Enter", "Space"], "does": "On the button, goes on with the chosen plan." }
+  ],
+  "readers": [
+    "It is a table. Every answer belongs to a row and to a plan at the top, and the groups have names.",
+    "The plans are radio buttons that say their name and price.",
+    "The sentence above is read aloud when the plan changes, such as 5 things get better with Team."
+  ],
+  "motion": [
+    "The bright column slides to the chosen plan in about half a second.",
+    "The letters of the button travel to their new places in the same time.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "Under 768 pixels only the chosen plan is shown. The choice of plans stays at the top while people scroll.",
+    "On wider places the names and prices of all plans stay at the top."
+  ],
+  "agents": [
+    "List `plans` from small to large. Every answer that differs from the plan before counts as better, so the order matters.",
+    "`values` has one answer for every plan, in words: 30, Unlimited, or Not included.",
+    "Set `top` to the height of your bar, so the names stop below it.",
+    "Pass `value` with `onChange` to keep it in step with something else on the page. Otherwise it keeps its own, starting with the second plan.",
+    "Say the same prices here and in `Pricing`."
+  ],
+  "related": ["pricing", "comparison-table", "table", "segmented-control"]
+}

@@ -1,0 +1,39 @@
+{
+  "when": [
+    "The top of an invoice list: 3 invoices that are late from any customer in December.",
+    "A report that people read aloud to each other, where the filter should be a plain sentence."
+  ],
+  "not": [
+    { "text": "The filters don't fit into one sentence, or more than one choice can be on.", "use": "filter-chips" },
+    { "text": "People look for a name or a number.", "use": "search-field" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from one word that can be changed to the next." },
+    { "keys": ["Enter", "Space"], "does": "Opens the choices of a word. On a choice, picks it and closes them." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "Moves through the choices, and around at the ends." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last choice." },
+    { "keys": ["Escape"], "does": "Closes the choices and keeps the word." }
+  ],
+  "readers": [
+    "It is a group with your `label` as its name. Each word is a button that says what it is for: Status: late.",
+    "After every change the number of matches is read, such as 3 matches.",
+    "The choices open as a list box with focus on the current one. After Start over, focus goes to the last word."
+  ],
+  "motion": [
+    "A word grows into its choices in about half a second, and the choice travels back into the sentence.",
+    "The number at the start rolls to the new count.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "The sentence wraps like any text, and its size goes from 32 down to 22 pixels in a narrow place.",
+    "The choices are 300 pixels wide and never wider than the screen."
+  ],
+  "agents": [
+    "Write the sentence as children, with a `FilterWord` for each part people can change.",
+    "The first entry in `options` must mean no limit, such as any customer. It stays quiet, and every other choice is bright.",
+    "`count` is worked out by you. Take care that the sentence also reads well for one match.",
+    "Pass a comma or full stop through `after`, so it stays on the line of the word.",
+    "Pass `onClear` only while something is set."
+  ],
+  "related": ["filter-chips", "search-field", "table"]
+}

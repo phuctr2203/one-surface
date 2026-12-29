@@ -1,0 +1,39 @@
+{
+  "when": [
+    "The storage of a team, split into photos, videos, and documents.",
+    "A monthly limit where people ask what takes the most and what they can clear."
+  ],
+  "not": [
+    { "text": "There is only one amount.", "use": "gauge" },
+    { "text": "There is no limit, only parts that add up.", "use": "share-bar" },
+    { "text": "There are many parts of very different sizes.", "use": "treemap" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the list of parts, and the bar shows the one that has focus." },
+    { "keys": ["Enter", "Space"], "does": "Opens a part and shows what it is made of." },
+    { "keys": ["Escape"], "does": "Goes back to all parts." }
+  ],
+  "readers": [
+    "The bar is hidden from readers. The list below it says the same: each part is a button with its name and amount.",
+    "Opening a part puts focus on Back to all. Going back puts it on the part again.",
+    "A table that only readers see has all parts, what they are made of, and what is left."
+  ],
+  "motion": [
+    "A part grows until it fills the bar in about half a second, and then shows its own parts.",
+    "The list below fades over in 300 milliseconds.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "Names stand on the bar only where they fit. The list below always has all of them.",
+    "Room for the longest list is kept from the start, so nothing below moves.",
+    "The bar can be pressed by finger too, but the rows are the larger target."
+  ],
+  "agents": [
+    "`parts` stand in the order you pass them. Put the largest first.",
+    "What a part is made of should add up to its `value`. That isn't checked.",
+    "Every `name` must differ from the others on its level.",
+    "`note` says when it runs out: Full around February 12. More than `limit` is handled by itself.",
+    "`detail` is a sentence for the open part, such as what can be cleared."
+  ],
+  "related": ["gauge", "share-bar", "progress", "treemap"]
+}

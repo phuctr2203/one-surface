@@ -1,0 +1,39 @@
+{
+  "when": [
+    "Revenue by day this month, against the month before.",
+    "How long a page took to load over the last 48 hours."
+  ],
+  "not": [
+    { "text": "The amounts are separate, such as one total for each month.", "use": "bar-chart" },
+    { "text": "There are hundreds of points people want to look into.", "use": "zoom-chart" },
+    { "text": "It is a small line inside a row or a sentence.", "use": "sparkline" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the chart, and the headline becomes the reading." },
+    { "keys": ["Arrow right", "Arrow up"], "does": "The next point." },
+    { "keys": ["Arrow left", "Arrow down"], "does": "The point before." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last point." }
+  ],
+  "readers": [
+    "The chart is read like a slider: each point says its label and value, and the value of the period before.",
+    "The same numbers are there as a table that only readers see.",
+    "The lines and the numbers at the side are hidden from readers."
+  ],
+  "motion": [
+    "The line is drawn from left to right in 700 milliseconds when it appears.",
+    "While people point, the bright part follows and the digits of the headline roll quickly.",
+    "With reduced motion the line and the reading are there at once."
+  ],
+  "small": [
+    "It fills the width of its place. At most four labels stand along the bottom.",
+    "A finger pulled sideways reads the points, and up or down scrolls the page. The reading stays after letting go."
+  ],
+  "agents": [
+    "`points` go from oldest to newest. Use `null` for a time without data, not 0. The line then has a gap.",
+    "`headline` is the number at rest, such as the total. Without it the latest value stands there.",
+    "To compare, give each point `before` and pass `names`, such as `[\"December\", \"November\"]`.",
+    "Pass `format` for money and a shorter `tick` for the side: $20k.",
+    "The side starts at zero. Only use `close` for small changes in a big number."
+  ],
+  "related": ["bar-chart", "zoom-chart", "sparkline", "stacked-area"]
+}

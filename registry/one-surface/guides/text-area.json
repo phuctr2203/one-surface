@@ -1,0 +1,34 @@
+{
+  "when": [
+    "A message to support, or a note on an order.",
+    "A short text with a limit, such as a bio of 120 letters."
+  ],
+  "not": [
+    { "text": "People need bold text, lists, or links.", "use": "rich-text-editor" },
+    { "text": "A comment should reach people by name.", "use": "mention-field" },
+    { "text": "It is only a few words.", "use": "text-field" }
+  ],
+  "keys": [
+    { "keys": ["Enter"], "does": "Starts a new line. It doesn't send the form." },
+    { "keys": ["Tab"], "does": "Leaves the field." }
+  ],
+  "readers": [
+    "The label is the name of the field, and the hint or the countdown belongs to it.",
+    "The countdown isn't read after every letter. An error is read when it appears."
+  ],
+  "motion": [
+    "The field grows with the text, line by line, without an animation.",
+    "It changes its color in 200 milliseconds when you enter it, or at once with reduced motion."
+  ],
+  "small": [
+    "It fills the width of its place. At 288 pixels of height it stops growing and scrolls inside.",
+    "Safari before 26.2 and Firefox before 152 can't grow it. There it keeps its height and scrolls."
+  ],
+  "agents": [
+    "`rows` is the height it starts with, 3 unless you change it.",
+    "With `maxLength` the browser stops at the limit. The countdown takes the place of the hint when 20 letters or a tenth are left, whichever is more.",
+    "`onChange` is the browser's event. Read `e.target.value`.",
+    "Put rules people need all the time into `label` or the page, because the countdown and an error hide the `hint`."
+  ],
+  "related": ["text-field", "rich-text-editor", "mention-field"]
+}

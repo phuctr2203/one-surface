@@ -1,0 +1,31 @@
+{
+  "when": [
+    "A help page with all shortcuts, where keys go down when people try them.",
+    "A small hint beside an action that has a shortcut, such as search."
+  ],
+  "not": [
+    { "text": "People should choose their own keys.", "use": "shortcut-field" },
+    { "text": "The shortcut belongs to an entry in a menu. Use its `hint`.", "use": "action-menu" }
+  ],
+  "keys": [],
+  "readers": [
+    "The keys are read as words, such as Ctrl K. The drawings of the keys are hidden.",
+    "That a key goes down is only shown and isn't read."
+  ],
+  "motion": [
+    "A key goes down by 2 pixels, or 4 when it is large, while the real key is held, and comes back in a quarter of a second.",
+    "When the whole combination is held, the keys light up and join into one.",
+    "With reduced motion they change at once."
+  ],
+  "small": [
+    "Phones have no such keys, so leave the hint out there.",
+    "Small keys are 28 pixels high and fit in a line of text. Large ones are 56."
+  ],
+  "agents": [
+    "It only shows the keys. Listening for the shortcut in your app is your work.",
+    "Write `keys` as `mod+K`. `mod` is Ctrl, or Command on a Mac, and it finds out by itself.",
+    "A page made on a server first shows Ctrl and changes on a Mac when it is loaded. Pass `mac` if you know better.",
+    "Say what the shortcut does in the text beside it. The keys alone don't tell."
+  ],
+  "related": ["shortcut-field", "command-search", "action-menu"]
+}

@@ -1,0 +1,38 @@
+{
+  "when": [
+    "The last 14 days beside each product in a list.",
+    "A sentence that names a number and shows in the same line how it moved."
+  ],
+  "not": [
+    { "text": "People study it, and need a scale.", "use": "line-chart" },
+    { "text": "The bars are runs that worked or failed.", "use": "run-history" },
+    { "text": "Only the number matters.", "use": "rolling-number" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the drawing, and the number becomes the reading." },
+    { "keys": ["Arrow right", "Arrow up"], "does": "The next point." },
+    { "keys": ["Arrow left", "Arrow down"], "does": "The point before." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last point." }
+  ],
+  "readers": [
+    "The drawing is read like a slider with your `label` as its name. Each point says its label and its value.",
+    "The number beside it is plain text."
+  ],
+  "motion": [
+    "The line is drawn from left to right in 700 milliseconds. Bars grow in 300.",
+    "Touched, the drawing stands up taller in 300 milliseconds and goes back afterwards.",
+    "With reduced motion it is there at once and stands up at once."
+  ],
+  "small": [
+    "The drawing is as wide as about four and a half letters are high, so it fits in any line.",
+    "The part a finger can hit is 44 pixels high, although the drawing is as tall as a word."
+  ],
+  "agents": [
+    "`points` go from oldest to newest, each with a `label` and a `value`.",
+    "Pass `end` in lists and tables, so the drawings and numbers line up from row to row.",
+    "`note` is the word after the number at rest, such as today.",
+    "With one point only the number is shown, and with none it says None yet.",
+    "Every drawing is a stop for the Tab key. Think about that before you put one into a hundred rows."
+  ],
+  "related": ["line-chart", "run-history", "data-row", "table"]
+}

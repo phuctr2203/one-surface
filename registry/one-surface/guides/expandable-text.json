@@ -1,0 +1,36 @@
+{
+  "when": [
+    "A list of reviews, where one long one would push away all the others.",
+    "The description of a product or a place, above things that people came for."
+  ],
+  "not": [
+    { "text": "Everyone must read all of it, such as a warning or what a contract says. Show the whole text." },
+    { "text": "The part has a title of its own.", "use": "expandable" },
+    { "text": "It is a whole story with a picture.", "use": "growing-card" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the word more, right after the last word that is shown." },
+    { "keys": ["Enter", "Space"], "does": "Opens the text, or closes it again. The focus stays on that word." }
+  ],
+  "readers": [
+    "The word more is a button that says whether the text is open.",
+    "Until it is open, a screen reader finds only the lines that everyone sees.",
+    "Opening is not read aloud by itself. The rest stands right before the button, so people go back to read it."
+  ],
+  "motion": [
+    "It opens by height in 480 milliseconds, and the new lines light up one after another.",
+    "It closes in 380 milliseconds. With reduced motion both happen at once."
+  ],
+  "small": [
+    "It counts the lines as they really wrap, so a phone shows the same number of lines and fewer words.",
+    "When the width changes, it counts again."
+  ],
+  "agents": [
+    "`children` is plain text only. Line breaks are kept, but there are no links or bold words.",
+    "`lines` is how many show at first, 4 unless you change it. A text with one line more is shown in full.",
+    "Set size and color through `className`. The last lines get paler from there.",
+    "For another language pass `more` and `less` as one short word each.",
+    "Put what matters most into the first sentence."
+  ],
+  "related": ["expandable", "growing-card", "detail-panel", "scroll-area"]
+}

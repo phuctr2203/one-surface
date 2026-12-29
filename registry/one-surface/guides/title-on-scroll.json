@@ -1,0 +1,34 @@
+{
+  "when": [
+    "A long list of invoices, where the title and New invoice should stay in reach.",
+    "An article or a document that people read far down and want to know which one it is."
+  ],
+  "not": [
+    { "text": "The page is short and hardly scrolls.", "use": "page-header" },
+    { "text": "The title is also the way to other pages, or can be renamed.", "use": "page-header" },
+    { "text": "People want to see which part of the text they are in.", "use": "page-outline" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to what stands before the title, to the actions, and into the page. The title adds no keys." }
+  ],
+  "readers": [
+    "There is one title the whole way, and it is the first heading of the page. It is never read twice.",
+    "What you put in `start` and `actions` comes before the title when somebody goes through the page."
+  ],
+  "motion": [
+    "The title gets smaller exactly as far as people scroll, until it stands in the bar. It has no time of its own.",
+    "With reduced motion it stays large, and changes in one step when it reaches the bar."
+  ],
+  "small": [
+    "The bar is 72 pixels high on every screen, so keep what stands in it short on a phone.",
+    "The large title gets smaller on narrow places too."
+  ],
+  "agents": [
+    "Wrap the whole page in it. The title sticks to the top only as long as `children` go on.",
+    "It brings the `h1`, so don't add another one.",
+    "Set `top` to the height of a `TopBar` that already sits there.",
+    "`actions` holds the one main button. `start` is for a way back, such as an arrow.",
+    "`detail` is one line about how things are now. It scrolls away with the page."
+  ],
+  "related": ["page-header", "top-bar", "page-outline", "breadcrumbs"]
+}

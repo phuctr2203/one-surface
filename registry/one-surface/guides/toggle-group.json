@@ -1,0 +1,36 @@
+{
+  "when": [
+    "Bold, italic, and underline in a small toolbar, where all three can be on together.",
+    "A few short filters above a list, such as Paid, Open, and Late, that can be combined."
+  ],
+  "not": [
+    { "text": "Exactly one of them is on at a time.", "use": "segmented-control" },
+    { "text": "It is a form with a save button, and each choice needs a sentence.", "use": "checkbox" },
+    { "text": "There are more than about five, or the names are long.", "use": "multi-select" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the next choice. Every choice is a stop." },
+    { "keys": ["Enter", "Space"], "does": "Turns the choice on or off." }
+  ],
+  "readers": [
+    "It is a group with your `label` as its name.",
+    "Each choice is a button that says whether it is pressed.",
+    "A choice with only an icon is called by its `label`."
+  ],
+  "motion": [
+    "A choice opens or closes in 350 milliseconds. Two neighbours that are on flow together into one shape.",
+    "To name an icon, the group grows by one line after a short wait. Nothing around it moves.",
+    "With reduced motion everything changes at once."
+  ],
+  "small": [
+    "On touch the names of icons don't appear. Use icons people know, or words.",
+    "The choices stay in one row and don't wrap, so keep them few and short."
+  ],
+  "agents": [
+    "`value` is a list of the values that are on. `onChange` gets the whole new list, not only what changed.",
+    "The list is in the order people pressed, not in the order of `options`. Sort it if that matters.",
+    "Use `defaultValue` instead of `value` when the group may look after itself.",
+    "Put the most likely neighbours next to each other, since they join when both are on."
+  ],
+  "related": ["segmented-control", "button-group", "filter-chips", "multi-select"]
+}

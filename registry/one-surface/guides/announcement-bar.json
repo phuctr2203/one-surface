@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A new feature that most customers will want to try once.",
+    "A change of prices or opening hours that is true for everyone from a certain day."
+  ],
+  "not": [
+    { "text": "Something is broken, or people must do something.", "use": "page-message" },
+    { "text": "The news is only for this one person.", "use": "notification-list" },
+    { "text": "There are several pieces of news at once. A bar holds one." }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the news, and then to the button that closes it for good." },
+    { "keys": ["Enter", "Space"], "does": "Opens the story, or presses the button in focus." },
+    { "keys": ["Escape"], "does": "Makes the open story one line again." }
+  ],
+  "readers": [
+    "It is a part of the page called News. The line is a button that opens the story.",
+    "The open story starts with focus on Back to one line.",
+    "When it is closed for good, focus stays at the top of the page where it was."
+  ],
+  "motion": [
+    "The line grows into the story in about half a second, and the title gets larger on the way.",
+    "When people close it for good, it folds away by height in 380 milliseconds.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "A long title is cut off in the line and shown in full in the story.",
+    "The open story covers the page below it, so nothing jumps. From 768 pixels on, its title is much larger."
+  ],
+  "agents": [
+    "Set `rememberAs` to a new name for every piece of news. Without it, a closed bar is back on the next page.",
+    "`title` must make sense without the rest. Write what is new, not Big news.",
+    "`children` is two or three sentences. Longer things belong on the page behind `action`.",
+    "Put it above the top bar, once for the whole site."
+  ],
+  "related": ["page-message", "top-bar", "cookie-choice", "notification-list"]
+}

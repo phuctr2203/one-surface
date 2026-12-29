@@ -1,0 +1,37 @@
+{
+  "when": [
+    "The page where people come in, with a code by mail and without a password to remember.",
+    "The same page for a product that has passwords, with other ways in below, such as Google."
+  ],
+  "not": [
+    { "text": "People should leave an address for news and not get an account.", "use": "newsletter" },
+    { "text": "You only need to ask for a code in the middle of something else.", "use": "code-field" },
+    { "text": "Creating the account takes several questions.", "use": "step-form" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the email to the password, the button to show it, and the ways in below." },
+    { "keys": ["Enter"], "does": "In a field, goes on to the next step or signs in." },
+    { "keys": ["Numbers"], "does": "Fill the code. The last one checks it by itself." }
+  ],
+  "readers": [
+    "When the code is asked for, focus goes straight into its field, which has the name Code.",
+    "A mistake is read at once, and focus goes to the field that needs fixing. When no answer came back, that is read by itself, and what was typed stays.",
+    "Checking and Sending are read aloud while they run, and so is that a new code was sent. Focus then goes to the code."
+  ],
+  "motion": [
+    "The next question comes up by 12 pixels and fades in within 400 milliseconds.",
+    "With reduced motion it is there at once."
+  ],
+  "small": [
+    "It is at most 384 pixels wide and fills a phone. The buttons take the full width.",
+    "Phones offer the code from a message by themselves and show the keyboard with numbers."
+  ],
+  "agents": [
+    "Pass `onSendCode` with `onCode`, or only `onPassword`. With `onPassword` the code is not used. With neither, only the buttons from `others` show, for a product that people enter with GitHub or Google alone.",
+    "Each of them returns a promise. Resolve with nothing when it worked, or with one sentence that says what is wrong. Reject only when no answer came back.",
+    "When it worked, nothing else happens here. Go to the next page yourself at the end of `onCode` or `onPassword`.",
+    "The page tells people that a code works for ten minutes. Make that true on your server.",
+    "Don't say whether an email has an account. That helps people who guess."
+  ],
+  "related": ["code-field", "password-field", "newsletter", "text-field"]
+}

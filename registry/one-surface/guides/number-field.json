@@ -1,0 +1,38 @@
+{
+  "when": [
+    "The number of seats in a plan, or how many copies to print.",
+    "Days until a reminder, where people try one more or one less."
+  ],
+  "not": [
+    { "text": "It is an amount of money.", "use": "money-field" },
+    { "text": "Only roughly where in a range matters.", "use": "slider" },
+    { "text": "The number stands in a line of text or a tight settings row.", "use": "drag-number" }
+  ],
+  "keys": [
+    { "keys": ["Arrow up", "Arrow down"], "does": "One step more or less." },
+    { "keys": ["Page up", "Page down"], "does": "Ten steps more or less." },
+    { "keys": ["Enter"], "does": "Takes what was typed, moved to the nearest limit if it is outside." },
+    { "keys": ["Tab"], "does": "Takes what was typed and goes on. The plus and minus buttons are left out, because the arrow keys do the same." }
+  ],
+  "readers": [
+    "It is a number field with its value, limits, and unit.",
+    "The buttons are called Increase and Decrease with the label, and can be pressed by a screen reader or by voice.",
+    "An error is read when it appears."
+  ],
+  "motion": [
+    "The number hops 9 pixels in 160 milliseconds when it is nudged.",
+    "Holding a button goes on after half a second, about fourteen steps a second, until you let go or reach the limit.",
+    "With reduced motion the number just changes."
+  ],
+  "small": [
+    "Phones show the number keyboard. With a `min` below zero they show the whole keyboard, because the number keys of an iPhone have no minus.",
+    "The buttons are 44 by 44 pixels, and pressing them by finger doesn't open the keyboard."
+  ],
+  "agents": [
+    "`value` is a number and has to be kept by you. `onChange` gets a number too, never text.",
+    "Set `min` and `max`. Without them there is no limit, and a count can go below zero.",
+    "`step` also decides how many decimals are shown: 0.25 shows two.",
+    "`onChange` comes when people nudge or leave the field, not while they type."
+  ],
+  "related": ["drag-number", "slider", "money-field", "ruler-slider"]
+}

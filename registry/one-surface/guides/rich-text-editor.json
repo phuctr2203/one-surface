@@ -1,0 +1,39 @@
+{
+  "when": [
+    "A message to customers that needs a list and a link.",
+    "The description of a product or a job, written by people who don't know Markdown."
+  ],
+  "not": [
+    { "text": "Plain words are enough.", "use": "text-area" },
+    { "text": "It is a comment that should reach people by name.", "use": "mention-field" },
+    { "text": "It is only a name or a title on the page.", "use": "inline-edit" }
+  ],
+  "keys": [
+    { "keys": ["Ctrl B", "Ctrl I"], "does": "Bold or italic, by the browser itself. On a Mac use Command." },
+    { "keys": ["Ctrl K"], "does": "Opens the field for a link. On a Mac use Command." },
+    { "keys": ["Enter"], "does": "Starts a new paragraph. In an empty line of a quote, leaves the quote. In the link field, saves the link." },
+    { "keys": ["Escape"], "does": "Closes the link field and goes back to the text." },
+    { "keys": ["Tab"], "does": "Goes from the text to the tools. Every tool is a stop." }
+  ],
+  "readers": [
+    "The text is a field with several lines and your `label` as its name.",
+    "The tools are two groups, Words and Paragraph. Each one says whether it is on where the cursor stands.",
+    "An address that isn't one is read at once, with an example. The placeholder is hidden from readers."
+  ],
+  "motion": [
+    "The link tool grows into a field for the address in 420 milliseconds, and back again.",
+    "A wrong address shakes shortly.",
+    "With reduced motion the field opens at once and nothing shakes."
+  ],
+  "small": [
+    "The tools go onto a second line when there is no room.",
+    "The text starts at 144 pixels of height and grows as people write."
+  ],
+  "agents": [
+    "`defaultValue` is only read at the start. To show another text, give the piece a new `key`.",
+    "`onChange` gets clean HTML, or empty text when there are no words. Clean it on your server too.",
+    "It keeps paragraphs, one size of heading, quotes, lists, bold, italic, and links. Pictures and tables that are pasted lose their form.",
+    "Put the exported `WRITING` classes on the box that shows the saved text, so it looks the same."
+  ],
+  "related": ["text-area", "mention-field", "toggle-group"]
+}

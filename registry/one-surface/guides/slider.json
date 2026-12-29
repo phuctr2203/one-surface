@@ -1,0 +1,36 @@
+{
+  "when": [
+    "The share of a budget at which people want a warning, such as 80%.",
+    "A setting with a few steps, such as text size, where the stops can be seen."
+  ],
+  "not": [
+    { "text": "The exact number matters, and people know it.", "use": "number-field" },
+    { "text": "It has a lower and an upper end, such as prices from and to.", "use": "range-with-counts" },
+    { "text": "The range is long and people know the unit well, such as weight.", "use": "ruler-slider" }
+  ],
+  "keys": [
+    { "keys": ["Arrow keys"], "does": "One `step` more or less." },
+    { "keys": ["Page up", "Page down"], "does": "A larger jump. The browser decides how far." },
+    { "keys": ["Home", "End"], "does": "Goes to the lowest or highest value." }
+  ],
+  "readers": [
+    "It is the browser's own slider with your `label`. The value is read the way `format` writes it, such as 80%.",
+    "The value above the bar is hidden from readers, so it isn't read twice.",
+    "An error is read when it appears."
+  ],
+  "motion": [
+    "The bar follows the finger without a delay. After a press or a key it moves in a quarter of a second.",
+    "With reduced motion it is there at once."
+  ],
+  "small": [
+    "The bar is 48 pixels high and fills its place, so it can be pulled with a thumb.",
+    "Moving up or down over it scrolls the page."
+  ],
+  "agents": [
+    "`value` is a number that you keep. `onChange` comes on every small move, so wait a little before you save or load.",
+    "Give `format`, or people read a bare number: `(n) => n + \"%\"`.",
+    "Marks for the stops appear when there are ten steps or fewer between `min` and `max`.",
+    "Without `min` and `max` it goes from 0 to 100."
+  ],
+  "related": ["number-field", "stretch-slider", "ruler-slider", "range-with-counts"]
+}

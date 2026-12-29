@@ -1,0 +1,38 @@
+{
+  "when": [
+    "A year of daily sales, where people first see the whole and then look into two weeks.",
+    "Measurements of some months, where a single bad day has to be found."
+  ],
+  "not": [
+    { "text": "There are fewer than about 60 points, so all of them can be read at once.", "use": "line-chart" },
+    { "text": "People should feel on which days something happened, not follow a line.", "use": "activity-heatmap" },
+    { "text": "Several parts add up over time.", "use": "stacked-area" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the chart, then to the first and the last end of the window on the strip." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "On the chart, reads the next point. On an end, moves it by one point." },
+    { "keys": ["Page up", "Page down"], "does": "Moves an end by a twelfth of everything, later or earlier." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last point, or moves the end as far as it can go." }
+  ],
+  "readers": [
+    "The chart is read like a slider: each point in view says its label and value.",
+    "The two ends of the window are sliders too, called start of what is shown and end of what is shown.",
+    "A table that only readers see has every point, also those out of view."
+  ],
+  "motion": [
+    "The line stretches to the new part in about half a second, and the numbers at the side follow.",
+    "While the strip is pulled, the chart follows at once.",
+    "With reduced motion the new part is there at once."
+  ],
+  "small": [
+    "The ends of the window can be held within 44 pixels by finger.",
+    "A pull sideways on the strip chooses a part, and up or down scrolls the page."
+  ],
+  "agents": [
+    "`points` go from oldest to newest. `start` takes two places in that list, `[300, 357]`, and not dates.",
+    "`summary` says what the headline is for the part in view: `total`, `average` or `latest`. Don't add up prices or temperatures.",
+    "`note` only stands there while everything is in view.",
+    "`least` is the fewest points the window can hold, 7 unless you change it."
+  ],
+  "related": ["line-chart", "activity-heatmap", "stacked-area"]
+}

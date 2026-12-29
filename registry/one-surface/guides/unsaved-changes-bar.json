@@ -1,0 +1,36 @@
+{
+  "when": [
+    "A settings page with ten or more fields, where the save button would be far below what was changed.",
+    "The page of a customer or a product, where people change a few things and want to take them all back."
+  ],
+  "not": [
+    { "text": "The form is sent once, such as an order. A normal button at the end is clearer.", "use": "button" },
+    { "text": "Every change takes effect at once.", "use": "switch" },
+    { "text": "Only one line is changed at a time.", "use": "inline-edit" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Saves, tries again, goes to the first wrong field, or undoes everything, as the button in focus says." },
+    { "keys": ["Tab"], "does": "Goes from the save button to Undo all." }
+  ],
+  "readers": [
+    "The number of changes, the fields to fix, and a failure are read aloud when they change. So is Saved.",
+    "The button changes its name with the state: Save, Saving, Saved, Show me, or Try again.",
+    "Show me puts the focus into the first field that needs fixing. After Undo all, focus stays on the bar."
+  ],
+  "motion": [
+    "The bar grows out of the button in 450 milliseconds, and shrinks back once nothing is left to save.",
+    "Saved stays for about 2 seconds. With reduced motion the bar is there and gone at once."
+  ],
+  "small": [
+    "It stays 16 pixels above the lower edge of the screen while there are changes, and takes the full width.",
+    "When it would cover the field people are in, the page scrolls a little."
+  ],
+  "agents": [
+    "Count `changes` yourself: how many values differ from what was saved. With 0 the button can't be pressed.",
+    "Put it last inside the `form`. With `errors`, the button looks there for the first field with `aria-invalid`.",
+    "`onSave` must return a promise. When it worked, set the saved values to the new ones, so `changes` goes to 0.",
+    "`onUndo` puts back all saved values at once, without asking.",
+    "It is not a submit button. If Enter in a field should save, handle that in the `form`."
+  ],
+  "related": ["settings", "switch", "inline-edit", "page-message"]
+}

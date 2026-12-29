@@ -1,0 +1,31 @@
+{
+  "when": [
+    "An assistant that reads some files before it answers, and says which.",
+    "A search over a lot of data that takes two to ten seconds."
+  ],
+  "not": [
+    { "text": "You know how much is done.", "use": "progress" },
+    { "text": "A part of the page loads for the first time.", "use": "loading" },
+    { "text": "The wait belongs to a button that was pressed.", "use": "button" }
+  ],
+  "keys": [],
+  "readers": [
+    "What is being done is read aloud when it appears, and what came of it when the words change.",
+    "The walking light is a copy of the letters and is hidden."
+  ],
+  "motion": [
+    "Light walks through the letters, one every 75 milliseconds, as long as the work goes on.",
+    "At the end the letters travel into the result in about half a second.",
+    "With reduced motion there is no light. The words alone say what is going on."
+  ],
+  "small": [
+    "It stays on one line. Keep the words to about 30 letters for a phone."
+  ],
+  "agents": [
+    "Change `children` and `working` together: Reading 14 invoices while it works, then Two invoices are late.",
+    "Say what is really being done. Don't go through made up steps.",
+    "Always end it, also after a failure. Then the words say what went wrong and what to do.",
+    "Keep the same element from start to end, or the letters can't become the result."
+  ],
+  "related": ["progress", "loading", "text-morph", "status-label"]
+}

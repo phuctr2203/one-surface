@@ -1,0 +1,38 @@
+{
+  "when": [
+    "What somebody may do in a workspace: view, edit, or manage.",
+    "One of a few languages or currencies in a settings form."
+  ],
+  "not": [
+    { "text": "There are only two or three choices. Show them all.", "use": "radio-group" },
+    { "text": "There are more than ten, and people know the name they look for.", "use": "search-select" },
+    { "text": "People may choose several.", "use": "multi-select" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the list. On an option, picks it and closes the list." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "Moves through the options, and around at the ends." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last option." },
+    { "keys": ["Escape"], "does": "Closes the list and keeps the old choice." }
+  ],
+  "readers": [
+    "The closed field is a button that says the label and the choice, such as Access: Can edit. The hint and the error belong to it.",
+    "The open list is a list box. Focus is on the current choice, and the options say which one is selected.",
+    "After picking, focus is back on the field."
+  ],
+  "motion": [
+    "The field grows into the list in about half a second, and the choice travels to its row and back.",
+    "With reduced motion the list is there at once."
+  ],
+  "small": [
+    "The list is as wide as the field or a little wider, and never wider than the screen.",
+    "It is 316 pixels high at most and scrolls inside. Every option is 48 pixels high.",
+    "It is the same list on a phone. The phone's own wheel doesn't open."
+  ],
+  "agents": [
+    "`options` can be plain words, or `{ value, label }` when what you save differs from what people read.",
+    "It isn't a field of the browser, so a form that sends itself leaves it out. Keep `value` in your state.",
+    "Typing a letter doesn't jump to an option. Keep the list short and in an order people expect.",
+    "`placeholder` is what stands there while nothing is chosen. Don't add an empty option for that."
+  ],
+  "related": ["radio-group", "search-select", "multi-select", "action-menu"]
+}

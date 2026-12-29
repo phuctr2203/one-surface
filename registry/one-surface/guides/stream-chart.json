@@ -1,0 +1,38 @@
+{
+  "when": [
+    "What people ask support about, month by month, when one topic slowly takes over.",
+    "Which kinds of music were heard over ten years, for a page that tells a story."
+  ],
+  "not": [
+    { "text": "The total matters, or people want to read amounts from the drawing.", "use": "stacked-area" },
+    { "text": "It is only one moment.", "use": "share-bar" },
+    { "text": "Only two moments are compared.", "use": "slope-chart" }
+  ],
+  "keys": [
+    { "keys": ["Arrow left", "Arrow right"], "does": "Goes back or on in time." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Goes to the next or previous band." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last moment of that band." },
+    { "keys": ["Enter", "Space"], "does": "Straightens the band, or lets it flow again." },
+    { "keys": ["Escape"], "does": "Lets all bands flow again." }
+  ],
+  "readers": [
+    "It is read like a slider: part, moment, share, and amount, such as Delivery, Dec: 45%, 690.",
+    "The same numbers are there as a table that only readers see. The names in the bands are hidden from readers."
+  ],
+  "motion": [
+    "The stream opens from left to right in 900 milliseconds.",
+    "A pressed band straightens in 640 milliseconds. The others make room, and the names glide to their new places.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "A name stands in its band only where it fits, from 30 down to 15 pixels. In a narrow place some are missing until people press the band.",
+    "By finger, a press reads that spot and straightens the band."
+  ],
+  "agents": [
+    "Each part has one value for each entry in `labels`. Pass amounts, because the shares are worked out.",
+    "There is no scale, so people can't read a total. Don't use it when that is the question.",
+    "At rest the line below says to press a band. If you pass `note`, say that yourself.",
+    "Keep names short, one or two words, so they fit inside."
+  ],
+  "related": ["stacked-area", "share-bar", "slope-chart"]
+}

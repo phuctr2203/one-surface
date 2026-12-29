@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A page or a panel behind the bell, with payments, invites, and comments of the last days.",
+    "News where some need an answer right there, such as an invite to accept."
+  ],
+  "not": [
+    { "text": "It is the history of one order or one document.", "use": "timeline" },
+    { "text": "Something is wrong right now and everyone on the page should know.", "use": "page-message" },
+    { "text": "It is one piece of news for all visitors.", "use": "announcement-bar" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to Mark all as read, to every row that can be opened, and to its buttons." },
+    { "keys": ["Enter", "Space"], "does": "Opens the row, or does what the button in focus says." }
+  ],
+  "readers": [
+    "The top says how many are new, and every day is a part of the page with its own heading.",
+    "A new one starts with the word New, so it doesn't depend on being bright.",
+    "Done is read aloud and a failure is read at once. When a button goes away, the keyboard stays in the list."
+  ],
+  "motion": [
+    "Mark all as read is one wave that runs down the list, 900 pixels in a second.",
+    "A single one gets quiet in about a fifth of a second.",
+    "With reduced motion all of them are quiet at once."
+  ],
+  "small": [
+    "Under 672 pixels the name of the day stands above its rows. On wider places it stands to the left.",
+    "Long texts and the buttons of a row wrap, so nothing is cut off."
+  ],
+  "agents": [
+    "Give `notices` with the newest first, and set `unread` to false for the ids that `onRead` gives you.",
+    "`text` goes on from the name in `from`, such as paid invoice 4817.",
+    "One or two `actions` for each, and `onSelect` must return a promise. Throw when it failed. The row says that nothing was changed.",
+    "Use `tone` set to `alert` only when somebody has to do something about it.",
+    "Leave `onOpen` out when there is nothing to open. The rows are plain text then."
+  ],
+  "related": ["timeline", "page-message", "announcement-bar", "status-label"]
+}

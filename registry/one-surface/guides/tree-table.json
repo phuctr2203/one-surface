@@ -1,0 +1,35 @@
+{
+  "when": [
+    "The spending of a company, by department and then by what it went to.",
+    "A bill people want to understand, from the total down to single items."
+  ],
+  "not": [
+    { "text": "No row holds others, or people want to sort.", "use": "table" },
+    { "text": "The rows are files or pages without amounts.", "use": "tree-view" },
+    { "text": "The sizes should be seen at one glance, not read.", "use": "treemap" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the next row that has parts." },
+    { "keys": ["Enter", "Space"], "does": "Opens or closes the row." }
+  ],
+  "readers": [
+    "It is a table with your `label` as its name. Each row has its name and one amount for each column.",
+    "A row with parts is a button that says whether it is open.",
+    "The lines under the rows are hidden from readers. They only draw the share."
+  ],
+  "motion": [
+    "The parts come out from under their heading in half a second, one shortly after the other, and their lines grow.",
+    "With reduced motion they are there at once."
+  ],
+  "small": [
+    "Below 576 pixels of width only the first column stays at the right. The other amounts move under the name.",
+    "Readers still get every column as a cell of its own."
+  ],
+  "agents": [
+    "Give `amounts` only to rows without `parts`. What you write on a row with parts is ignored, because the sum is worked out.",
+    "It can only add up. Don't use it for percentages or averages.",
+    "The first column leads: the line under a row is its share of that amount.",
+    "Each `id` must be different in the whole table. Pass `format` for each column, and `total` for a last line."
+  ],
+  "related": ["table", "tree-view", "treemap", "usage-meter"]
+}

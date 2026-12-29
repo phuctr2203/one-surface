@@ -1,0 +1,40 @@
+{
+  "when": [
+    "The first and last day of a holiday in a request.",
+    "The days a report covers, picked once at the top of the page."
+  ],
+  "not": [
+    { "text": "It is only one day.", "use": "date-picker" },
+    { "text": "People mostly pick last week or last month. Offer those as choices.", "use": "segmented-control" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the calendar. On a day, picks the first day, and the second time the last one." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "One day back or on." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "One week back or on." },
+    { "keys": ["Home", "End"], "does": "First or last day of the week." },
+    { "keys": ["Page up", "Page down"], "does": "One month back or on." },
+    { "keys": ["Shift Page up", "Shift Page down"], "does": "One year back or on." },
+    { "keys": ["Escape"], "does": "Closes the calendar and keeps the old days." }
+  ],
+  "readers": [
+    "The closed field is a button that says the label and both days in words.",
+    "After the first day it says: Now pick the last day.",
+    "Every day has its full name, and the days in the range are marked as pressed."
+  ],
+  "motion": [
+    "The field grows into the calendar in about half a second, and both days travel to their places.",
+    "The days between fill in as you point or move with the keys. A new month slides in from its side in 240 milliseconds.",
+    "With reduced motion everything changes at once."
+  ],
+  "small": [
+    "The calendar shows one month at every width, 332 pixels wide or less.",
+    "By finger the days between fill in after the second press, because a finger can't point first."
+  ],
+  "agents": [
+    "`value` is `{ start, end }` with days as text such as `2026-12-29`. Both days count.",
+    "`onChange` comes once, after the second day. The order in which people press doesn't matter.",
+    "Days that `isOff` blocks can't be the first or last day, but a range can run over them. Check that yourself.",
+    "There is no longest range. If you need one, say it in `hint` and check it in `onChange`."
+  ],
+  "related": ["date-picker", "event-calendar", "filter-bar"]
+}

@@ -1,0 +1,38 @@
+{
+  "when": [
+    "An example in a guide, with a tab for each file.",
+    "A change to explain, as two files called Before and After."
+  ],
+  "not": [
+    { "text": "It is one command or key people only copy.", "use": "copy-button" },
+    { "text": "It is data people search and read.", "use": "json-viewer" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from the files to Copy, the code, and the button that shows all lines." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "On the files, goes to the next one and shows it." },
+    { "keys": ["Home", "End"], "does": "On the files, goes to the first or last one." },
+    { "keys": ["Enter", "Space"], "does": "Copies the code, or shows all lines." }
+  ],
+  "readers": [
+    "Several files are tabs, and the code belongs to the chosen one. One file is a part of the page with the file name.",
+    "The copy button is called Copy and the file name, and Copied is read aloud.",
+    "Line numbers are hidden from readers. Lines you point at with `marks` look different but aren't read differently."
+  ],
+  "motion": [
+    "Lines that two files share travel to their new place in about half a second. New ones fade in.",
+    "Long code opens in place in about half a second.",
+    "With reduced motion both happen at once."
+  ],
+  "small": [
+    "Long lines don't wrap. The code scrolls sideways, and so do the files when there are many.",
+    "The code can take the keyboard's focus, so it can be scrolled without a mouse too."
+  ],
+  "agents": [
+    "`files` is always a list, also for one file. Pass `code` as text. It is never read as HTML.",
+    "The ending of `name` picks the colors: tsx, css, json, md, sh, or the name Terminal. Otherwise pass `lang`.",
+    "`marks` are line numbers such as `3-5,8`, counted from 1.",
+    "More than `max` lines, 16 unless you change it, are folded behind a button.",
+    "Copying takes the whole file, also when only a part is in view."
+  ],
+  "related": ["copy-button", "json-viewer", "tabs"]
+}

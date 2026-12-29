@@ -1,0 +1,30 @@
+{
+  "when": [
+    "Sales by country, where people ask which one is the largest.",
+    "Visits by page, with one page that this report is about."
+  ],
+  "not": [
+    { "text": "The parts add up to everything, and their share matters.", "use": "share-bar" },
+    { "text": "The bars follow each other in time.", "use": "bar-chart" },
+    { "text": "There are parts inside parts.", "use": "treemap" }
+  ],
+  "keys": [],
+  "readers": [
+    "It is a list with your `label` as its name. Every row is read as its name and its value.",
+    "The bars are only drawn and say nothing extra."
+  ],
+  "motion": [
+    "The bars grow from the left in 700 milliseconds when they appear or change.",
+    "With reduced motion they are there at once."
+  ],
+  "small": [
+    "It fills the width of its place. Name and value share the line above their bar, so nothing gets too narrow."
+  ],
+  "agents": [
+    "It sorts by itself, largest first. The order of `rows` doesn't matter.",
+    "With more than `max` rows, 6 unless you change it, the smallest are added together as others in the last row.",
+    "`highlight` takes the `name` of the one the page is about. Without it the largest is bright.",
+    "Names must differ from each other. Amounts below zero get no bar."
+  ],
+  "related": ["share-bar", "bar-chart", "treemap", "slope-chart"]
+}

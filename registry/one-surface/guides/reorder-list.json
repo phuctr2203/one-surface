@@ -1,0 +1,39 @@
+{
+  "when": [
+    "Bills in the order they should be paid, or tasks in the order somebody will do them.",
+    "The questions of a form or the pages of a menu that people put together themselves."
+  ],
+  "not": [
+    { "text": "The order comes from a date, a name, or an amount. Let people sort by it.", "use": "table" },
+    { "text": "There are more than about 30 rows. Moving one from the end to the top takes too long." },
+    { "text": "The things sit inside each other, such as folders.", "use": "tree-view" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from handle to handle. Leaving a picked up row puts it back." },
+    { "keys": ["Space", "Enter"], "does": "Picks the row up, and puts it down in its new place." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Moves the picked up row by one place." },
+    { "keys": ["Home", "End"], "does": "Moves the picked up row to the top or the end." },
+    { "keys": ["Escape"], "does": "Puts the row back where it was." }
+  ],
+  "readers": [
+    "Every handle says Move and the name of the row, and how the keys work.",
+    "Picking up, every new place, and putting down are read aloud, such as Rent is now 2 of 8.",
+    "After moving, focus is still on the handle of the same row."
+  ],
+  "motion": [
+    "The row in your hand follows the finger without delay. The others make room in 420 milliseconds, and the numbers roll.",
+    "With reduced motion the others jump to their places."
+  ],
+  "small": [
+    "Pull a row by its handle at the end. A finger anywhere else scrolls the page.",
+    "Near the upper or lower edge the page scrolls along while you hold a row.",
+    "A long name or detail is cut off at the end of its line."
+  ],
+  "agents": [
+    "`onReorder` gets all ids in the new order. Put `items` in that order right away, or the row jumps back.",
+    "Save in the background after that. If it fails, put the old order back and say so in a `PageMessage`.",
+    "Every `id` must be different and stay the same. `label` is read aloud with every move, so keep it short.",
+    "`label` of the list says what the order means, such as What to pay first."
+  ],
+  "related": ["table", "tree-view", "data-row", "undo-line"]
+}

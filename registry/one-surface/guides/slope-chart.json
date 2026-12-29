@@ -1,0 +1,38 @@
+{
+  "when": [
+    "Sales by country last year and this year, where some went up and others down.",
+    "The places of teams or products before and after a change."
+  ],
+  "not": [
+    { "text": "There are more than two moments.", "use": "line-chart" },
+    { "text": "Only today's amounts matter.", "use": "ranked-bars" },
+    { "text": "They are two pictures of the same thing.", "use": "image-compare" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the chart and reads the bright line." },
+    { "keys": ["Arrow right", "Arrow down"], "does": "The next line, from the largest to the smallest." },
+    { "keys": ["Arrow left", "Arrow up"], "does": "The line before." },
+    { "keys": ["Home", "End"], "does": "Goes to the largest or the smallest." }
+  ],
+  "readers": [
+    "It is read like a slider: the amount now, the name, how much more or less, and its place before and after.",
+    "Both numbers for each name are there as a table that only readers see."
+  ],
+  "motion": [
+    "The lines are drawn from left to right in 900 milliseconds.",
+    "The one people point at is drawn again in about half a second.",
+    "With reduced motion the lines are there at once."
+  ],
+  "small": [
+    "Below 420 pixels of width the amounts at the ends are left out, and only the names stay. The headline still has the amount.",
+    "Each name gets 36% of the width at most and is cut at its end.",
+    "Up or down with a finger scrolls the page. Press a line to read it."
+  ],
+  "agents": [
+    "Every row needs both `before` and `after`. Something new has no before, so say it in the text instead of passing 0.",
+    "`names` are the two moments: `[\"2025\", \"2026\"]`. The change is said with them: more than 2025.",
+    "Without `highlight` the line that changed the most is bright.",
+    "Each `name` must differ. With more than about ten the names get tight."
+  ],
+  "related": ["line-chart", "ranked-bars", "bar-chart"]
+}

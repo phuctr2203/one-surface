@@ -1,0 +1,40 @@
+{
+  "when": [
+    "The place in every app where people look for their profile, their bill, and signing out.",
+    "People who belong to two or more workspaces and change between them now and then."
+  ],
+  "not": [
+    { "text": "The menu is about one thing on the page, such as a file or an order.", "use": "action-menu" },
+    { "text": "It should only show who someone is.", "use": "person" },
+    { "text": "It is a whole page of preferences.", "use": "settings" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens the account, or does what the row in focus says. Links to pages open with Enter." },
+    { "keys": ["Tab"], "does": "Goes through everything in it, also the links. Leaving it closes it." },
+    { "keys": ["Arrow up", "Arrow down"], "does": "Moves through all rows and links, and through the workspaces." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or the last of these rows." },
+    { "keys": ["Escape"], "does": "Closes it from both views and goes back to the picture." }
+  ],
+  "readers": [
+    "With `compact` the button says Your account and the name. Without it, the name and email are read.",
+    "Focus starts on Close. In the workspaces it starts on the one people are in, and that one is marked.",
+    "The theme row says what it will do, such as Switch to the light theme."
+  ],
+  "motion": [
+    "The picture grows into the account in about half a second. Name and email travel up and become the heading.",
+    "Workspaces are a second view of the same surface. The name of the workspace travels between the two.",
+    "With reduced motion every view is there at once."
+  ],
+  "small": [
+    "With `compact` only the picture shows, which fits in the bar of a phone.",
+    "It is never wider than the screen. A long email is cut off, and a long list of workspaces scrolls."
+  ],
+  "agents": [
+    "Return a promise from `onSignOut`. The row shows that it works, and the menu can't be closed meanwhile.",
+    "Reject that promise when signing out failed. The menu then stays open and says that people may still be signed in.",
+    "Switching a workspace shows only with two or more `workspaces` and a `workspace` that is one of them.",
+    "In a bar use `compact` with `align` set to `end`. At the bottom of a sidebar use `side` set to `up`.",
+    "`items` are links to pages. Don't put theme or sign out in there, they come with it."
+  ],
+  "related": ["top-bar", "sidebar", "theme-switch", "action-menu"]
+}

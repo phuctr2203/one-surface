@@ -1,0 +1,41 @@
+{
+  "when": [
+    "A mail or ticket program, where the list and the open message are both needed for hours.",
+    "An editor with files on one side, the text in the middle, and notes on the other side.",
+    "Tables beside a map, when each person wants a different share of the room."
+  ],
+  "not": [
+    { "text": "People look at one thing now and then and come back to the list.", "use": "detail-panel" },
+    { "text": "The two sides are the main menu and the page.", "use": "app-frame" },
+    { "text": "Only one part is needed at a time.", "use": "tabs" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the titles, the panels, and the lines between them." },
+    { "keys": ["Arrow left", "Arrow right"], "does": "On a line, moves it by 24 pixels. Going on past the smallest width closes the panel." },
+    { "keys": ["Shift Arrow left", "Shift Arrow right"], "does": "On a line, moves it by 96 pixels." },
+    { "keys": ["Home", "End"], "does": "On a line, moves it as far left or right as it goes. That can close a panel." },
+    { "keys": ["Enter"], "does": "On a line, closes or opens the panel at the side. On a title it does the same." }
+  ],
+  "readers": [
+    "Every panel is a part of the page with its own name. The line is a separator that says between which two it stands and how wide the first one is.",
+    "The title of a panel that can close is a button, and it says whether the panel is open.",
+    "What is inside a closed panel can't be reached. Its title and `summary` can still be read."
+  ],
+  "motion": [
+    "While you drag, the panels follow without delay.",
+    "Closing, opening, and keys take 420 milliseconds. The title turns on its side and becomes the strip.",
+    "With reduced motion the sizes change at once."
+  ],
+  "small": [
+    "Under 768 pixels the panels stand below each other and take the height they need. The lines are gone.",
+    "There a title still folds its panel away, so people can get past a long list."
+  ],
+  "agents": [
+    "Give two or three `panels`. The first can close, and with three the last too. The other one always stays, so put the main work there.",
+    "`size` compares the panels with each other: 1 and 2 gives a third and two thirds. `min` is in pixels.",
+    "Set `rememberAs` to a name of its own, or the widths are lost when the page loads again. They are kept in this browser only.",
+    "Titles must be different and short, because a closed panel shows its title on its side.",
+    "`height` only counts on wide places. Each panel scrolls by itself there."
+  ],
+  "related": ["detail-panel", "app-frame", "scroll-area", "sidebar"]
+}

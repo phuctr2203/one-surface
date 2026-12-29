@@ -1,0 +1,40 @@
+{
+  "when": [
+    "The files of a project, where people open one and see where it lies.",
+    "Categories of a shop or a help page that go three or four levels deep."
+  ],
+  "not": [
+    { "text": "They are the main pages of your app.", "use": "sidebar" },
+    { "text": "Each level has amounts that add up.", "use": "tree-table" },
+    { "text": "It is a short list of questions that open.", "use": "expandable" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes into the tree and out again. The whole tree is one stop." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "The next or previous row in view." },
+    { "keys": ["Arrow right"], "does": "Opens a folder, or goes to the first thing in an open one." },
+    { "keys": ["Arrow left"], "does": "Closes a folder, or goes up to the folder around it." },
+    { "keys": ["Enter", "Space"], "does": "Chooses a file, or opens and closes a folder." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last row." },
+    { "keys": ["Letters"], "does": "Goes to the next row that starts with what you type." }
+  ],
+  "readers": [
+    "It is a tree with your `label` as its name. Each row says its level, its place among the others, and whether it is open or selected.",
+    "A folder that is loading is marked as busy. That loading failed is read at once."
+  ],
+  "motion": [
+    "The marker slides to the chosen file in 420 milliseconds. When its folder closes, the marker goes to the folder.",
+    "A folder opens and closes in 380 milliseconds.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "Rows are at least 44 pixels high, and each level moves in by 24 pixels.",
+    "A long name is cut in the middle, so its end, such as .pdf, stays readable."
+  ],
+  "agents": [
+    "Give a folder `items`, or `load` to fetch them the first time it opens. `load` must return a promise with the list.",
+    "`onChange` only comes for files. Opening a folder is kept inside.",
+    "Every `id` must be different in the whole tree, not only within its folder.",
+    "The way to the chosen file is open from the start. Use `defaultOpen` for other folders."
+  ],
+  "related": ["tree-table", "sidebar", "expandable"]
+}

@@ -1,0 +1,38 @@
+{
+  "when": [
+    "A public site that counts visits or shows videos from another company.",
+    "A site that has to let people change their answer later, on every page."
+  ],
+  "not": [
+    { "text": "The site only has cookies it can't work without. Then there is nothing to ask. Write it on your privacy page." },
+    { "text": "It is a question about the account, such as mails about news.", "use": "switch" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from Only what's needed to Allow all and to Choose, or through the switches." },
+    { "keys": ["Enter"], "does": "Presses the button in focus." },
+    { "keys": ["Space"], "does": "Presses the button in focus, or turns a switch on or off." },
+    { "keys": ["Escape"], "does": "In the choices, goes back without saving." }
+  ],
+  "readers": [
+    "It is a part of the page called Cookies. It doesn't take the focus when it appears, so nobody is stopped from reading.",
+    "The answer people gave is read aloud.",
+    "Later it is a button that says what is allowed, such as 1 of 2 allowed. Every switch is read with who gets to see what."
+  ],
+  "motion": [
+    "Choose grows upwards into the switches in about half a second.",
+    "After an answer it shrinks to one line, waits about two seconds, and sinks away in 320 milliseconds.",
+    "With reduced motion the views change at once. The two seconds stay."
+  ],
+  "small": [
+    "It stays at the lower edge of the screen until there is an answer. It is at most 420 pixels wide and never wider than the page.",
+    "The two answers stand below each other on a narrow phone, and beside each other where there is room. Both look the same."
+  ],
+  "agents": [
+    "Put it after the footer, as a child of the same box as the page. It has to stick to the lower edge from there.",
+    "Load nothing that counts before `onChoose` is called. It is also called on every visit with the earlier answer.",
+    "`onChoose` gets the list of allowed `value`s. An empty list means only what is needed.",
+    "Each `detail` is one sentence about who gets to see what. Name the company when it is another one.",
+    "The answer is kept in this browser under `rememberAs`. A new kind needs a new name there, so people are asked again."
+  ],
+  "related": ["switch", "announcement-bar", "landing", "page-message"]
+}

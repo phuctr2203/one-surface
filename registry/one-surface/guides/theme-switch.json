@@ -1,0 +1,33 @@
+{
+  "when": [
+    "At the right end of the bar at the top of an app or a site.",
+    "In settings, or as an entry of your own menu with `switchTheme`."
+  ],
+  "not": [
+    { "text": "You offer a third choice, such as following the system. Show all three side by side.", "use": "segmented-control" },
+    { "text": "The setting is something else that is on or off.", "use": "switch" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Changes between dark and light." }
+  ],
+  "readers": [
+    "The button is called by what you get: Light while the page is dark, Dark while it is light.",
+    "Nothing is read after the press. The name of the button changes."
+  ],
+  "motion": [
+    "The new theme grows out of the button as a circle until it fills the page, in 650 milliseconds.",
+    "The sun turns into a moon in half a second. The name of the button opens beside it when you point at it.",
+    "With reduced motion, or in a browser that can't do it, the page changes at once."
+  ],
+  "small": [
+    "It is 48 by 48 pixels on every screen.",
+    "The name opens for a mouse and for the keyboard, not for a finger."
+  ],
+  "agents": [
+    "Put the one line of script from the top of the file into the head of the page. Otherwise it can start in the wrong theme.",
+    "It sets `data-theme` on the root of the page and remembers it under `theme` in the browser's storage.",
+    "It only knows dark and light, and doesn't look at the system's setting. Without a remembered choice the page starts dark.",
+    "Pass `align=\"end\"` at the right side of a page, so the name opens to the left."
+  ],
+  "related": ["switch", "top-bar", "user-menu"]
+}

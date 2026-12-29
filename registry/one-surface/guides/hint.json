@@ -1,0 +1,37 @@
+{
+  "when": [
+    "A word from accounting or law in the middle of a sentence that not everyone knows. That is `Hint`.",
+    "A row of icon buttons whose names people should be able to look up. That is `HintButton`."
+  ],
+  "not": [
+    { "text": "People need the words to go on. Write them on the page or under the field.", "use": "field" },
+    { "text": "There is more to say than two sentences.", "use": "expandable" },
+    { "text": "There is room for the name of the button. A word is clearer than an icon.", "use": "button" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the word or the icon button. The icon button then widens and shows its name." },
+    { "keys": ["Enter", "Space"], "does": "Opens the meaning of the word, or does what the button does." },
+    { "keys": ["Escape"], "does": "Closes the meaning and goes back to the word." }
+  ],
+  "readers": [
+    "The word is a button in the sentence. Once it is open, the focus is on its meaning.",
+    "`HintButton` always has its name for a screen reader, whether it is wide or not."
+  ],
+  "motion": [
+    "The word grows into its meaning in about half a second and gets larger on the way.",
+    "The icon button widens in 300 milliseconds, after the mouse has rested on it for 300 more. By keyboard it widens at once.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "`Hint` opens on a press, so it works with a finger. Pressing anywhere else closes it.",
+    "It is never wider than the screen.",
+    "A finger can't point at a `HintButton` without pressing it. The icon has to be clear by itself on a phone."
+  ],
+  "agents": [
+    "`Hint` takes only text: the `word` as it stands in the sentence, and one or two sentences about it.",
+    "`label` of `HintButton` is one to three words that say what it does. It is also its name for a screen reader, so don't add an `aria-label`.",
+    "Set `align` to `end` for a `HintButton` at the right side of the page, so it widens to the left.",
+    "Never put the only way to something, or a warning, in here."
+  ],
+  "related": ["expandable", "button", "page-message", "field"]
+}

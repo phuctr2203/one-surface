@@ -1,0 +1,38 @@
+{
+  "when": [
+    "An app for notes or orders that people use on trains, in cellars, and out in the field.",
+    "A tool that keeps changes on the device and sends them later, so people should know how many wait.",
+    "Your own server is down while the connection of the person is fine."
+  ],
+  "not": [
+    { "text": "One request failed. Say it where people pressed, with a way to try again.", "use": "button" },
+    { "text": "It is any other problem the whole page should know about.", "use": "page-message" },
+    { "text": "The app can't keep anything without a connection. Then don't promise that it does.", "use": "page-message" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to Try now, when you pass `onTry`. Otherwise nothing in it can be focused." },
+    { "keys": ["Enter", "Space"], "does": "Asks the server again at once." }
+  ],
+  "readers": [
+    "You're offline is read aloud when it appears, and so is everything that changes, such as You're back online.",
+    "The seconds until the next try are hidden from screen readers. They find one sentence that stays the same.",
+    "After Try now without an answer, that is read aloud. When the button leaves, focus stays at its place."
+  ],
+  "motion": [
+    "The line breaks in about half a second. What was waiting runs across as dots in 900 milliseconds once it is sent.",
+    "After the last one the notice stays for about 4 seconds, then folds away.",
+    "With reduced motion the line and the dots change at once."
+  ],
+  "small": [
+    "It takes the full width and pushes the page down, so it covers nothing.",
+    "On a phone it notices by itself when the signal is lost, because the browser says so."
+  ],
+  "agents": [
+    "Keep the changes on the device yourself. The notice only says so, so `works` and `waiting` must be true.",
+    "Lower `waiting` one by one as things are really sent. At 0 it says that everything was sent.",
+    "Leave `offline` out to follow the browser. Pass it together with `onTry` when it is your own server that doesn't answer.",
+    "`onTry` returns a promise and needs a time limit, because the next try waits for this one. Set `offline` to false yourself once it answers.",
+    "It tries after 3, 6, 12, 24, 48, and then every 60 seconds. Don't add a timer of your own."
+  ],
+  "related": ["page-message", "unsaved-changes-bar", "announcement-bar"]
+}

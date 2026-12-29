@@ -1,0 +1,40 @@
+{
+  "when": [
+    "Above a table of orders, with status, amount, and country as separate filters.",
+    "Lists where several values of one filter can be on, such as late and unpaid."
+  ],
+  "not": [
+    { "text": "There are only two or three filters, and they read well as one sentence.", "use": "filter-bar" },
+    { "text": "The choices are few, short, and should always be in view.", "use": "toggle-group" },
+    { "text": "People want a range of numbers and see where most things are.", "use": "range-with-counts" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from chip to chip, and to the cross of a chip that is set." },
+    { "keys": ["Enter", "Space"], "does": "Opens a chip, picks a choice, or clears the chip on its cross." },
+    { "keys": ["Arrow down", "Arrow up"], "does": "Moves through the choices, and around at the ends." },
+    { "keys": ["Home", "End"], "does": "Goes to the first or last choice." },
+    { "keys": ["Escape"], "does": "Closes the choices. What was picked stays." }
+  ],
+  "readers": [
+    "It is a group with your `label` as its name. A chip that is set says its filter and every choice: Status: Late, Paid.",
+    "The choices are a list box that says which ones are selected.",
+    "After clearing a chip, focus stays on it, and after Clear all it goes to the last chip. How many rows are left isn't read, so say that beside your list."
+  ],
+  "motion": [
+    "A chip grows into its choices in about half a second, and the choice travels into the chip.",
+    "The other chips slide aside in 420 milliseconds to make room.",
+    "With reduced motion everything is in its place at once."
+  ],
+  "small": [
+    "The chips go onto new lines. None is wider than its place.",
+    "The choices are 300 pixels wide, never wider than the screen, and scroll inside when there are many."
+  ],
+  "agents": [
+    "`value` is an object with a list for each filter `id`, such as `{ status: [\"late\"] }`. `onChange` gets the whole new object.",
+    "Each option's `label` is what the chip will say, so it must make sense alone: Over $1,000.",
+    "Pass `many` when several can be on. The list then stays open while people pick.",
+    "Without `many`, pressing the chosen option again clears the filter.",
+    "Filtering the rows is your work. It only keeps what is chosen."
+  ],
+  "related": ["filter-bar", "toggle-group", "table", "search-field"]
+}

@@ -1,0 +1,34 @@
+{
+  "when": [
+    "Settings that few people change, with the current value in the title line, such as 3 days before.",
+    "The small print of an offer, right below what it is about."
+  ],
+  "not": [
+    { "text": "Everyone has to read it. Leave it open on the page." },
+    { "text": "It is a list of questions for the public, which people may want to search.", "use": "questions" },
+    { "text": "It is one long text without a title that should be cut after a few lines.", "use": "expandable-text" }
+  ],
+  "keys": [
+    { "keys": ["Enter", "Space"], "does": "Opens or closes the part. The focus stays on its title." },
+    { "keys": ["Tab"], "does": "Goes to the next title, or into the part when it is open." }
+  ],
+  "readers": [
+    "The title is a heading with a button in it, so people can jump from title to title. It says whether the part is open.",
+    "A closed part is not on the page at all, so it is never read by accident."
+  ],
+  "motion": [
+    "The part opens and closes by height in 380 milliseconds, and the plus turns into a minus.",
+    "With reduced motion it is open at once."
+  ],
+  "small": [
+    "A long title wraps. The summary takes at most 40% of the width and is cut off after that.",
+    "The whole title line can be pressed, at least 64 pixels high."
+  ],
+  "agents": [
+    "`summary` says what it is set to or how much is inside, and shows only while it is closed.",
+    "Closing removes what is inside. Keep the values of fields in your own state, or they are lost.",
+    "The title is a heading of the third level, so put it below one of the second.",
+    "The browser's own search on the page doesn't find words in a closed part."
+  ],
+  "related": ["questions", "expandable-text", "tabs", "hint"]
+}

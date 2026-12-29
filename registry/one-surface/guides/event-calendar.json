@@ -1,0 +1,37 @@
+{
+  "when": [
+    "Bookings of a room or a studio over a month.",
+    "Deadlines of a team, where most days have one or two entries."
+  ],
+  "not": [
+    { "text": "People pick a day for a form.", "use": "date-picker" },
+    { "text": "Order matters more than the day, such as the history of one thing.", "use": "timeline" },
+    { "text": "It only shows how much happened on each day over many months.", "use": "activity-heatmap" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes through the month buttons and every day that has events. The arrow keys don't move between days." },
+    { "keys": ["Enter", "Space"], "does": "Opens a day, or an event when `onOpen` is set." },
+    { "keys": ["Escape"], "does": "Closes the day and goes back to it." }
+  ],
+  "readers": [
+    "A new month is read when people turn the page.",
+    "A day with events is a button with its full date and how many there are. Days without events are plain text.",
+    "The open day is a dialog named by the date. Focus is on its first event, or on Close when events can't be pressed."
+  ],
+  "motion": [
+    "A day grows into its list in about half a second, and its number and first event travel with it.",
+    "A new month slides in from its side in 260 milliseconds.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "When its place is narrower than 672 pixels, a day shows up to three dots in place of titles.",
+    "The open day is 316 pixels wide, never wider than the screen, and scrolls inside when there are many events."
+  ],
+  "agents": [
+    "`day` is text such as `2026-12-29`. An event stands on one day, so pass one entry for each day it covers.",
+    "Write `time` with two digits, `09:00`. Events are sorted by that text, and 9:00 would come after 14:00.",
+    "Leave `time` out for the whole day. Those come first and say All day.",
+    "`start` only chooses the month shown first. Changing it later does nothing."
+  ],
+  "related": ["date-picker", "timeline", "activity-heatmap", "date-range"]
+}

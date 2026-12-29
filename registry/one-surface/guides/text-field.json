@@ -1,0 +1,35 @@
+{
+  "when": [
+    "A name, an email address, or the title of something in a form.",
+    "A short value with fixed text beside it, such as an address on your site or an amount per month."
+  ],
+  "not": [
+    { "text": "People write more than one line.", "use": "text-area" },
+    { "text": "It is money, with a currency.", "use": "money-field" },
+    { "text": "It is a password.", "use": "password-field" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes into the field and on to the next one." },
+    { "keys": ["Enter"], "does": "Sends the form it is in, as in every browser." }
+  ],
+  "readers": [
+    "The label is always in view and is the name of the field. The hint belongs to the field.",
+    "An error takes the place of the hint and is read when it appears.",
+    "`prefix` and `suffix` are not part of the name. If they matter, say them in the label too."
+  ],
+  "motion": [
+    "The field changes its color in 200 milliseconds when you enter it. Nothing else moves.",
+    "With reduced motion the color changes at once."
+  ],
+  "small": [
+    "It fills the width of its place and is 48 pixels high.",
+    "The text is 16 pixels, so phones don't zoom in."
+  ],
+  "agents": [
+    "It takes everything an `input` takes, such as `type`, `autoComplete` and `inputMode`. Set them, so phones show the right keyboard and can fill it in.",
+    "`onChange` is the browser's event. Read `e.target.value`.",
+    "`error` says how to fix it: Add the part after the @. Don't write Invalid value.",
+    "Don't use `placeholder` in place of `label` or `hint`. It goes away when people type."
+  ],
+  "related": ["text-area", "number-field", "money-field", "search-field"]
+}

@@ -1,0 +1,36 @@
+{
+  "when": [
+    "A call or a webinar where people wait on the page and want to join on time.",
+    "A launch or a sale of tickets that opens at one exact moment.",
+    "A deadline in an app, such as the last hour to change an order."
+  ],
+  "not": [
+    { "text": "It should push people to buy. A clock that rushes them costs trust." },
+    { "text": "You want to say how far some work is.", "use": "progress" },
+    { "text": "There are several dates to look at.", "use": "event-calendar" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the button inside, once the time has come. Before that nothing in it can be focused." }
+  ],
+  "readers": [
+    "The time is not read aloud every second. People can go to it and hear the time that is left.",
+    "At zero, the label and what you put inside are read aloud once.",
+    "Focus doesn't move at zero, so nobody is torn out of what they are doing."
+  ],
+  "motion": [
+    "The text grows from a third of its size to full size as the time gets close. Each step takes 700 milliseconds.",
+    "In the last hour the digits roll every second. Before that they change once a minute.",
+    "At zero a surface opens from the lower left corner in 600 milliseconds. With reduced motion everything changes at once."
+  ],
+  "small": [
+    "The text gets smaller when its place is narrow, so it always stays on one line.",
+    "The height is kept from the start, so nothing below moves when the text grows."
+  ],
+  "agents": [
+    "`to` is a `Date` or milliseconds, not text. The time shows once the page runs in the browser, because a server has another clock.",
+    "Pass what people can do at zero as children: a solid `Button`, or one short sentence.",
+    "`label` stands above the time and stays at zero, so write a name, such as Board call, and not Starts in.",
+    "`size` is the text size at zero in pixels. 40 pixels more than that are kept for its height."
+  ],
+  "related": ["rolling-number", "event-calendar", "progress", "announcement-bar"]
+}

@@ -1,0 +1,36 @@
+{
+  "when": [
+    "What takes the space on a shared drive, folder by folder.",
+    "A budget with some large and many small items, where people want to look inside."
+  ],
+  "not": [
+    { "text": "There is one level with a few parts.", "use": "share-bar" },
+    { "text": "People want to read the amounts line by line.", "use": "tree-table" },
+    { "text": "The parts belong to one limit.", "use": "usage-meter" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes from piece to piece, the largest first, and reads each one." },
+    { "keys": ["Enter", "Space"], "does": "Opens a piece that has parts." },
+    { "keys": ["Escape"], "does": "Goes one level back." }
+  ],
+  "readers": [
+    "Each piece is a button that says its name, size, and share, and whether it can be opened.",
+    "Opening puts focus on the button that goes back. Going back puts it on the piece again.",
+    "A table that only readers see has everything on every level."
+  ],
+  "motion": [
+    "A piece grows until it fills the whole in about half a second, and its parts come apart inside.",
+    "With reduced motion the next level is there at once."
+  ],
+  "small": [
+    "Pieces too small for their name are put together, such as 4 others. In a narrow place more of them are.",
+    "The height is 440 pixels at every width, unless you pass `height`."
+  ],
+  "agents": [
+    "Every part needs its own `value`, also when it has `parts`. It isn't added up for you, so make sure it fits.",
+    "Names on the same level must differ from each other.",
+    "The order doesn't matter, because the largest comes first. Parts of zero or less are left out.",
+    "The piece called others can be opened like any other, so nothing is lost."
+  ],
+  "related": ["share-bar", "tree-table", "ranked-bars", "usage-meter"]
+}

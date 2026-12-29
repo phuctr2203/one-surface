@@ -1,0 +1,36 @@
+{
+  "when": [
+    "One question after a delivery or a call, answered with one press.",
+    "The average of many answers next to a product, with `RatingValue`."
+  ],
+  "not": [
+    { "text": "The answer is yes or no.", "use": "radio-group" },
+    { "text": "It is a quick answer to a message or a comment.", "use": "reactions" },
+    { "text": "People choose from a wide range, such as 0 to 100.", "use": "slider" }
+  ],
+  "keys": [
+    { "keys": ["Tab"], "does": "Goes to the picked number, or to the first one, and out again with the next press." },
+    { "keys": ["Arrow keys"], "does": "Picks the number before or after, at once." },
+    { "keys": ["Space"], "does": "Picks the number in focus, when none is picked yet." }
+  ],
+  "readers": [
+    "The numbers are the browser's own radio buttons with the question as their name.",
+    "Each one is read with its word, such as Good, 4 of 5. The large word above is hidden, because it says the same.",
+    "`RatingValue` is read as one thing: Great, 4.6 of 5."
+  ],
+  "motion": [
+    "The surface grows to the number people point at in 360 milliseconds, and the large word rolls along.",
+    "With reduced motion both change at once."
+  ],
+  "small": [
+    "The five numbers share the full width and are 48 pixels high.",
+    "Slide a finger along them to see the words, and lift it to pick. Up and down still scrolls the page."
+  ],
+  "agents": [
+    "Leave `value` out while nothing is picked. Don't start with a 5, because people would leave it.",
+    "`words` are five words from worst to best. They must fit the question: Too small to Too large needs something else.",
+    "Once picked, it can be changed but not taken back. Add a button for that if it isn't needed.",
+    "Say in `detail` of `RatingValue` where the average comes from, such as 128 orders. Never make it up."
+  ],
+  "related": ["reactions", "radio-group", "slider", "segmented-control"]
+}
