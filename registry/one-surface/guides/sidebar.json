@@ -11,17 +11,17 @@
   ],
   "keys": [
     { "keys": ["Tab"], "does": "Goes from one page to the next, and through what you put in `top` and `bottom`." },
-    { "keys": ["Enter"], "does": "Goes to that page, or opens and closes an entry that holds other pages." },
-    { "keys": ["Space"], "does": "Opens and closes an entry that holds other pages." }
+    { "keys": ["Enter"], "does": "Goes to that page, or opens and closes an entry or a group that holds other pages." },
+    { "keys": ["Space"], "does": "Opens and closes an entry or a group that holds other pages." }
   ],
   "readers": [
     "The pages are a menu called Main. The page people are on is marked as the current one.",
-    "Groups are lists with their own names. An entry that holds pages says whether it is open.",
+    "Groups are lists with their own names. What opens and closes says whether it is open.",
     "Numbers are read after the name of the page. A zero is left out."
   ],
   "motion": [
     "One marker slides to the page people pick, in 420 milliseconds.",
-    "Pages inside an entry open by height in 380 milliseconds.",
+    "What is inside an entry or a group opens by height in 380 milliseconds.",
     "With reduced motion both change at once."
   ],
   "small": [
@@ -31,7 +31,7 @@
   "agents": [
     "Give `Sidebar` and `TopBar` the same `nav`, or people on phones can't reach every page.",
     "`current` is the address of the page being shown, exactly as it stands in `href`. Otherwise nothing is marked.",
-    "An entry with `items` only opens and closes. Leave its `href` out and put its own page into `items`.",
+    "An entry with `items` only opens and closes. Leave its `href` out and put its own page into `items`. In a long menu, set `folds` on a group, and its label opens and closes all of it.",
     "Every `label` must be different, because it also remembers which entries are open.",
     "Set `side` to `up` on a `UserMenu` at the bottom, so it grows upwards."
   ],

@@ -175,6 +175,13 @@ const nav: NavGroup[] = [
   { label: "Workspace", items: [{ label: "Settings", href: "/settings", icon: gear }] },
 ]
 
+/** A long menu, with groups that open and close. */
+const long: NavGroup[] = [
+  { items: [{ label: "Start here", href: "/help" }] },
+  { label: "Guides", folds: true, items: [{ label: "Invoices", items: [{ label: "Send one", href: "/help/send" }, { label: "Take one back", href: "/help/back" }] }, { label: "Payments", href: "/help/payments" }] },
+  { label: "For developers", folds: true, items: [{ label: "Keys", href: "/help/keys" }, { label: "Webhooks", href: "/help/webhooks" }] },
+]
+
 function Frame({ children }: { children: (at: string) => ReactNode }) {
   const [at, setAt] = useState("/invoices")
   return <Navigate value={setAt}>{children(at)}</Navigate>
@@ -195,7 +202,10 @@ function Sidebars() {
       {(at) => (
         <div className="flex min-h-150">
           {side(at)}
-          <p className={`${note} p-6 max-sm:hidden`}>Showing {at}</p>
+          <div className="max-sm:hidden">
+            <Sidebar nav={long} current={at} />
+          </div>
+          <p className={`${note} p-6 max-lg:hidden`}>Showing {at}</p>
         </div>
       )}
     </Frame>

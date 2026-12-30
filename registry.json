@@ -4654,7 +4654,7 @@
       "title": "Chat box",
       "description": "A conversation. Follows new words as they arrive, unless you scroll up to read.",
       "categories": [
-        "Blocks"
+        "For AI products"
       ],
       "meta": {
         "kind": "block"

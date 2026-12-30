@@ -2613,7 +2613,7 @@
       "streaming"
     ],
     "example": "<ChatBox messages={messages} busy={writing} onSend={send} onStop={stop} onRetry={resend} placeholder=\"Ask about your invoices\" starters={[\"Who is late?\"]} />",
-    "group": "Blocks"
+    "group": "For AI products"
   },
   {
     "name": "pricing",

@@ -233,7 +233,6 @@ Each name leads to the code. The notes about it, such as its keys and what a scr
 
 - [Sign in](registry/one-surface/sign-in.tsx), `sign-in`: Signs in with an emailed code or a password, one question at a time in the same place.
 - [Settings](registry/one-surface/settings.tsx), `settings`: Lays out a settings page: SettingsSection for a group, SettingRow for one setting.
-- [Chat box](registry/one-surface/chat-box.tsx), `chat-box`: A conversation.
 - [Pricing](registry/one-surface/pricing.tsx), `pricing`: Plans side by side with one button.
 - [Landing](registry/one-surface/landing.tsx), `landing`: The parts of a public page: Hero, Reasons, Quote, PageSection, Closing, and Footer.
 - [Page header](registry/one-surface/page-header.tsx), `page-header`: The top of an app page.
@@ -246,6 +245,10 @@ Each name leads to the code. The notes about it, such as its keys and what a scr
 - [Numbers band](registry/one-surface/numbers-band.tsx), `numbers-band`: Three or four numbers that share one line from edge to edge.
 - [Not found](registry/one-surface/not-found.tsx), `not-found`: For an address that leads nowhere.
 - [Newsletter](registry/one-surface/newsletter.tsx), `newsletter`: One line and one field, on top of the last mail you sent.
+
+### For AI products
+
+- [Chat box](registry/one-surface/chat-box.tsx), `chat-box`: A conversation.
 
 ### Templates
 
