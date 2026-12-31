@@ -64,9 +64,12 @@ const hues: [number, string][] = [
 /** What a person would call it: "Deep blue". */
 export function colorName(hex: string) {
   const { l, c, h } = fromHex(hex)
-  if (l > 0.98) return "White"
+  // Next to white, even a little color can be seen.
+  const gray = c < (l > 0.96 ? 0.01 : 0.02)
+  if (l > 0.98 && gray) return "White"
   if (l < 0.12) return "Black"
-  const name = c < 0.02 ? "gray" : hues.find(([end]) => h < end)![1]
+  if (l > 0.93 && !gray && c < 0.06 && h > 65 && h < 112) return "Cream"
+  const name = gray ? "gray" : hues.find(([end]) => h < end)![1]
   const depth = l > 0.9 ? "Pale " : l > 0.78 ? "Light " : l > 0.55 ? "" : l > 0.42 ? "Deep " : "Dark "
   const words = depth + name
   return words[0].toUpperCase() + words.slice(1)

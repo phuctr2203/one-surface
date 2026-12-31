@@ -41,7 +41,7 @@ export function CommandSearch({ commands, label = "Search or jump to", align, ic
   const typed = !!query.trim()
   const found = search(commands, query)
   const icons = found.some((c) => c.icon)
-  const list = useInView(byPointer ? [] : [at, query, open])
+  const list = useInView([at, query, open], !byPointer)
 
   const show = () => {
     setQuery("")

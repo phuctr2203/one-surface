@@ -58,6 +58,9 @@ function makeSearch(catalog) {
   }
 }
 
+/** Up to here, sending the source of a piece is cheaper than having the agent open it. */
+const SHORT = 12_000
+
 /** Nothing here asks a person for data in the middle of a call, and the checker for that would be built anew for every request. */
 const noForms = {
   getValidator() {
@@ -68,10 +71,12 @@ const noForms = {
 /**
  * Takes the library, and gives back a function that makes a server for it: what is in the catalog can be found and read, and nothing else.
  * `install` says how a piece gets into a project, or nothing when there is no command for it.
+ * `placeOf` is there when the agent can read the files itself, on the same computer. Then only a short piece is sent, and for the rest the places are enough.
  */
-export function openTools({ catalog, read, guide: guideOf, install }) {
+export function openTools({ catalog, read, guide: guideOf, install, placeOf }) {
   const commandOf = (c) => {
     const command = install(c)
+    if (placeOf) return [`Copy it into the project: ${command.run}\nRun this in the root of the project. It copies the piece and every file it needs, exactly, into src/components/one-surface (or components/one-surface), with "use client" where Next.js needs it, and says what is left to do. Several names at once work, too. Never type the files yourself.`]
     return command ? [`Install: ${command.run}\nIt puts the files below in components/one-surface, with "use client" where Next.js needs it. ${command.note}`] : []
   }
 
@@ -117,7 +122,9 @@ export function openTools({ catalog, read, guide: guideOf, install }) {
     server.registerTool(
       "get_component",
       {
-        description: "Source code for a component and everything it depends on, with notes on when not to use it and what to watch for. Free ones come with a command that installs them. Copied by hand, the files go into one folder, such as src/components/one-surface.",
+        description: placeOf
+          ? "How to use a component: a command that copies it into the project with everything it needs, an example, when not to use it, what to watch for, and where its source can be read."
+          : "Source code for a component and everything it depends on, with notes on when not to use it and what to watch for. Free ones come with a command that installs them. Copied by hand, the files go into one folder, such as src/components/one-surface.",
         inputSchema: {
           name: z.enum(catalog.map((c) => c.name)),
           have: z.array(z.string()).default([]).describe("Components already copied, to leave out"),
@@ -138,6 +145,15 @@ export function openTools({ catalog, read, guide: guideOf, install }) {
         const parts = [`Use for: ${own.use}`, ...commandOf(own)]
         if (guide) parts.push(list("Not for", guide.not.map((x) => (x.use ? `${x.text} Take ${x.use}.` : x.text))), list("Notes", guide.agents))
         parts.push(`Example:\n${own.example}`)
+        if (placeOf) {
+          const code = await Promise.all(own.files.map(async (f) => [f, await read(f)]))
+          const isShort = code.reduce((n, [, text]) => n + text.length, 0) <= SHORT
+          if (isShort) for (const [f, text] of code) parts.push(`=== ${f} ===\n${text}`)
+          else parts.push(`Its source is long. Read it for its props, or when you want to change something:\n${own.files.map(placeOf).join("\n")}`)
+          const others = [...picked].filter(([n]) => n !== name && !have.includes(n)).flatMap(([, c]) => c.files)
+          if (others.length) parts.push(`The command brings these along: ${others.join(", ")}`)
+          return reply(parts.join("\n\n"))
+        }
         for (const [n, c] of picked) if (n === name || !have.includes(n)) for (const f of c.files) parts.push(`=== ${f} ===\n${await read(f)}`)
         return reply(parts.join("\n\n"))
       },

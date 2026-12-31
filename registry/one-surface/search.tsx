@@ -34,10 +34,11 @@ export function Marked({ query, children }: { query: string; children: string })
   )
 }
 
-/** Keeps the row marked data-at in sight while arrow keys move it. */
-export function useInView(when: unknown[]) {
-  const list = useRef<HTMLDivElement>(null)
+/** Keeps the row marked data-at in sight while arrow keys move it. Pass false for `on` while the mouse does, or the list would run away under it. */
+export function useInView<E extends HTMLElement = HTMLDivElement>(when: [unknown, ...unknown[]], on = true) {
+  const list = useRef<E>(null)
   useLayoutEffect(() => {
+    if (!on) return
     const box = list.current
     const row = box?.querySelector<HTMLElement>("[data-at]")
     if (!box || !row) return
