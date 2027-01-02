@@ -2,7 +2,7 @@
 import { isThemeText } from "./theme-text.mjs"
 
 /** Where the website is. This is the one place to change when it moves. ONE_SURFACE_SITE takes its place, and the tests use that, so they never ask the real one. */
-const HOME = "https://one-surface.tranhoangphuc2001.workers.dev"
+const HOME = "https://onesurface.dev"
 export const SITE = read(process.env.ONE_SURFACE_SITE?.trim() || HOME)
 
 function read(text) {
