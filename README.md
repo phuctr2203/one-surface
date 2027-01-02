@@ -68,7 +68,7 @@ This opens a gallery with every piece in all its states, dark and light side by 
 
 ## For AI agents
 
-The repository brings a small MCP server. It gives your agent [the design rules](registry/one-surface/RULES.md), finds the right piece, hands over its code with notes, and checks the code the agent writes. After `npm install`:
+The repository brings a small MCP server. It gives your agent [the design rules](registry/one-surface/RULES.md), finds the right piece, hands over its code with notes, gives it the colors you want, and checks the code it writes. After `npm install`:
 
 ```sh
 claude mcp add one-surface -- node <full path>/server/index.mjs
@@ -79,7 +79,14 @@ claude mcp add one-surface -- node <full path>/server/index.mjs
 | `get_design_rules` | What good looks like, read before writing anything |
 | `search_components` | Finds a piece by what the screen needs to do |
 | `get_component` | The code, with every file it needs, and notes on when to take something else |
+| `get_theme` | The colors you want, as finished CSS that goes right after `tokens.css` |
 | `review_code` | Checks finished code against the rules |
+
+For colors, say "Make it orange and calm", or "Use this theme" with a link from the website. With an account there, you can also say "Use my theme Bakery app". For that the server needs a token from your account page. It sends the token to the website and nowhere else, and only when your agent asks for a saved theme:
+
+```sh
+claude mcp add one-surface -e ONE_SURFACE_TOKEN=osui_... -- node <full path>/server/index.mjs
+```
 
 ## Every piece
 

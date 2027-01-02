@@ -4,9 +4,11 @@ import { fileURLToPath } from "node:url"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
+import { SITE } from "./account.mjs"
 import { freeCommand } from "./commands.mjs"
 import { handle } from "./try-http.mjs"
 import { review } from "./review.mjs"
+import { compareOklch, tryOnThisComputer, tryWithoutToken } from "./theme-test.mjs"
 
 const client = new Client({ name: "test", version: "0" })
 await client.connect(new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL("./index.mjs", import.meta.url))] }))
@@ -15,7 +17,7 @@ const call = async (name, args = {}) => {
   return { error: !!r.isError, text: r.content[0].text }
 }
 
-assert.deepEqual((await client.listTools()).tools.map((t) => t.name).sort(), ["get_component", "get_design_rules", "review_code", "search_components"])
+assert.deepEqual((await client.listTools()).tools.map((t) => t.name).sort(), ["get_component", "get_design_rules", "get_theme", "review_code", "search_components"])
 assert.match((await call("get_design_rules")).text, /Grow, don't stack/)
 
 const first = async (query) => (await call("search_components", { query })).text.split(" ")[0]
@@ -108,6 +110,11 @@ for (const path of ["../registry/one-surface/", "../pro/components/", "../regist
 
 await client.close()
 
+/* Colors that somebody wants. */
+assert.match(client.getInstructions(), /call get_theme/)
+await compareOklch()
+await tryOnThisComputer("./index.mjs")
+
 // The same over the web, without a real network: the client's requests go straight into the handler.
 const web = new Client({ name: "test", version: "0" })
 const address = "https://one-surface.test/mcp"
@@ -125,11 +132,14 @@ const ask = async (name, args = {}) => {
   const r = await web.callTool({ name, arguments: args })
   return { error: !!r.isError, text: r.content[0].text }
 }
-assert.deepEqual((await web.listTools()).tools.map((t) => t.name).sort(), ["get_component", "get_design_rules", "review_code", "search_components"])
+assert.deepEqual((await web.listTools()).tools.map((t) => t.name).sort(), ["get_component", "get_design_rules", "get_theme", "review_code", "search_components"])
 assert.match((await ask("get_design_rules")).text, /Grow, don't stack/)
 assert.equal((await ask("search_components", { query: "delete confirmation" })).text.split(" ")[0], "confirm-action")
 assert.ok((await ask("get_component", { name: "confirm-action" })).text.includes(freeCommand({ name: "confirm-action" }).run))
 assert.match((await ask("review_code", { code: slop })).text, /rule 1/)
+await tryWithoutToken((asked) => ask("get_theme", asked), SITE)
+assert.match((await ask("get_theme", { name: "Bakery app" })).text, /This server knows no accounts[^]*Copy the link/)
+assert.doesNotMatch((await ask("get_theme")).text, /token/)
 
 // Nothing of Pro leaves this way: not a name in the lists, not a piece when asked for by name.
 const all = (await ask("search_components")).text.split(/[:,\s]+/)
@@ -143,7 +153,7 @@ await web.close()
 const post = (body, headers = {}) => handle(new Request(address, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers }, body, duplex: "half" }))
 const listing = await post(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }))
 assert.equal(listing.status, 200)
-assert.equal((await listing.json()).result.tools.length, 4)
+assert.equal((await listing.json()).result.tools.length, 5)
 assert.equal(listing.headers.get("mcp-session-id"), null)
 for (const method of ["GET", "DELETE", "PUT", "OPTIONS"]) {
   const answer = await handle(new Request(address, { method }))

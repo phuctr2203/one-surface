@@ -1,13 +1,14 @@
-/** npm run mcp:http. The server over the web, to try on this computer. It never opens pro/. The real one is in worker/. */
+/** npm run mcp:http. The server over the web, to try on this computer. It never opens pro/, and it takes no token. The real one is in worker/. */
 import { createServer } from "node:http"
 import { Readable } from "node:stream"
 import { pathToFileURL } from "node:url"
+import { SITE } from "./account.mjs"
 import { freeCommand } from "./commands.mjs"
 import { answer, refuse } from "./http.mjs"
 import { readLibrary } from "./library.mjs"
 import { openTools } from "./tools.mjs"
 
-const makeServer = openTools({ ...(await readLibrary({ withPro: false })), install: freeCommand })
+const makeServer = openTools({ ...(await readLibrary({ withPro: false })), install: freeCommand, site: SITE })
 export const handle = (request) => answer(request, makeServer)
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

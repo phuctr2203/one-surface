@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { z } from "zod"
 import { review } from "./review.mjs"
+import { openThemes, THEME_INPUT } from "./theme.mjs"
 
 const list = (title, lines) => `${title}:\n${lines.map((l) => `- ${l}`).join("\n")}`
 const reply = (text) => ({ content: [{ type: "text", text }] })
@@ -72,8 +73,9 @@ const noForms = {
  * Takes the library, and gives back a function that makes a server for it: what is in the catalog can be found and read, and nothing else.
  * `install` says how a piece gets into a project, or nothing when there is no command for it.
  * `placeOf` is there when the agent can read the files itself, on the same computer. Then only a short piece is sent, and for the rest the places are enough.
+ * `site` is the address of the website, and `enter` says how a person gives their token to this server, when it takes one.
  */
-export function openTools({ catalog, read, guide: guideOf, install, placeOf }) {
+export function openTools({ catalog, read, guide: guideOf, install, placeOf, site, enter }) {
   const commandOf = (c) => {
     const command = install(c)
     if (placeOf) return [`Copy it into the project: ${command.run}\nRun this in the root of the project. It copies the piece and every file it needs, exactly, into src/components/one-surface (or components/one-surface), with "use client" where Next.js needs it, and says what is left to do. Several names at once work, too. Never type the files yourself.`]
@@ -82,14 +84,16 @@ export function openTools({ catalog, read, guide: guideOf, install, placeOf }) {
 
   const byName = new Map(catalog.map((c) => [c.name, c]))
   const search = makeSearch(catalog)
+  const themeFor = openThemes({ read, site, enter })
 
-  return function makeServer() {
+  /** `saved` asks for the themes in the account of whoever is asking. Without a token there is none. */
+  return function makeServer({ saved } = {}) {
     const server = new McpServer(
       { name: "one-surface", version: "0.1.0" },
       {
         jsonSchemaValidator: noForms,
         instructions:
-          "One surface is a React and Tailwind 4 library where controls grow into menus, forms, and confirmations instead of opening dialogs. Before building UI: call get_design_rules once, then search_components, then get_component and run its install command or copy its files. After writing UI: call review_code and fix every error.",
+          "One surface is a React and Tailwind 4 library where controls grow into menus, forms, and confirmations instead of opening dialogs. Before building UI: call get_design_rules once, then search_components, then get_component and run its install command or copy its files. After writing UI: call review_code and fix every error. When a person names a theme of theirs, sends a theme link, or says which colors they want: call get_theme and put its CSS right after tokens.css, instead of choosing colors yourself.",
       },
     )
 
@@ -157,6 +161,17 @@ export function openTools({ catalog, read, guide: guideOf, install, placeOf }) {
         for (const [n, c] of picked) if (n === name || !have.includes(n)) for (const f of c.files) parts.push(`=== ${f} ===\n${await read(f)}`)
         return reply(parts.join("\n\n"))
       },
+    )
+
+    server.registerTool(
+      "get_theme",
+      {
+        description:
+          "The colors a person wants, as finished CSS for the whole library. Call it when they name a theme they saved, send a theme link, or say a color, a mood, or what kind of app they build. Give a link, or a name, or any of tone, strength, pairing, and app. Without anything it says what can be asked, and lists their saved themes when there is a token.",
+        inputSchema: THEME_INPUT,
+        annotations: readOnly,
+      },
+      (asked) => themeFor(asked, saved),
     )
 
     server.registerTool(

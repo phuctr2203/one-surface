@@ -1,7 +1,7 @@
 {
   "name": "one-surface",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "React 19 and Tailwind 4 components where nothing opens on top.",
   "license": "MIT",
   "type": "module",
